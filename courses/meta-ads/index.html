@@ -307,7 +307,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <style>html{color-scheme:dark} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <style id="ivory-palette">html{color-scheme:light} :root{--bg:#F6F2E4;--surface:#FBF8EE;--surface-2:#EDE7D2;--fg:#131A2B;--fg-soft:#4A5168;--line:#D8D1B8;--accent-text:#131A2B} body{background:var(--bg);color:var(--fg)} .hero{--accent-text:#E0D45C} section.alt{background:#131A2B;color:#F6F2E4;--fg:#F6F2E4;--surface:#1C2540;--line:#2E3755;--fg-soft:#B9BDCB;--accent-text:#E0D45C}</style>
 <style>.seats{color:var(--hero-soft);margin-top:12px}.facts dd small#class-date{font-size:15px}.note b{color:var(--fg)}</style>
-<style>:root[data-lang="si"] .hero h1{font-size:clamp(28px,4.2vw,46px)}.flow3{grid-template-columns:repeat(3,minmax(0,1fr))}.flow3 li::after{display:none!important}@media(max-width:700px){.flow3{grid-template-columns:minmax(0,1fr)}}</style>
+<style>.cta{--accent-text:#E0D45C}:root[data-lang="si"] .hero h1{font-size:clamp(28px,4.2vw,46px)}.flow3{grid-template-columns:repeat(3,minmax(0,1fr))}.flow3 li::after{display:none!important}@media(max-width:700px){.flow3{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 
@@ -465,11 +465,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <div class="wrap cta-grid">
     <div>
       <div class="eyebrow"><span class="en">Next step</span><span class="si">ඊළඟ පියවර</span></div>
-      <h2><span class="en">Stop guessing with your ad money.</span><span class="si">Ad සල්ලි වලින් අනුමාන කරන එක නවත්වන්න.</span></h2>
-      <p><span class="en">Send one message. We reply with the next class date and how to pay.</span><span class="si">පණිවිඩයක් එවන්න. ඊළඟ පන්ති දිනය සහ ගෙවන හැටි අපි එවනවා.</span></p>
+      <h2><span class="en">Stop burning your ad money.</span><span class="si">Ad සල්ලි පුච්චන එක නවත්වන්න.</span></h2>
+      <p><span class="en">Send a message. Find out the next class date and join.</span><span class="si">පණිවිඩයක් එවන්න. ඊළඟ පන්ති දිනය දැනගෙන එකතු වෙන්න.</span></p>
     </div>
     <div>
-      <div class="price"><b>LKR 3,000</b><span class="u"><span class="en">one day &middot; 3 hours &middot; live</span><span class="si">එක් දිනක් &middot; පැය 3 &middot; සජීවී</span></span></div>
+      <div class="price"><b>LKR 3,000.00/=</b><span class="u"><span class="en">One day. 3 hours. Zoom.</span><span class="si">දවසයි. පැය 3යි. Zoom.</span></span></div>
       <p class="seats" id="seat-line" hidden></p>
       <div class="cta-actions"><a class="btn wa" href="#" data-wa><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a></div>
       <div class="contact">
@@ -500,7 +500,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var root = document.documentElement;
   var enBtn = document.getElementById('lang-en');
   var siBtn = document.getElementById('lang-si');
-  var labels = { en: { copy: 'Copy', done: 'Copied', manual: 'Select and copy' }, si: { copy: 'පිටපත් කරන්න', done: 'පිටපත් විය', manual: 'තෝරා පිටපත් කරන්න' } };
+  var labels = { en: { copy: 'Copy', done: 'Copied', manual: 'Select and copy' }, si: { copy: 'Copy', done: 'පිටපත් විය', manual: 'තෝරා පිටපත් කරන්න' } };
   function lang() { return root.getAttribute('data-lang') === 'si' ? 'si' : 'en'; }
   function resetCopy() { document.querySelectorAll('.copy').forEach(function (b) { b.textContent = labels[lang()].copy; }); }
   function fillWa() {
