@@ -136,8 +136,6 @@ h1, h2, h3 { text-wrap: balance; }
 .nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub { display: grid; }
 .main-nav .nav-sub a { padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
 .main-nav .nav-sub a:hover { background: var(--navy-raised); }
-.main-nav .nav-sub a.nav-child { padding-left: 28px; font-size: .92em; opacity: .85; }
-.main-nav .nav-sub a.nav-child::before { content: "\21B3\00a0"; }
 .header-cta { min-height: 44px; padding: 0 20px; font-size: 15px; }
 .menu-toggle { display: none; }
 

@@ -23,12 +23,17 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <div class="nav-group">
-        <a class="nav-parent" href="{{ "/programs/" | relative_url }}">Education</a>
+        <a class="nav-parent" href="{{ "/programs/" | relative_url }}">Programmes</a>
         <div class="nav-sub">
           <a href="{{ "/programs/mirror-clinic/" | relative_url }}">Mirror Clinic</a>
           <a href="{{ "/programs/business-therapy/" | relative_url }}">Business Therapy</a>
-          <a class="nav-child" href="{{ "/programs/business-therapy/meta-ads/" | relative_url }}">Ads</a>
           <a href="{{ "/programs/wealth-code/" | relative_url }}">Wealth Code</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="nav-parent" href="{{ "/courses/" | relative_url }}">Courses</a>
+        <div class="nav-sub">
+          <a href="{{ "/courses/meta-ads/" | relative_url }}">Meta Ads Crash Course</a>
         </div>
       </div>
       <a href="{{ "/resources/" | relative_url }}"{% if page.url contains "/resources/" %} aria-current="page"{% endif %}>Resources</a>
