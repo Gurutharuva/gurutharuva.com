@@ -1,0 +1,28 @@
+/* Week calendar: Apple-style layout, Gurutharuva brand colours */
+.wk{--wk-blue:#0071E3;--wk-ink:#1D1D1F;--wk-soft:#6E6E73;--wk-tile:#F5F5F7;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Figtree,Arial,sans-serif;
+  color:var(--wk-ink);max-width:var(--wrap,1240px);margin:0 auto;padding:0 var(--gutter,20px)}
+.wk-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.wk-title{font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0}
+.wk-title span{color:var(--wk-soft);font-weight:500}
+.wk-nav{display:flex;gap:8px}
+.wk-btn{appearance:none;border:0;background:var(--wk-tile);color:var(--wk-ink);height:34px;min-width:34px;padding:0 16px;
+  border-radius:980px;font:500 14px/1 inherit;cursor:pointer;transition:background .2s}
+.wk-btn:hover{background:#E8E8ED}
+.wk-btn:focus-visible{outline:2px solid var(--wk-blue);outline-offset:2px}
+.wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.wk-col{background:var(--wk-tile);border-radius:18px;min-height:240px;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.wk-dow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--wk-soft)}
+.wk-date{font-size:22px;font-weight:600;letter-spacing:-.01em;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;margin-left:-6px}
+.wk-col.is-today .wk-date{background:var(--wk-blue);color:#fff}
+.wk-col.is-today .wk-dow{color:var(--wk-blue)}
+.wk-col.is-past{opacity:.55}
+.wk-ev{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:8px 10px;font:600 13px/1.3 inherit;cursor:pointer;
+  background:var(--ev,#E0D45C);color:var(--ev-ink,#131A2B)}
+.wk-ev small{display:block;font-weight:500;opacity:.75;margin-top:2px}
+.wk-empty{margin:18px 0 0;text-align:center;color:var(--wk-soft);font-size:14px}
+@media(max-width:860px){
+  .wk-grid{grid-template-columns:1fr}
+  .wk-col{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px}
+  .wk-title{font-size:26px}
+}
