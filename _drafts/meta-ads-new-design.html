@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="si" data-lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Meta Ads crash course: one day, three live hours, LKR 3,000/=. Build and launch your first Sinhala Meta ad. By Darshana Godawaththa, Gurutharuva.">
+<title>Meta Ads Crash Course | Gurutharuva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#131A2B;--yellow:#F2D675;--bg:#F8F7F5;--card:#fff;--line:#E4E1D9;--soft:#6B6F7B;--sans:Figtree,"Noto Sans Sinhala","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#202124;font:16px/1.65 var(--sans)}
+:root[data-lang="si"] body{line-height:1.8}
+:root:not([data-lang="si"]) .si{display:none}
+:root[data-lang="si"] .en{display:none}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;line-height:1.35}
+p{margin:0}
+a{color:#1A5FB4}
+:focus-visible{outline:3px solid #1A5FB4;outline-offset:2px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:16px}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{font-weight:800;font-size:20px;color:var(--navy);text-decoration:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:6px 14px;font:700 13px var(--sans);cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding-block:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.main{display:grid;gap:20px}
+h1{font-size:22px;margin-bottom:16px}
+.video{aspect-ratio:16/9;background:var(--navy);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block}
+.play{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;margin:0 auto 12px}
+.play::after{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.meta{list-style:none;margin:18px 0;padding:0 0 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600}
+.desc{display:grid;gap:14px}
+.desc h2{font-size:18px;margin-top:8px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.ticks i{font-style:normal}
+.side{position:sticky;top:20px;padding:0;overflow:hidden}
+.banner{aspect-ratio:16/9;background:var(--navy);color:#fff;display:grid;align-content:center;padding:18px 22px;font-weight:800;line-height:1.05}
+.banner small{font-size:12px;letter-spacing:.16em;color:var(--yellow)}
+.banner b{font-size:44px;color:var(--yellow)}
+.banner span.l{font-size:22px}
+.side-body{padding:18px;display:grid;gap:14px}
+.side-body h2{font-size:18px}
+.side-body p{font-size:14px}
+.url{color:var(--soft);font-size:13px!important;margin-top:-10px!important;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--line);padding-block:12px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:18px}
+.stats span{font-size:12px;color:var(--soft)}
+.btn{display:block;width:100%;text-align:center;background:var(--yellow);color:var(--navy);border:0;border-radius:8px;padding:15px 18px;font:800 15px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.6;cursor:default}
+.mbar br{display:none}.mbar br+*{margin-left:6px}
+.rev-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.rev-head h2{font-size:18px}
+.review{padding-block:16px;border-bottom:1px solid var(--line)}
+.review .who{font-weight:700}
+.review .st,.pick label{color:#E0A800}
+.review p{white-space:pre-wrap;overflow-wrap:anywhere}
+.review .when{font-size:13px;color:var(--soft)}
+.empty{color:var(--soft);padding-block:8px 16px;border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px;margin-top:20px}
+form h3{font-size:16px}
+input[type=text],textarea{width:100%;font:16px var(--sans);padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:34px;line-height:1;cursor:pointer;color:#D5D2C8}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:#E0A800}
+.pick input:focus-visible+label{outline:3px solid #1A5FB4}
+.hp{position:absolute;left:-9999px}
+.contact{display:grid;gap:6px;font-size:14px}
+.copy{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:600 12px var(--sans);cursor:pointer;margin-left:6px}
+code{font:600 14px var(--sans);user-select:all;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40px}
+.mbar{display:none}
+@media (max-width:860px){
+ .layout{grid-template-columns:minmax(0,1fr);padding-block:16px}
+ .side{position:static}
+ .card{padding:18px}
+ .side.card{padding:0}
+ .mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+ footer{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../../">Gurutharuva</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-en" aria-pressed="false">EN</button><button type="button" id="lang-si" aria-pressed="true">සිං</button></div>
+</div></header>
+
+<div class="wrap layout">
+<main class="main">
+  <div class="card">
+    <h1>Meta Ads Crash Course</h1>
+    <div class="video" id="video"><div><div class="play"></div><span class="en">Video coming soon</span><span class="si">වීඩියෝව ළඟදීම</span></div></div>
+    <ul class="meta">
+      <li>💻 Zoom <span class="en">live</span><span class="si">සජීවී</span></li>
+      <li>🗓️ <span class="en">Every Wednesday, 8 pm</span><span class="si">හැම බදාදම රෑ 8ට</span></li>
+      <li>🏷️ LKR 3,000/=</li>
+      <li>👤 Darshana Godawaththa</li>
+    </ul>
+    <div class="desc">
+      <p><span class="en">Boosted a post, got likes, and nobody bought? Paying an agency without knowing what you pay for? You are in the right place.</span><span class="si">Post එකක් boost කළා, ලයික් ආවා, කවුරුත් ගත්තේ නෑ? මොකටද ගෙවන්නේ කියලා නොදැනම agency එකකට ගෙවනවද? ඔයා ආවේ හරි තැනට.</span></p>
+      <p><span class="en">In one 3-hour class you learn to build the ad, use Ads Manager and set a budget. Then you do it yourself.</span><span class="si">පැය 3ක එක පන්තියකින් ad එක හදන්න, Ads Manager පාවිච්චි කරන්න, budget එක තීරණය කරන්න ඉගෙන ගන්නවා. ඊට පස්සේ ඔයාම කරනවා.</span></p>
+      <h2><span class="en">Why learn from me</span><span class="si">ඇයි මගෙන් ඉගෙන ගන්නේ?</span></h2>
+      <ul class="ticks"><li><i aria-hidden="true">🏆</i><span><span class="en">I run Meta ads for my own businesses in Sri Lanka</span><span class="si">ශ්‍රී ලංකාවේ මගේම ව්‍යාපාරවලට මම Meta ads දානවා</span></span></li><li><i aria-hidden="true">🏆</i><span><span class="en">Founder of Gurutharuva, and I teach Business Therapy</span><span class="si">ගුරුතරුවේ නිර්මාතෘ, Business Therapy උගන්වන්නෙත් මම</span></span></li><li><i aria-hidden="true">🏆</i><span><span class="en">ABNLP-certified trainer, so complex things stay simple</span><span class="si">ABNLP සහතිකලත් Trainer කෙනෙක්. අමාරු දේ සරලව කියලා දෙනවා</span></span></li><li><i aria-hidden="true">🏆</i><span><span class="en">Film and TV background: I know what makes people stop and look</span><span class="si">Film සහ TV පසුබිමක් තියෙනවා: මිනිස්සු නතර වෙලා බලන්නේ මොකටද කියලා දන්නවා</span></span></li></ul>
+      <h2><span class="en">What you get</span><span class="si">ඔයාට ලැබෙන දේ</span></h2>
+      <ul class="ticks"><li><i aria-hidden="true">✅</i><span><span class="en">3 live hours with me on Zoom</span><span class="si">Zoom හරහා මාත් එක්ක සජීවී පැය 3ක්</span></span></li><li><i aria-hidden="true">✅</i><span><span class="en">Your first campaign, set up in your own ad account</span><span class="si">ඔයාගේම ad account එකේ හදපු පළමු campaign එක</span></span></li><li><i aria-hidden="true">✅</i><span><span class="en">A Sinhala ad with a hook that stops the scroll</span><span class="si">Scroll එක නවත්වන hook එකක් තියෙන සිංහල ad එකක්</span></span></li><li><i aria-hidden="true">✅</i><span><span class="en">Tracking and a safe starting budget</span><span class="si">Tracking සහ ආරක්ෂිත ආරම්භක budget එකක්</span></span></li><li><i aria-hidden="true">✅</i><span><span class="en">The money math: what to keep, fix or switch off</span><span class="si">සල්ලි ගණන්: තියාගන්නේ, හදන්නේ, නවත්වන්නේ මොනවද</span></span></li><li><i aria-hidden="true">✅</i><span><span class="en">A 30-day plan for after the class</span><span class="si">පන්තියෙන් පස්සේ කරන්න දින 30 සැලැස්මක්</span></span></li></ul>
+      <ul class="ticks"><li><i aria-hidden="true">💰</i><span><span class="en">LKR 3,000/= for the full class</span><span class="si">සම්පූර්ණ පන්තියට LKR 3,000/=</span></span></li><li><i aria-hidden="true">📱</i><span><span class="en">No website needed. A WhatsApp number is enough</span><span class="si">Website එකක් ඕන නෑ. WhatsApp අංකයක් ඇති</span></span></li><li><i aria-hidden="true">❌</i><span><span class="en">Not for you if you have nothing to sell or no money for ads</span><span class="si">විකුණන්න දෙයක් හෝ ads වලට සල්ලි නැත්නම් මේක ඔයාට නෙවෙයි</span></span></li></ul>
+      <p><b>👉 <span class="en">Book your seat and stop burning your ad money.</span><span class="si">ආසනය වෙන් කරගන්න. Ad සල්ලි පුච්චන එක නවත්වන්න.</span></b></p>
+    </div>
+  </div>
+
+  <section class="card" id="reviews">
+    <div class="rev-head"><h2><span class="en">Reviews</span><span class="si">අදහස්</span></h2><b id="rev-sum"></b></div>
+    <div id="rev-list"><p class="empty"><span class="en">No reviews yet. Be the first.</span><span class="si">තාම අදහස් නෑ. පළවෙනියා වෙන්න.</span></p></div>
+    <form id="rev-form" novalidate>
+      <h3><span class="en">Write a review</span><span class="si">ඔයාගේ අදහස ලියන්න</span></h3>
+      <fieldset class="pick" aria-label="Rating"><input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5/5">★</label><input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4/5">★</label><input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3/5">★</label><input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2/5">★</label><input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1/5">★</label></fieldset>
+      <input type="text" id="rev-name" maxlength="60" autocomplete="name" aria-label="Name" placeholder="Name · නම">
+      <textarea id="rev-text" rows="4" maxlength="600" aria-label="Review" placeholder="Review · අදහස"></textarea>
+      <input class="hp" type="text" id="rev-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="rev-msg" role="status"></p>
+      <button class="btn" type="submit" id="rev-go"><span class="en">Send review</span><span class="si">අදහස යවන්න</span></button>
+    </form>
+  </section>
+</main>
+
+<aside class="card side">
+  <div class="banner"><small>GURUTHARUVA</small><b>Meta Ads</b><span class="l">Crash Course · 3 Hours</span></div>
+  <div class="side-body">
+    <h2>Meta Ads Crash Course</h2>
+    <p class="url">gurutharuva.com/courses/meta-ads</p>
+    <p><span class="en">Learn to run your own Facebook ads. Live, simple, practical.</span><span class="si">ඔයාගේම Facebook ads දාන්න ඉගෙන ගන්න. සජීවී, සරල, ප්‍රායෝගික.</span></p>
+    <div class="stats">
+      <div><b>3</b><span><span class="en">Hours</span><span class="si">පැය</span></span></div>
+      <div><b>7</b><span><span class="en">Modules</span><span class="si">මොඩියුල</span></span></div>
+      <div><b>1</b><span><span class="en">Day</span><span class="si">දවස</span></span></div>
+    </div>
+    <a class="btn" href="#" data-wa><span class="en">BOOK YOUR SEAT<br>LKR 3,000/=</span><span class="si">ආසනය වෙන් කරන්න<br>LKR 3,000/=</span></a>
+    <p><span class="en">Next class:</span><span class="si">ඊළඟ පන්තිය:</span> <b id="class-date"><span class="en">ask on WhatsApp</span><span class="si">WhatsApp එකෙන් අහන්න</span></b></p>
+    <p id="seat-line" hidden></p>
+    <div class="contact">
+      <div>WhatsApp <code>+94 70 765 6511</code><button class="copy" type="button" data-copy="+94 70 765 6511"></button></div>
+      <div><code>gurutharuva@gmail.com</code><button class="copy" type="button" data-copy="gurutharuva@gmail.com"></button></div>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="mbar"><a class="btn" href="#" data-wa><span class="en">BOOK YOUR SEAT<br>LKR 3,000/=</span><span class="si">ආසනය වෙන් කරන්න<br>LKR 3,000/=</span></a></div>
+<footer class="wrap">Gurutharuva · ජීවිතයට පාර කියන ගුරු තරුව ඔබමයි.</footer>
+
+<script>
+(function () {
+  /* SETTINGS: fill only when true. Empty = hidden / default text. */
+  var CLASS_DATE_EN = "";   // e.g. "Saturday, 10 January, 8.00 pm"
+  var CLASS_DATE_SI = "";   // e.g. "සෙනසුරාදා, ජනවාරි 10, රාත්‍රී 8.00"
+  var SEATS_EN = "", SEATS_SI = "";   // e.g. "30 seats only" - only if true
+  var PIXEL_ID = "";        // Meta Pixel ID when ready; empty = no tracking
+  var WHATSAPP = "94707656511";
+  var MSG = { en: "Hi! I want to join the Meta Ads crash course (LKR 3,000/=). Please send the next class date and how to pay.", si: "ආයුබෝවන්! මට Meta Ads ක්‍රෂ් කෝස් එකට (LKR 3,000/=) සම්බන්ධ වෙන්න ඕන. ඊළඟ පන්ති දිනය සහ ගෙවන හැටි එවන්න." };
+
+  var root = document.documentElement;
+  var enBtn = document.getElementById('lang-en');
+  var siBtn = document.getElementById('lang-si');
+  var labels = { en: { copy: 'Copy', done: 'Copied', manual: 'Select and copy' }, si: { copy: 'Copy', done: 'පිටපත් විය', manual: 'තෝරා පිටපත් කරන්න' } };
+  function lang() { return root.getAttribute('data-lang') === 'si' ? 'si' : 'en'; }
+  function resetCopy() { document.querySelectorAll('.copy').forEach(function (b) { b.textContent = labels[lang()].copy; }); }
+  function fillWa() {
+    var u = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG[lang()]);
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  function fillSettings() {
+    var l = lang(), d = l === 'si' ? CLASS_DATE_SI : CLASS_DATE_EN, s = l === 'si' ? SEATS_SI : SEATS_EN;
+    var de = document.getElementById('class-date');
+    if (d) { de.textContent = d; }
+    var se = document.getElementById('seat-line');
+    if (s) { se.textContent = s; se.hidden = false; }
+  }
+  function setLang(l, persist) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    enBtn.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    siBtn.setAttribute('aria-pressed', l === 'si' ? 'true' : 'false');
+    resetCopy(); fillWa(); fillSettings();
+    if (persist) {
+      try { localStorage.setItem('bt-ads-lang', l); } catch (e) {}
+      try { history.replaceState(null, '', '#' + l); } catch (e) {}
+    }
+  }
+  enBtn.addEventListener('click', function () { setLang('en', true); });
+  siBtn.addEventListener('click', function () { setLang('si', true); });
+
+  var start = null;
+  if (location.hash === '#si') start = 'si';
+  else if (location.hash === '#en') start = 'en';
+  else { try { start = localStorage.getItem('bt-ads-lang'); } catch (e) {} }
+  setLang(start === 'en' ? 'en' : 'si', false);
+
+  if (PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  }
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    a.addEventListener('click', function () { try { if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
+  });
+
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-copy');
+      var done = function () { b.textContent = labels[lang()].done; setTimeout(resetCopy, 1600); };
+      var manual = function () {
+        var code = b.parentElement.querySelector('code');
+        try { var r = document.createRange(); r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+        b.textContent = labels[lang()].manual;
+      };
+      try { navigator.clipboard.writeText(t).then(done, manual); } catch (e) { manual(); }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  /* VIDEO: paste the YouTube video ID (the part after v= or youtu.be/). */
+  var VIDEO_ID = "";
+  /* REVIEWS: paste the Google Apps Script web app URL. Empty = reviews arrive on WhatsApp. */
+  var REVIEWS_API = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var si = function () { return document.documentElement.getAttribute('data-lang') === 'si'; };
+
+  if (VIDEO_ID) {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VIDEO_ID) + '?rel=0';
+    f.title = 'Meta Ads Crash Course';
+    f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    $('video').replaceChildren(f);
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+  function stars(n) { n = Math.max(1, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  if (REVIEWS_API) {
+    fetch(REVIEWS_API).then(function (r) { return r.json(); }).then(function (j) {
+      var list = j.reviews || [];
+      if (!list.length) return;
+      var sum = 0;
+      $('rev-list').replaceChildren.apply($('rev-list'), list.map(function (r) {
+        sum += Number(r.stars);
+        var d = el('div', 'review', '');
+        d.append(el('div', 'who', r.name), el('div', 'st', stars(r.stars)), el('p', '', r.text), el('div', 'when', r.date));
+        return d;
+      }));
+      $('rev-sum').textContent = '★ ' + (sum / list.length).toFixed(1) + ' · ' + list.length;
+    }).catch(function () {});
+  }
+
+  function msg(en, s) { $('rev-msg').textContent = si() ? s : en; }
+  $('rev-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('rev-hp').value) return;
+    var picked = document.querySelector('input[name=stars]:checked');
+    var name = $('rev-name').value.trim(), text = $('rev-text').value.trim();
+    if (!picked || name.length < 2 || text.length < 5) { msg('Choose stars, then add your name and review.', 'තරු තෝරලා, නම සහ අදහස ලියන්න.'); return; }
+    if (!REVIEWS_API) {
+      window.open('https://wa.me/94707656511?text=' + encodeURIComponent('Review: ' + picked.value + '/5\n' + name + '\n' + text), '_blank', 'noopener');
+      msg('Press send in WhatsApp to share your review.', 'අදහස යවන්න WhatsApp එකේ send ඔබන්න.');
+      return;
+    }
+    $('rev-go').disabled = true;
+    fetch(REVIEWS_API, { method: 'POST', body: new URLSearchParams({ name: name, stars: picked.value, text: text }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw 0;
+        $('rev-form').reset();
+        msg('Thank you. Your review will appear after a quick check.', 'ස්තුතියි. පොඩි පරීක්ෂාවකින් පස්සේ අදහස පළ වෙයි.');
+      })
+      .catch(function () { msg('Could not send. Please try again.', 'යවන්න බැරි වුණා. නැවත උත්සාහ කරන්න.'); })
+      .then(function () { $('rev-go').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

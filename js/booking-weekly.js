@@ -1,7 +1,7 @@
 (function () {
   /* ---- Settings ---- */
   var API = 'https://script.google.com/macros/s/AKfycbwfVMskOrr4GVi6YRZKX0UY70-51_n6GX4PZuMfdU-OKMFAs3xX3yCZUdDoEuaNnjCFcg/exec';
-  var WA = 'https://wa.me/94715507060';
+  var WA = 'https://wa.me/94707656511';
   var SUN_TIMES = [[600, 750], [840, 930], [1020, 1290]];   /* start minutes, every 30 */
   var WEEK_TIMES = [[1080, 1290]];
   /* ---------------- */
