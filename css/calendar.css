@@ -95,3 +95,7 @@
 .yt-slot .yt-title{color:#8E8E93}
 .wk .yt-all,.yt-all{background:#C40000;color:#fff;font-weight:600}
 .wk .yt-all:hover,.yt-all:hover{background:#A30000}
+
+.wk-tl{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.wk-label{font-size:20px;font-weight:500;color:var(--wk-soft);padding-left:20px;border-left:1px solid #D2D2D7;line-height:1.2}
+@media(max-width:860px){.wk-label{border-left:0;padding-left:0;font-size:16px;width:100%}}

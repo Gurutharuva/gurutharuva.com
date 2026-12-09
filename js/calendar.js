@@ -54,7 +54,7 @@
       cols += '<div class="' + cls + '"><div class="wk-dow">' + DOW[i] + '</div><div class="wk-date">' + d.getDate() + '</div>' + evs + '</div>';
     }
     root.innerHTML =
-      '<div class="wk-head"><h2 class="wk-title">' + title + '</h2><div class="wk-nav">' +
+      '<div class="wk-head"><div class="wk-tl"><h2 class="wk-title">' + title + '</h2><span class="wk-label">Programs and workshops</span></div><div class="wk-nav">' +
       '<button class="wk-btn" type="button" data-wk="-1" aria-label="Previous week">‹</button>' +
       '<button class="wk-btn" type="button" data-wk="0">Today</button>' +
       '<button class="wk-btn" type="button" data-wk="1" aria-label="Next week">›</button></div></div>' +
