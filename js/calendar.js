@@ -7,12 +7,12 @@
      Weekly repeat: { weekly:3 (0=Sun..6=Sat), from:'YYYY-MM-DD', ... }
      Example: { date:'2026-12-19', title:'Meta Ads masterclass', time:'10:00 am', type:'workshop' } */
   var EVENTS = [
-    { weekly:2, from:'2026-12-01', type:'webinar', title:'පුංචි ව්‍යවසායකයා', poster:['පුංචි ව්‍යවසායකයා','Free Zoom webinar'], time:'8:00 pm',
+    { weekly:2, from:'2026-12-01', type:'webinar', access:'free', title:'පුංචි ව්‍යවසායකයා', poster:['පුංචි ව්‍යවසායකයා','Free Zoom webinar'], time:'8:00 pm',
       bg:'#C40000', ink:'#FFFFFF', tag:'Free webinar',
       desc:'A free weekly Zoom webinar for small business owners. A new topic every week, chosen by what entrepreneurs are asking for.',
       stats:[['Every Tue','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
       link:'gurutharuva.com', href:'https://wa.me/94707665511', btn:'Get the Zoom link' },
-    { weekly:3, from:'2026-12-09', type:'workshop', title:'Meta Ads Crash Course', poster:['Meta Ads','Crash Course'], bg:'#0866FF', ink:'#FFFFFF',
+    { weekly:3, from:'2026-12-09', type:'workshop', access:'paid', title:'Meta Ads Crash Course', poster:['Meta Ads','Crash Course'], bg:'#0866FF', ink:'#FFFFFF',
       tag:'Workshop', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
       length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' }
   ];
@@ -21,6 +21,7 @@
   var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var COLORS = { course:['#E0D45C','#131A2B'], workshop:['#131A2B','#EDEBE3'], webinar:['#BCA466','#131A2B'] };
   var off = 0;
+  function badge(e){ return e.access ? '<span class="wk-badge wk-badge--' + e.access + '">' + (e.access === 'free' ? 'Free' : 'Paid') + '</span>' : ''; }
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function key(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -46,7 +47,7 @@
         count++;
         var c = COLORS[e.type] || COLORS.course;
         if (e.poster) return '<button class="wk-ev wk-poster" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' +
-          '<i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 19 : 26) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span>' + (e.time ? '<span class="wk-p3">' + esc(e.time) + '</span>' : '') + '</button>';
+          '<i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i>' + badge(e) + '<span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 19 : 26) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span>' + (e.time ? '<span class="wk-p3">' + esc(e.time) + '</span>' : '') + '</button>';
         return '<button class="wk-ev" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' + esc(e.title) +
           (e.time ? '<small>' + esc(e.time) + '</small>' : '') + '</button>';
       }).join('');
@@ -73,7 +74,7 @@
       starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate(); }
     pop.innerHTML =
       (e.poster
-        ? '<div class="wk-art wk-art--poster" style="--ev:' + (e.bg || c[0]) + ';background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 26 : 38) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span><em>' + esc(e.chip || ((e.length || '') + ' · ' + (e.price || ''))) + '</em></div>'
+        ? '<div class="wk-art wk-art--poster" style="--ev:' + (e.bg || c[0]) + ';background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i>' + badge(e) + '<span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 26 : 38) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span><em>' + esc(e.chip || ((e.length || '') + ' · ' + (e.price || ''))) + '</em></div>'
         : '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>') +
       '<div class="wk-card" style="--ev:' + (e.bg || c[0]) + '"><p class="wk-tag">' + esc(e.tag || e.type) + '</p><h3>' + esc(e.title) + '</h3>' +
       (e.link ? '<p class="wk-link">' + esc(e.link) + '</p>' : '') +

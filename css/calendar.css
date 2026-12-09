@@ -62,3 +62,8 @@
 
 .wk-p3{font-size:13px;font-weight:600;opacity:.95}
 .wk-p1[lang=si]{font-family:"Noto Serif Sinhala","Iskoola Pota",serif;line-height:1.25}
+
+.wk-badge{align-self:flex-start;position:relative;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:980px;color:#fff;line-height:1.3}
+.wk-badge--free{background:#16A34A}
+.wk-badge--paid{background:#131A2B}
+.wk-art--poster .wk-badge{font-size:12px;padding:4px 11px}
