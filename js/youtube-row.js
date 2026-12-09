@@ -5,9 +5,9 @@
   if (!root) return;
   var CHANNEL = 'https://www.youtube.com/@Gurutharuva';
   var VIDEOS = [
-    { id:'EKpaCrGu6Jg', len:'16:54', tag:'Wealth Code · E02', bg:'#C40000', ink:'#fff', title:'සල්ලි හම්බු කළොත්, ලොකු අමාරුවක වැටෙනවා' },
+    { id:'UXWuYjG_6is', len:'25:46', tag:'Mirror Clinic · E02', bg:'#E0D45C', ink:'#131A2B', title:'ඔබ උත්සාහ කරනවා. ඒත් ජීවිතය වෙනස් වෙන්නේ නැද්ද?' },
     { id:'B9rJdknaMak', len:'32:26', tag:'Business Therapy · E02', bg:'#131A2B', ink:'#fff', title:'ඔයා හිතන තරම්, ඔයාගේ Business එක වටින්නේ නැහැ කියල ඔයා දන්නවද?' },
-    { id:'UXWuYjG_6is', len:'25:46', tag:'Mirror Clinic · E02', bg:'#E0D45C', ink:'#131A2B', title:'ඔබ උත්සාහ කරනවා. ඒත් ජීවිතය වෙනස් වෙන්නේ නැද්ද?' }
+    { id:'EKpaCrGu6Jg', len:'16:54', tag:'Wealth Code · E02', bg:'#C40000', ink:'#fff', title:'සල්ලි හම්බු කළොත්, ලොකු අමාරුවක වැටෙනවා' }
   ];
   var holder = root.hasAttribute('data-holder');   /* preview page: show empty card holders */
 
