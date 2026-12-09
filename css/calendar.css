@@ -35,7 +35,7 @@
 .wk-art{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
 .wk-art span{font:700 30px/1.1 -apple-system,"SF Pro Display",Figtree,Arial,sans-serif;letter-spacing:-.02em}
 .wk-card{padding:14px 16px 16px}
-.wk-tag{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0866FF}
+.wk-tag{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ev,#0866FF)}
 .wk-card h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .wk-link{margin:2px 0 8px;font-size:12px;color:#6E6E73}
 .wk-desc{margin:0 0 12px;font-size:13px;line-height:1.45;color:#424245}
@@ -48,7 +48,7 @@
 /* Vertical poster that fills the day tile */
 .wk-poster{flex:1;min-height:170px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 12px;border-radius:14px}
 .wk-p1{font-size:26px;line-height:1;font-weight:700;letter-spacing:-.02em}
-.wk-p2{align-self:flex-start;background:#fff;color:#0866FF;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:6px}
+.wk-p2{align-self:flex-start;background:#fff;color:var(--ev,#0866FF);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:6px}
 .wk-bars{position:absolute;left:12px;right:12px;bottom:0;display:flex;align-items:flex-end;gap:6px;height:64px}
 .wk-bars b{flex:1;background:#fff;border-radius:4px 4px 0 0}
 .wk-bars b:nth-child(1){height:30%;opacity:.35}.wk-bars b:nth-child(2){height:52%;opacity:.5}
@@ -58,4 +58,7 @@
 .wk-art--poster .wk-p1{font-size:38px;letter-spacing:-.02em}
 .wk-art--poster .wk-p2{font-size:15px;padding:6px 12px;position:relative}
 .wk-art--poster .wk-bars{left:auto;right:16px;width:100px;height:96px}
-.wk-art--poster em{position:relative;font-style:normal;font-size:12px;background:#0A2A66;color:#fff;padding:6px 12px;border-radius:980px;margin-top:6px}
+.wk-art--poster em{position:relative;font-style:normal;font-size:12px;background:rgba(0,0,0,.28);color:#fff;padding:6px 12px;border-radius:980px;margin-top:6px}
+
+.wk-p3{font-size:13px;font-weight:600;opacity:.95}
+.wk-p1[lang=si]{font-family:"Noto Serif Sinhala","Iskoola Pota",serif;line-height:1.25}
