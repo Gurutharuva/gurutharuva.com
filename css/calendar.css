@@ -44,3 +44,12 @@
 .wk-stats small{font-size:11px;color:#6E6E73}
 .wk-cta{display:block;text-align:center;background:#0866FF;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px;border-radius:980px}
 .wk-cta:hover{background:#0057E0}
+
+/* Vertical poster that fills the day tile */
+.wk-poster{flex:1;min-height:170px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 12px;border-radius:14px}
+.wk-p1{font-size:26px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.wk-p2{align-self:flex-start;background:#fff;color:#0866FF;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:6px}
+.wk-bars{position:absolute;left:12px;right:12px;bottom:0;display:flex;align-items:flex-end;gap:6px;height:64px}
+.wk-bars b{flex:1;background:#fff;border-radius:4px 4px 0 0}
+.wk-bars b:nth-child(1){height:30%;opacity:.35}.wk-bars b:nth-child(2){height:52%;opacity:.5}
+.wk-bars b:nth-child(3){height:76%;opacity:.7}.wk-bars b:nth-child(4){height:100%}
