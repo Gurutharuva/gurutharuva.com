@@ -5,7 +5,11 @@
 
   /* Add courses, workshops and webinars here. Dates are fixed (YYYY-MM-DD).
      Example: { date:'2026-12-19', title:'Meta Ads masterclass', time:'10:00 am', type:'workshop' } */
-  var EVENTS = [];
+  var EVENTS = [
+    { date:'2026-12-16', type:'workshop', title:'Meta Ads', bg:'#0866FF', ink:'#FFFFFF',
+      tag:'Workshop', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
+      length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' }
+  ];
 
   var DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -35,7 +39,7 @@
       var evs = EVENTS.filter(function(e){ return e.date === k; }).map(function(e){
         count++;
         var c = COLORS[e.type] || COLORS.course;
-        return '<button class="wk-ev" type="button" style="--ev:' + c[0] + ';--ev-ink:' + c[1] + '">' + esc(e.title) +
+        return '<button class="wk-ev" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' + esc(e.title) +
           (e.time ? '<small>' + esc(e.time) + '</small>' : '') + '</button>';
       }).join('');
       cols += '<div class="' + cls + '"><div class="wk-dow">' + DOW[i] + '</div><div class="wk-date">' + d.getDate() + '</div>' + evs + '</div>';
@@ -48,6 +52,35 @@
       '<div class="wk-grid">' + cols + '</div>' +
       (count ? '' : '<p class="wk-empty">Nothing scheduled this week.</p>');
   }
+
+  var pop = document.createElement('div');
+  pop.className = 'wk-pop'; pop.hidden = true; document.body.appendChild(pop);
+  var hideT;
+  function showCard(btn){
+    clearTimeout(hideT);
+    var e = EVENTS[+btn.getAttribute('data-ev')], c = COLORS[e.type] || COLORS.course;
+    var d = e.date.split('-'), when = new Date(+d[0], +d[1] - 1, +d[2]);
+    var starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate();
+    pop.innerHTML =
+      '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>' +
+      '<div class="wk-card"><p class="wk-tag">' + esc(e.tag || e.type) + '</p><h3>' + esc(e.title) + '</h3>' +
+      (e.link ? '<p class="wk-link">' + esc(e.link) + '</p>' : '') +
+      '<p class="wk-desc">' + esc(e.desc || '') + '</p>' +
+      '<div class="wk-stats"><div><b>' + starts + '</b><small>Starts</small></div><div><b>' + esc(e.length || '–') + '</b><small>Length</small></div><div><b>' + esc(e.price || '–') + '</b><small>Price</small></div></div>' +
+      '<a class="wk-cta" href="' + esc(e.href || '#') + '">' + esc(e.btn || 'View') + '</a></div>';
+    pop.hidden = false;
+    var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+    var y = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
+    pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (Math.max(8, y) + window.scrollY) + 'px';
+  }
+  function hideCard(){ hideT = setTimeout(function(){ pop.hidden = true; }, 150); }
+  root.addEventListener('mouseover', function(e){ var b = e.target.closest('[data-ev]'); if (b) showCard(b); });
+  root.addEventListener('mouseout', function(e){ if (e.target.closest('[data-ev]')) hideCard(); });
+  pop.addEventListener('mouseenter', function(){ clearTimeout(hideT); });
+  pop.addEventListener('mouseleave', hideCard);
+  document.addEventListener('click', function(e){ if (!e.target.closest('.wk-pop,[data-ev]')) pop.hidden = true; });
+  root.addEventListener('click', function(e){ var b = e.target.closest('[data-ev]'); if (b) showCard(b); });
 
   root.addEventListener('click', function(e){
     var b = e.target.closest('[data-wk]');
