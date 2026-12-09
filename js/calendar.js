@@ -46,7 +46,7 @@
         count++;
         var c = COLORS[e.type] || COLORS.course;
         if (e.poster) return '<button class="wk-ev wk-poster" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' +
-          '<i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1" lang="si" style="font-size:' + (e.poster[0].length > 12 ? 19 : 26) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span>' + (e.time ? '<span class="wk-p3">' + esc(e.time) + '</span>' : '') + '</button>';
+          '<i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 19 : 26) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span>' + (e.time ? '<span class="wk-p3">' + esc(e.time) + '</span>' : '') + '</button>';
         return '<button class="wk-ev" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' + esc(e.title) +
           (e.time ? '<small>' + esc(e.time) + '</small>' : '') + '</button>';
       }).join('');
@@ -73,7 +73,7 @@
       starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate(); }
     pop.innerHTML =
       (e.poster
-        ? '<div class="wk-art wk-art--poster" style="--ev:' + (e.bg || c[0]) + ';background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1" lang="si" style="font-size:' + (e.poster[0].length > 12 ? 26 : 38) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span><em>' + esc(e.chip || ((e.length || '') + ' · ' + (e.price || ''))) + '</em></div>'
+        ? '<div class="wk-art wk-art--poster" style="--ev:' + (e.bg || c[0]) + ';background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 26 : 38) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span><em>' + esc(e.chip || ((e.length || '') + ' · ' + (e.price || ''))) + '</em></div>'
         : '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>') +
       '<div class="wk-card" style="--ev:' + (e.bg || c[0]) + '"><p class="wk-tag">' + esc(e.tag || e.type) + '</p><h3>' + esc(e.title) + '</h3>' +
       (e.link ? '<p class="wk-link">' + esc(e.link) + '</p>' : '') +
