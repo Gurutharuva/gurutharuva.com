@@ -67,7 +67,9 @@
     else { var d = e.date.split('-'), when = new Date(+d[0], +d[1] - 1, +d[2]);
       starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate(); }
     pop.innerHTML =
-      '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>' +
+      (e.poster
+        ? '<div class="wk-art wk-art--poster" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="wk-p1">' + esc(e.poster[0]) + '</span><span class="wk-p2">' + esc(e.poster[1]) + '</span><em>' + esc(e.length || '') + ' · ' + esc(e.price || '') + '</em></div>'
+        : '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>') +
       '<div class="wk-card"><p class="wk-tag">' + esc(e.tag || e.type) + '</p><h3>' + esc(e.title) + '</h3>' +
       (e.link ? '<p class="wk-link">' + esc(e.link) + '</p>' : '') +
       '<p class="wk-desc">' + esc(e.desc || '') + '</p>' +

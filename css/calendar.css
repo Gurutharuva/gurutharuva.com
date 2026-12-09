@@ -53,3 +53,9 @@
 .wk-bars b{flex:1;background:#fff;border-radius:4px 4px 0 0}
 .wk-bars b:nth-child(1){height:30%;opacity:.35}.wk-bars b:nth-child(2){height:52%;opacity:.5}
 .wk-bars b:nth-child(3){height:76%;opacity:.7}.wk-bars b:nth-child(4){height:100%}
+
+.wk-art--poster{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;text-align:left;padding:22px 20px}
+.wk-art--poster .wk-p1{font-size:38px;letter-spacing:-.02em}
+.wk-art--poster .wk-p2{font-size:15px;padding:6px 12px;position:relative}
+.wk-art--poster .wk-bars{left:auto;right:16px;width:100px;height:96px}
+.wk-art--poster em{position:relative;font-style:normal;font-size:12px;background:#0A2A66;color:#fff;padding:6px 12px;border-radius:980px;margin-top:6px}
