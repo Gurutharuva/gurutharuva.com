@@ -86,3 +86,10 @@
 .yt-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:6px;margin:2px 4px 0}
 .yt-title{font-size:15px;line-height:1.5;font-weight:600;margin:0 4px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans Sinhala",Arial,sans-serif}
 @media(max-width:860px){.yt-grid{grid-template-columns:1fr}.yt-h{font-size:26px}}
+
+.yt-slot{border:1.5px dashed #C7C7CC;background:transparent;transform:none!important}
+.yt-slot .yt-thumb{background:#E8E8ED}
+.yt-slot .yt-play{background:#C7C7CC}
+.yt-slot .yt-len{background:#8E8E93}
+.yt-slot .yt-tag{background:#E8E8ED;color:#6E6E73}
+.yt-slot .yt-title{color:#8E8E93}
