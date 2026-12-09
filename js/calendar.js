@@ -4,9 +4,10 @@
   if (!root) return;
 
   /* Add courses, workshops and webinars here. Dates are fixed (YYYY-MM-DD).
+     Weekly repeat: { weekly:3 (0=Sun..6=Sat), from:'YYYY-MM-DD', ... }
      Example: { date:'2026-12-19', title:'Meta Ads masterclass', time:'10:00 am', type:'workshop' } */
   var EVENTS = [
-    { date:'2026-12-16', type:'workshop', title:'Meta Ads', bg:'#0866FF', ink:'#FFFFFF',
+    { weekly:3, from:'2026-12-09', type:'workshop', title:'Meta Ads', bg:'#0866FF', ink:'#FFFFFF',
       tag:'Workshop', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
       length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' }
   ];
@@ -36,7 +37,7 @@
     for (var i = 0; i < 7; i++){
       var d = new Date(start); d.setDate(start.getDate() + i);
       var k = key(d), cls = 'wk-col' + (k === todayKey ? ' is-today' : '') + (k < todayKey ? ' is-past' : '');
-      var evs = EVENTS.filter(function(e){ return e.date === k; }).map(function(e){
+      var evs = EVENTS.filter(function(e){ return e.weekly != null ? (d.getDay() === e.weekly && k >= (e.from || '')) : e.date === k; }).map(function(e){
         count++;
         var c = COLORS[e.type] || COLORS.course;
         return '<button class="wk-ev" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' + esc(e.title) +
@@ -59,8 +60,10 @@
   function showCard(btn){
     clearTimeout(hideT);
     var e = EVENTS[+btn.getAttribute('data-ev')], c = COLORS[e.type] || COLORS.course;
-    var d = e.date.split('-'), when = new Date(+d[0], +d[1] - 1, +d[2]);
-    var starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate();
+    var starts;
+    if (e.weekly != null) starts = 'Every ' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][e.weekly];
+    else { var d = e.date.split('-'), when = new Date(+d[0], +d[1] - 1, +d[2]);
+      starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate(); }
     pop.innerHTML =
       '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>' +
       '<div class="wk-card"><p class="wk-tag">' + esc(e.tag || e.type) + '</p><h3>' + esc(e.title) + '</h3>' +
