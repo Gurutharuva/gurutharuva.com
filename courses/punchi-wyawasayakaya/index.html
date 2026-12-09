@@ -91,6 +91,16 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
 
 .wa-mini{display:inline-block;margin-left:8px;background:#25D366;color:#fff!important;font:700 13px var(--sans);padding:6px 14px;border-radius:999px;text-decoration:none}
 .wa-mini:hover{filter:brightness(.95)}
+
+.hero{position:relative;width:100%;height:100%;background:#C40000;color:#fff;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:6% 7%}
+.hero .pill2{align-self:flex-start;background:#fff;color:#C40000;font-size:13px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:6px}
+.hero h2{font-size:clamp(30px,6vw,62px);line-height:1.2;font-weight:800;margin:0;max-width:62%}
+.hero .tag{align-self:flex-start;background:#fff;color:#C40000;font-size:clamp(13px,2vw,20px);font-weight:800;letter-spacing:.06em;padding:7px 16px;border-radius:8px}
+.hero .chip{align-self:flex-start;background:rgba(0,0,0,.28);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px}
+.hero .ppl{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:34%}
+.hero .bars{position:absolute;right:6%;bottom:0;display:flex;align-items:flex-end;gap:10px;height:30%;width:34%}
+.hero .bars b{flex:1;background:#fff;border-radius:8px 8px 0 0}
+.hero .bars b:nth-child(1){height:30%;opacity:.35}.hero .bars b:nth-child(2){height:55%;opacity:.5}.hero .bars b:nth-child(3){height:78%;opacity:.7}.hero .bars b:nth-child(4){height:100%}
 </style>
 </head>
 <body>
@@ -103,7 +113,14 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
 <main class="main">
   <div class="card">
     <h1>පුංචි ව්‍යවසායකයා</h1>
-    <div class="video" id="video"><div><div class="play"></div><span class="en">Video coming soon</span><span class="si">වීඩියෝව ළඟදීම</span></div></div>
+    <div class="video" id="video"><div class="hero">
+      <span class="pill2">FREE</span>
+      <h2 lang="si">පුංචි ව්‍යවසායකයා</h2>
+      <span class="tag">FREE ZOOM WEBINAR</span>
+      <span class="chip">Every Tuesday · 8:00 pm</span>
+      <svg class="ppl" viewBox="0 0 200 110" fill="#fff" aria-hidden="true"><circle cx="100" cy="30" r="20"/><path d="M62 92c0-22 17-36 38-36s38 14 38 36z"/><circle cx="40" cy="48" r="14" opacity=".6"/><path d="M12 92c0-16 12-26 28-26 8 0 15 3 20 8-6 5-9 11-10 18z" opacity=".6"/><circle cx="160" cy="48" r="14" opacity=".6"/><path d="M188 92c0-16-12-26-28-26-8 0-15 3-20 8 6 5 9 11 10 18z" opacity=".6"/></svg>
+      <span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+    </div></div>
     <ul class="meta">
       <li>💻 Zoom <span class="en">live</span><span class="si">සජීවී</span></li>
       <li>🗓️ <span class="en">Every Tuesday, 8 pm</span><span class="si">හැම අඟහරුවාදාම රෑ 8ට</span></li>
