@@ -11,7 +11,7 @@
       bg:'#C40000', ink:'#FFFFFF', tag:'Free webinar',
       desc:'A free weekly Zoom webinar for small business owners. A new topic every week, chosen by what entrepreneurs are asking for.',
       stats:[['Every Tue','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
-      link:'gurutharuva.com', href:'https://wa.me/94707665511', btn:'Get the Zoom link' },
+      link:'gurutharuva.com/courses/punchi-wyawasayakaya', href:'/courses/punchi-wyawasayakaya/', btn:'View webinar' },
     { weekly:3, from:'2026-12-09', type:'workshop', access:'paid', title:'Meta Ads Crash Course', poster:['Meta Ads','Crash Course'], bg:'#0866FF', ink:'#FFFFFF',
       tag:'Workshop', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
       length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' }
