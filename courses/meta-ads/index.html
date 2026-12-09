@@ -108,7 +108,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
 <body>
 <header class="bar"><div class="wrap">
   <a class="brand" href="../../">Gurutharuva</a>
-  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-en" aria-pressed="false">EN</button><button type="button" id="lang-si" aria-pressed="true">සිං</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-si" aria-pressed="true">සිං</button><button type="button" id="lang-en" aria-pressed="false">EN</button></div>
 </div></header>
 
 <div class="wrap layout">
@@ -216,17 +216,13 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
     resetCopy(); fillWa(); fillSettings();
     if (persist) {
       try { localStorage.setItem('bt-ads-lang', l); } catch (e) {}
-      try { history.replaceState(null, '', '#' + l); } catch (e) {}
     }
   }
   enBtn.addEventListener('click', function () { setLang('en', true); });
   siBtn.addEventListener('click', function () { setLang('si', true); });
 
-  var start = null;
-  if (location.hash === '#si') start = 'si';
-  else if (location.hash === '#en') start = 'en';
-  /* Sinhala always opens first. English only when the link ends in #en. */
-  setLang(start === 'en' ? 'en' : 'si', false);
+  /* Sinhala always opens first, whatever the link or earlier visits said. */
+  setLang('si', false);
 
   if (PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
