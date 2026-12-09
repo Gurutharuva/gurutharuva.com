@@ -225,7 +225,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
   var start = null;
   if (location.hash === '#si') start = 'si';
   else if (location.hash === '#en') start = 'en';
-  else { try { start = localStorage.getItem('bt-ads-lang'); } catch (e) {} }
+  /* Sinhala always opens first. English only when the link ends in #en. */
   setLang(start === 'en' ? 'en' : 'si', false);
 
   if (PIXEL_ID) {
