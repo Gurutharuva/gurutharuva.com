@@ -70,3 +70,19 @@
 /* Free / Paid badge uses the same white pill as the "Crash course" tag */
 .wk-badge,.wk-badge--free,.wk-badge--paid{background:#fff;color:var(--ev,#0866FF);border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.05em;padding:5px 9px}
 .wk-art--poster .wk-badge{font-size:15px;padding:6px 12px}
+
+/* YouTube row */
+.yt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.yt-h{font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0}
+.yt-all{display:inline-flex;align-items:center;text-decoration:none}
+.yt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.yt-card{display:flex;flex-direction:column;gap:10px;background:var(--wk-tile);border-radius:18px;padding:12px 12px 16px;text-decoration:none;color:var(--wk-ink);transition:transform .2s}
+.yt-card:hover{transform:translateY(-3px)}
+.yt-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;left:50%;top:50%;width:52px;height:36px;margin:-18px 0 0 -26px;background:rgba(255,0,0,.92);border-radius:10px}
+.yt-play::after{content:"";position:absolute;left:21px;top:10px;border-style:solid;border-width:8px 0 8px 14px;border-color:transparent transparent transparent #fff}
+.yt-len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:600;padding:2px 6px;border-radius:5px}
+.yt-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:6px;margin:2px 4px 0}
+.yt-title{font-size:15px;line-height:1.5;font-weight:600;margin:0 4px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans Sinhala",Arial,sans-serif}
+@media(max-width:860px){.yt-grid{grid-template-columns:1fr}.yt-h{font-size:26px}}
