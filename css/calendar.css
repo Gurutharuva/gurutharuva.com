@@ -99,3 +99,7 @@
 .wk-tl{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
 .wk-label{font-size:20px;font-weight:500;color:var(--wk-soft);padding-left:20px;border-left:1px solid #D2D2D7;line-height:1.2}
 @media(max-width:860px){.wk-label{border-left:0;padding-left:0;font-size:16px;width:100%}}
+
+/* Business Therapy posters: START / FIX word in yellow, no pill */
+.wk-p2--y,.wk-art--poster .wk-p2--y{background:transparent;color:#E0D45C;padding:0;border-radius:0;font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.02em}
+.wk-art--poster .wk-p2--y{font-size:30px}
