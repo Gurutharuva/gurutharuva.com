@@ -14,7 +14,17 @@
       link:'gurutharuva.com/courses/punchi-wyawasayakaya', href:'/courses/punchi-wyawasayakaya/', btn:'View webinar' },
     { weekly:3, from:'2026-12-09', type:'workshop', access:'paid', title:'Meta Ads Crash Course', poster:['Meta Ads','Crash Course'], bg:'#0866FF', ink:'#FFFFFF',
       tag:'Workshop', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
-      length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' }
+      length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' },
+    { weekly:6, from:'2026-12-12', type:'course', access:'paid', title:'Business Therapy START', poster:['Business Therapy','START'], time:'8:00 pm',
+      bg:'#131A2B', ink:'#E0D45C', tag:'Programme',
+      desc:'The first stage of Business Therapy: a live programme for people who want to start a business, taught live on Zoom.',
+      stats:[['Every Sat','Starts'],['8:00 pm','Time'],['Paid','Price']], chip:'Live on Zoom · Paid',
+      link:'gurutharuva.com/programs/business-therapy', href:'/programs/business-therapy/', btn:'View programme' },
+    { weekly:0, from:'2026-12-13', type:'course', access:'paid', title:'Business Therapy FIX', poster:['Business Therapy','FIX'], time:'8:00 pm',
+      bg:'#E0D45C', ink:'#131A2B', tag:'Programme',
+      desc:'The second stage of Business Therapy: a live programme for fixing what is not working in a business you already run.',
+      stats:[['Every Sun','Starts'],['8:00 pm','Time'],['Paid','Price']], chip:'Live on Zoom · Paid',
+      link:'gurutharuva.com/programs/business-therapy', href:'/programs/business-therapy/', btn:'View programme' }
   ];
 
   var DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
