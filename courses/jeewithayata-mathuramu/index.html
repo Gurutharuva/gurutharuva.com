@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="si" data-lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ජීවිතයට මතුරමු: a free weekly Zoom program, every Monday at 8 pm. By Gurutharuva.">
+<title>ජීවිතයට මතුරමු | Free Zoom program | Gurutharuva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#131A2B;--yellow:#F2D675;--red:#C40000;--bg:#F8F7F5;--card:#fff;--line:#E4E1D9;--soft:#6B6F7B;--sans:Figtree,"Noto Sans Sinhala","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#202124;font:16px/1.65 var(--sans)}
+:root[data-lang="si"] body{line-height:1.8}
+:root:not([data-lang="si"]) .si{display:none}
+:root[data-lang="si"] .en{display:none}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;line-height:1.35}
+p{margin:0}
+a{color:#1A5FB4}
+:focus-visible{outline:3px solid #1A5FB4;outline-offset:2px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:16px}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{font-weight:800;font-size:20px;color:var(--navy);text-decoration:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:6px 14px;font:700 13px var(--sans);cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding-block:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.main{display:grid;gap:20px}
+h1{font-size:22px;margin-bottom:16px}
+.video{aspect-ratio:16/9;background:var(--navy);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block}
+.play{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;margin:0 auto 12px}
+.play::after{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.meta{list-style:none;margin:18px 0;padding:0 0 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600}
+.desc{display:grid;gap:14px}
+.desc h2{font-size:18px;margin-top:8px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.ticks i{font-style:normal}
+.side{position:sticky;top:20px;padding:0;overflow:hidden}
+.banner{aspect-ratio:16/9;background:var(--navy);color:#fff;display:grid;align-content:center;padding:18px 22px;font-weight:800;line-height:1.05}
+.banner small{font-size:12px;letter-spacing:.16em;color:var(--yellow)}
+.banner b{font-size:34px;color:var(--yellow);line-height:1.25}.pill{display:inline-block;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:6px;margin-bottom:8px;justify-self:start}
+.banner span.l{font-size:22px}
+.side-body{padding:18px;display:grid;gap:14px}
+.side-body h2{font-size:18px}
+.side-body p{font-size:14px}
+.url{color:var(--soft);font-size:13px!important;margin-top:-10px!important;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--line);padding-block:12px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:18px}
+.stats span{font-size:12px;color:var(--soft)}
+.btn{display:block;width:100%;text-align:center;background:var(--yellow);color:var(--navy);border:0;border-radius:8px;padding:15px 18px;font:800 15px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.6;cursor:default}
+.mbar br{display:none}.mbar br+*{margin-left:6px}
+.rev-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.rev-head h2{font-size:18px}
+.review{padding-block:16px;border-bottom:1px solid var(--line)}
+.review .who{font-weight:700}
+.review .st,.pick label{color:#E0A800}
+.review p{white-space:pre-wrap;overflow-wrap:anywhere}
+.review .when{font-size:13px;color:var(--soft)}
+.empty{color:var(--soft);padding-block:8px 16px;border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px;margin-top:20px}
+form h3{font-size:16px}
+input[type=text],textarea{width:100%;font:16px var(--sans);padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:34px;line-height:1;cursor:pointer;color:#D5D2C8}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:#E0A800}
+.pick input:focus-visible+label{outline:3px solid #1A5FB4}
+.hp{position:absolute;left:-9999px}
+.contact{display:grid;gap:6px;font-size:14px}
+.copy{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:600 12px var(--sans);cursor:pointer;margin-left:6px}
+code{font:600 14px var(--sans);user-select:all;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40px}
+.mbar{display:none}
+@media (max-width:860px){
+ .layout{grid-template-columns:minmax(0,1fr);padding-block:16px}
+ .side{position:static}
+ .card{padding:18px}
+ .side.card{padding:0}
+ .mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+ footer{padding-bottom:110px}
+}
+
+.wa-mini{display:inline-block;margin-left:8px;background:#25D366;color:#fff!important;font:700 13px var(--sans);padding:6px 14px;border-radius:999px;text-decoration:none}
+.wa-mini:hover{filter:brightness(.95)}
+
+.hero{position:relative;width:100%;height:100%;background:#E0D45C;color:#131A2B;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:6% 7%}
+.hero .pill2{align-self:flex-start;background:#131A2B;color:#E0D45C;font-size:13px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:6px}
+.hero h2{font-size:clamp(26px,4.8vw,50px);line-height:1.25;font-weight:800;margin:0;max-width:64%}
+.hero .tag{align-self:flex-start;background:#131A2B;color:#E0D45C;font-size:clamp(13px,2vw,20px);font-weight:800;letter-spacing:.06em;padding:7px 16px;border-radius:8px}
+.hero .chip{align-self:flex-start;background:rgba(19,26,43,.12);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px}
+.hero .ppl{position:absolute;right:6%;top:12%;width:24%}
+.hero .bars{position:absolute;right:6%;bottom:0;display:flex;align-items:flex-end;gap:10px;height:30%;width:26%}
+.hero .bars b{flex:1;background:#131A2B;border-radius:8px 8px 0 0}
+.hero .bars b:nth-child(1){height:30%;opacity:.35}.hero .bars b:nth-child(2){height:55%;opacity:.5}.hero .bars b:nth-child(3){height:78%;opacity:.7}.hero .bars b:nth-child(4){height:100%}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../../">Gurutharuva</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-si" aria-pressed="true">සිං</button><button type="button" id="lang-en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<div class="wrap layout">
+<main class="main">
+  <div class="card">
+    <h1>ජීවිතයට මතුරමු</h1>
+    <div class="video" id="video"><div class="hero">
+      <span class="pill2"><span class="en">FREE</span><span class="si">නොමිලයේ</span></span>
+      <h2 lang="si">ජීවිතයට මතුරමු</h2>
+      <span class="tag">FREE ZOOM PROGRAM</span>
+      <span class="chip">Every Monday · 8:00 pm</span>
+      <svg class="ppl" viewBox="0 0 200 110" fill="#131A2B" aria-hidden="true"><circle cx="100" cy="30" r="20"/><path d="M62 92c0-22 17-36 38-36s38 14 38 36z"/><circle cx="40" cy="48" r="14" opacity=".6"/><path d="M12 92c0-16 12-26 28-26 8 0 15 3 20 8-6 5-9 11-10 18z" opacity=".6"/><circle cx="160" cy="48" r="14" opacity=".6"/><path d="M188 92c0-16-12-26-28-26-8 0-15 3-20 8 6 5 9 11 10 18z" opacity=".6"/></svg>
+      <span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+    </div></div>
+    <ul class="meta">
+      <li>💻 Zoom <span class="en">live</span><span class="si">සජීවී</span></li>
+      <li>🗓️ <span class="en">Every Monday, 8 pm</span><span class="si">හැම සඳුදාම රෑ 8ට</span></li>
+      <li>🏷️ <span class="en">Free</span><span class="si">නොමිලයේ</span></li>
+    </ul>
+    <div class="desc">
+      <p><span class="en">Join a free live Zoom program every Monday at 8 pm.</span><span class="si">හැම සඳුදාම රෑ 8ට නොමිලයේ සජීවී Zoom වැඩසටහනකට එන්න.</span></p>
+      <h2><span class="en">What you get</span><span class="si">ඔයාට ලැබෙන දේ</span></h2>
+      <ul class="ticks">
+        <li><i aria-hidden="true">✅</i><span><span class="en">A free live program on Zoom, every week</span><span class="si">හැම සතියකම නොමිලයේ Zoom සජීවී වැඩසටහනක්</span></span></li>
+        <li><i aria-hidden="true">💰</i><span><span class="en">No payment needed</span><span class="si">කිසිම ගෙවීමක් නෑ</span></span></li>
+      </ul>
+      <p><b>👉 <span class="en">Message us on WhatsApp to get the Zoom link.</span><span class="si">Zoom link එක ගන්න WhatsApp එකෙන් මැසේජ් එකක් දාන්න.</span></b></p>
+    </div>
+  </div>
+</main>
+
+<aside class="card side">
+  <div class="banner"><span class="pill"><span class="en">FREE</span><span class="si">නොමිලයේ</span></span><small>GURUTHARUVA</small><b>ජීවිතයට මතුරමු</b><span class="l">Free Zoom program · Every Mon 8 pm</span></div>
+  <div class="side-body">
+    <h2>ජීවිතයට මතුරමු</h2>
+    <p class="url">gurutharuva.com/courses/jeewithayata-mathuramu</p>
+    <p><span class="en">A free weekly Zoom program, every Monday.</span><span class="si">සතිපතා සඳුදා නොමිලයේ Zoom වැඩසටහනක්.</span></p>
+    <div class="stats">
+      <div><b><span class="en">Free</span><span class="si">Free</span></b><span><span class="en">Price</span><span class="si">නොමිලයේ</span></span></div>
+      <div><b><span class="en">Mon</span><span class="si">සඳු</span></b><span><span class="en">Every week</span><span class="si">සතිපතා</span></span></div>
+      <div><b>8 pm</b><span><span class="en">Time</span><span class="si">වේලාව</span></span></div>
+    </div>
+    <a class="btn" href="#" data-wa><span class="en">GET THE ZOOM LINK<br>FREE</span><span class="si">Zoom link එක ගන්න<br>නොමිලයේ</span></a>
+    <div class="contact">
+      <div>WhatsApp <code>+94 70 766 5511</code><a class="wa-mini" href="#" data-wa><span class="en">Message us</span><span class="si">මැසේජ් කරන්න</span></a></div>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="mbar"><a class="btn" href="#" data-wa><span class="en">GET THE ZOOM LINK<br>FREE</span><span class="si">Zoom link එක ගන්න<br>නොමිලයේ</span></a></div>
+<footer class="wrap">Gurutharuva · ජීවිතයට පාර කියන ගුරු තරුව ඔබමයි.</footer>
+
+<script>
+(function () {
+  var WHATSAPP = "94707665511";
+  var MSG = { en: "Hi! I want to join the free Jeewithayata Mathuramu Zoom program (Monday 8 pm). Please send the Zoom link.", si: "ආයුබෝවන්! මට නොමිලයේ පැවැත්වෙන ජීවිතයට මතුරමු Zoom වැඩසටහනට (සඳුදා රෑ 8ට) සම්බන්ධ වෙන්න ඕන. Zoom link එක එවන්න." };
+
+  var root = document.documentElement;
+  var enBtn = document.getElementById('lang-en');
+  var siBtn = document.getElementById('lang-si');
+  var labels = { en: { copy: 'Copy', done: 'Copied', manual: 'Select and copy' }, si: { copy: 'Copy', done: 'පිටපත් විය', manual: 'තෝරා පිටපත් කරන්න' } };
+  function lang() { return root.getAttribute('data-lang') === 'si' ? 'si' : 'en'; }
+  function resetCopy() { document.querySelectorAll('.copy').forEach(function (b) { b.textContent = labels[lang()].copy; }); }
+  function fillWa() {
+    var u = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG[lang()]);
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  function fillSettings() {
+  }
+  function setLang(l, persist) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    enBtn.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    siBtn.setAttribute('aria-pressed', l === 'si' ? 'true' : 'false');
+    resetCopy(); fillWa(); fillSettings();
+    if (persist) {
+      try { localStorage.setItem('bt-ads-lang', l); } catch (e) {}
+    }
+  }
+  enBtn.addEventListener('click', function () { setLang('en', true); });
+  siBtn.addEventListener('click', function () { setLang('si', true); });
+
+  /* Sinhala always opens first, whatever the link or earlier visits said. */
+  setLang('si', false);
+
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-copy');
+      var done = function () { b.textContent = labels[lang()].done; setTimeout(resetCopy, 1600); };
+      var manual = function () {
+        var code = b.parentElement.querySelector('code');
+        try { var r = document.createRange(); r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+        b.textContent = labels[lang()].manual;
+      };
+      try { navigator.clipboard.writeText(t).then(done, manual); } catch (e) { manual(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -7,6 +7,11 @@
      Weekly repeat: { weekly:3 (0=Sun..6=Sat), from:'YYYY-MM-DD', ... }
      Example: { date:'2026-12-19', title:'Meta Ads masterclass', time:'10:00 am', type:'workshop' } */
   var EVENTS = [
+    { weekly:1, from:'2026-12-14', type:'webinar', access:'free', title:'ජීවිතයට මතුරමු', poster:['ජීවිතයට මතුරමු','Free Zoom program'], time:'8:00 pm',
+      bg:'#E0D45C', ink:'#131A2B', bd:'#131A2B', tag:'Free program',
+      desc:'A free weekly Zoom program, every Monday evening.',
+      stats:[['Every Mon','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
+      link:'gurutharuva.com/courses/jeewithayata-mathuramu', href:'/courses/jeewithayata-mathuramu/', btn:'View program' },
     { weekly:2, from:'2026-12-01', type:'webinar', access:'free', title:'පුංචි ව්‍යවසායකයා', poster:['පුංචි ව්‍යවසායකයා','Free Zoom webinar'], time:'8:00 pm',
       bg:'#C40000', ink:'#FFFFFF', tag:'Free webinar',
       desc:'A free weekly Zoom webinar for small business owners. A new topic every week, chosen by what entrepreneurs are asking for.',
@@ -56,9 +61,9 @@
       var evs = EVENTS.filter(function(e){ return e.weekly != null ? (d.getDay() === e.weekly && k >= (e.from || '')) : e.date === k; }).map(function(e){
         count++;
         var c = COLORS[e.type] || COLORS.course;
-        if (e.poster) return '<button class="wk-ev wk-poster" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' +
+        if (e.poster) return '<button class="wk-ev wk-poster" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + (e.bd ? ';--bd:' + e.bd : '') + '">' +
           '<i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i>' + badge(e) + '<span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 19 : 26) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2' + (e.p2y ? ' wk-p2--y' : '') + '">' + esc(e.poster[1]) + '</span>' + (e.time ? '<span class="wk-p3">' + esc(e.time) + '</span>' : '') + '</button>';
-        return '<button class="wk-ev" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + '">' + esc(e.title) +
+        return '<button class="wk-ev" type="button" data-ev="' + EVENTS.indexOf(e) + '" style="--ev:' + (e.bg || c[0]) + ';--ev-ink:' + (e.ink || c[1]) + (e.bd ? ';--bd:' + e.bd : '') + '">' + esc(e.title) +
           (e.time ? '<small>' + esc(e.time) + '</small>' : '') + '</button>';
       }).join('');
       cols += '<div class="' + cls + '"><div class="wk-dow">' + DOW[i] + '</div><div class="wk-date">' + d.getDate() + '</div>' + evs + '</div>';
@@ -84,7 +89,7 @@
       starts = DOW[(when.getDay() + 6) % 7] + ', ' + MON[when.getMonth()].slice(0,3) + ' ' + when.getDate(); }
     pop.innerHTML =
       (e.poster
-        ? '<div class="wk-art wk-art--poster" style="--ev:' + (e.bg || c[0]) + ';background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i>' + badge(e) + '<span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 26 : 38) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2' + (e.p2y ? ' wk-p2--y' : '') + '">' + esc(e.poster[1]) + '</span><em>' + esc(e.chip || ((e.length || '') + ' · ' + (e.price || ''))) + '</em></div>'
+        ? '<div class="wk-art wk-art--poster" style="--ev:' + (e.bg || c[0]) + ';background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + (e.bd ? ';--bd:' + e.bd : '') + '"><i class="wk-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i>' + badge(e) + '<span class="wk-p1"' + (/[\u0D80-\u0DFF]/.test(e.poster[0]) ? ' lang="si"' : '') + ' style="font-size:' + (e.poster[0].length > 12 ? 26 : 38) + 'px">' + esc(e.poster[0]) + '</span><span class="wk-p2' + (e.p2y ? ' wk-p2--y' : '') + '">' + esc(e.poster[1]) + '</span><em>' + esc(e.chip || ((e.length || '') + ' · ' + (e.price || ''))) + '</em></div>'
         : '<div class="wk-art" style="background:' + (e.bg || c[0]) + ';color:' + (e.ink || c[1]) + '"><span>' + esc(e.title) + '</span></div>') +
       '<div class="wk-card" style="--ev:' + (e.bg || c[0]) + '"><p class="wk-tag">' + esc(e.tag || e.type) + '</p><h3>' + esc(e.title) + '</h3>' +
       (e.link ? '<p class="wk-link">' + esc(e.link) + '</p>' : '') +

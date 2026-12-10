@@ -103,3 +103,4 @@
 /* Business Therapy posters: START / FIX word in yellow, no pill */
 .wk-p2--y,.wk-art--poster .wk-p2--y{background:transparent;color:#E0D45C;padding:0;border-radius:0;font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.02em}
 .wk-art--poster .wk-p2--y{font-size:30px}
+.wk-badge,.wk-badge--free,.wk-badge--paid{color:var(--bd,var(--ev,#0866FF))}
