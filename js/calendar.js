@@ -7,7 +7,7 @@
      Weekly repeat: { weekly:3 (0=Sun..6=Sat), from:'YYYY-MM-DD', ... }
      Example: { date:'2026-12-19', title:'Meta Ads masterclass', time:'10:00 am', type:'workshop' } */
   var EVENTS = [
-    { weekly:1, from:'2026-12-14', type:'webinar', access:'free', title:'ජීවිතයට මතුරමු', poster:['ජීවිතයට මතුරමු','Free Zoom program'], time:'8:00 pm',
+    { weekly:1, from:'2026-12-07', type:'webinar', access:'free', title:'ජීවිතයට මතුරමු', poster:['ජීවිතයට මතුරමු','Free Zoom program'], time:'8:00 pm',
       bg:'#E0D45C', ink:'#131A2B', bd:'#131A2B', tag:'Free program',
       desc:'A free weekly Zoom program, every Monday evening.',
       stats:[['Every Mon','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
