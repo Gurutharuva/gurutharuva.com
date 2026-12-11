@@ -102,12 +102,29 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
 .hero .bars b{flex:1;background:#fff;border-radius:8px 8px 0 0}
 .hero .bars b:nth-child(1){height:30%;opacity:.35}.hero .bars b:nth-child(2){height:55%;opacity:.5}.hero .bars b:nth-child(3){height:78%;opacity:.7}.hero .bars b:nth-child(4){height:100%}
 </style>
+<link rel="stylesheet" href="../../css/header.css">
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <a class="brand" href="../../">Gurutharuva</a>
-  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-si" aria-pressed="true">සිං</button><button type="button" id="lang-en" aria-pressed="false">EN</button></div>
-</div></header>
+<header class="site-header">
+  <div class="sh-wrap">
+    <a class="sh-brand" href="../../">
+      <img src="../../assets/img/logo.png" alt="">
+      <span><b>Gurutharuva</b><small>ගුරුතරුව</small></span>
+    </a>
+    <nav class="sh-nav" id="sh-nav" aria-label="Main">
+      <div class="sh-group"><a class="sh-parent" href="../../programs/">Programmes</a><div class="sh-sub"><a href="../../programs/mirror-clinic/">Mirror Clinic</a><a href="../../programs/business-therapy/">Business Therapy</a><a href="../../programs/wealth-code/">Wealth Code</a></div></div>
+      <div class="sh-group"><a class="sh-parent" href="../../courses/">Courses</a><div class="sh-sub"><a href="../../courses/meta-ads/">Meta Ads Crash Course</a></div></div>
+      <div class="sh-group"><a class="sh-parent" href="../../courses/#jeewithayata-mathuramu">Free Live Sessions</a><div class="sh-sub"><a href="../../courses/jeewithayata-mathuramu/">ජීවිතයට මතුරමු</a><a href="../../courses/punchi-wyawasayakaya/" aria-current="page">පුංචි ව්‍යවසායකයා</a></div></div>
+      <a href="../../resources/">Resources</a>
+      <a href="../../journal/">Journal</a>
+      <a href="../../publications/">Publications</a>
+      <a href="../../bookings/">Bookings</a>
+    </nav>
+    <a class="sh-cta" href="https://wa.me/94707665511" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>Talk on WhatsApp</span></a>
+    <button class="sh-toggle" type="button" aria-expanded="false" aria-controls="sh-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="wrap" style="display:flex;justify-content:flex-end;padding-top:14px"><div class="lang" role="group" aria-label="Language"><button type="button" id="lang-si" aria-pressed="true">සිංහල</button><button type="button" id="lang-en" aria-pressed="false">English</button></div></div>
 
 <div class="wrap layout">
 <main class="main">
@@ -215,6 +232,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-block:20px 40p
     });
   });
 })();
+</script>
+<script>
+(function(){var h=document.querySelector('.site-header'),b=document.querySelector('.sh-toggle');if(h&&b){b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o);});}})();
 </script>
 </body>
 </html>
