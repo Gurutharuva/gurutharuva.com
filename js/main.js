@@ -3,7 +3,7 @@
 const SUPABASE_URL = '';
 const SUPABASE_ANON_KEY = '';
 const BOOKINGS_ON = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
-const WHATSAPP_HELP = 'Please message us on WhatsApp: +94 70 766 5511.';
+const WHATSAPP_HELP = 'Please message us on WhatsApp: +94 70 7 66 55 11.';
 
 const rpc = async (fn, body = {}) => {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
