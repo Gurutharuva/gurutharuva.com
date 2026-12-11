@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="si" data-lang="si">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -331,6 +331,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sk2-layout{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
 .sk2-main{display:grid;gap:16px;min-width:0}
 .sk2-card,.sk2-main>section,.sk2-more{background:#fff;border:1px solid #E5E3DE;border-radius:12px;padding:24px;margin:0}
+.sk2-top{position:relative}
+.sk2-lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid #D9D6CE;border-radius:6px;overflow:hidden;z-index:3;background:#fff}
+.sk2-lang button{border:0;background:#fff;padding:6px 12px;font:700 12px/1 var(--sans,inherit);cursor:pointer;color:#3C4052}
+.sk2-lang button[aria-pressed="true"]{background:#131A2B;color:#fff}
 .sk2-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 6px}
 .sk2 h1{font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:800;margin:0;letter-spacing:0;font-family:inherit;text-wrap:balance}
 .sk2-rate{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:#6B6F7E;font-weight:600}
@@ -435,10 +439,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <a class="brand" href="../../"><b>Gurutharuva</b><i>ගුරුතරුව</i></a>
       <nav class="nav" aria-label="Page sections"><a href="#sessions"><span class="en">The sessions</span><span class="si">සැසි</span></a><a href="#included"><span class="en">What is included</span><span class="si">ඇතුළත් දේ</span></a><a href="#faq"><span class="en">Questions</span><span class="si">ප්‍රශ්න</span></a><a href="../"><span class="en">All programmes</span><span class="si">සියලු වැඩසටහන්</span></a></nav>
       <div class="top-right">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" id="lang-en" aria-pressed="true">EN</button>
-          <button type="button" id="lang-si" aria-pressed="false">සිං</button>
-        </div>
         <a class="btn small" href="https://wa.me/94707665511" data-wa target="_blank" rel="noopener"><span class="en">Book your seat</span><span class="si">ආසනය වෙන් කරගන්න</span></a>
       </div>
   </div>
@@ -446,9 +446,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <div class="sk2"><div class="sk2-layout">
 <div class="sk2-main">
 <article class="sk2-card sk2-top" id="top">
+  <div class="sk2-lang" role="group" aria-label="Language"><button type="button" id="lang-si" aria-pressed="true">සිංහල</button><button type="button" id="lang-en" aria-pressed="false">English</button></div>
   <p class="sk2-eyebrow"><span class="en">Business Therapy &middot; Stage 1 of 3 &middot; Start</span><span class="si">Business Therapy &middot; 3 න් 1 වන අදියර &middot; Start</span></p>
   <h1>Business Therapy: Start</h1>
-  <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate"><span class="en">No reviews yet</span><span class="si">තවම සමාලෝචන නැහැ</span></span></div>
+  <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate"><span class="en">No reviews yet</span><span class="si">තවම ඔබේ අදහස් නැහැ</span></span></div>
   <!-- VIDEO: paste your YouTube link into data-video below (e.g. https://youtu.be/XXXXXXXXXXX). Empty = shows "coming soon". Optional: data-duration="3:04" shows the length badge. -->
           <div class="sk2-player" id="sk-player" data-video="" data-duration="" style="--poster:url(../../assets/img/banner-business-therapy.webp)">
             <img class="sk2-poster" src="../../assets/img/banner-business-therapy.webp" alt="Business Therapy">
@@ -460,9 +461,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <div class="sk2-body">
             <p><b><span class="en">From idea to <em>first customer</em> in four live sessions.</span><span class="si">අදහසක සිට <em>පළමු පාරිභෝගිකයා</em> දක්වා, සජීවී සැසි හතරකින්.</span></b></p>
             <p><span class="en">Four live sessions, one a week for four weeks. You change how you think in the first two, then build the business itself in the last two. You work on your own idea between sessions, so you finish with a real business and not a notebook of notes.</span><span class="si">සතියකට එක් සජීවී සැසියක්, සති හතරක් පුරා. මුල් සති දෙකේදී ඔයා හිතන විදිහ වෙනස් කරගන්නවා; අන්තිම සති දෙකේදී ව්‍යාපාරය ම ගොඩනඟනවා. සැසි අතර කාලයේදී ඔයාගේම අදහස මත වැඩ කරන නිසා, අවසානයේ ඔයාට ලැබෙන්නේ සටහන් පොතක් නෙවෙයි, සැබෑ ව්‍යාපාරයක්.</span></p>
-            <h2><span class="en">Why Learn From Me</span><span class="si">මගෙන් ඉගෙන ගන්නේ ඇයි</span></h2>
+            <h2><span class="en">Why Learn From Me</span><span class="si">පුහුණුකරු කවුද?</span></h2>
             <ul><li>🏆<span><span class="en">Taught live by Darshana Godawaththa, ABNLP-certified NLP coach</span><span class="si">සජීවීව උගන්වන්නේ ABNLP සහතික ලත් NLP පුහුණුකරු Darshana Godawaththa</span></span></li><li>🏆<span><span class="en">Limited to 30 seats, so you get real feedback</span><span class="si">ආසන 30කට පමණක් සීමා වෙලා, ඒ නිසා සැබෑ ප්‍රතිචාර ලැබෙනවා</span></span></li><li>🏆<span><span class="en">Sinhala and English, live on Zoom</span><span class="si">සිංහල සහ ඉංග්‍රීසි, Zoom එකෙන් සජීවීව</span></span></li><li>🏆<span><span class="en">ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span><span class="si">ABNLP සහතික ලත්: NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy සහ Train the Trainer</span></span></li></ul>
-            <h2 id="included"><span class="en">Everything that is included</span><span class="si">ඇතුළත් සියල්ල</span></h2>
+            <h2 id="included"><span class="en">Everything that is included</span><span class="si">ඔයාට ලැබෙන දේ</span></h2>
             <ul><li>✅<span><b><span class="en">Four live training sessions</span><span class="si">සජීවී පුහුණු සැසි හතරක්</span></b> — <span class="en">Taught live on Zoom, one a week, while you build your business as you go.</span><span class="si">Zoom එකෙන් සජීවීව, සතියකට එකක් බැගින්, ඔයාගේ ව්‍යාපාරය ගොඩනඟමින්.</span></span></li><li>✅<span><b><span class="en">Worksheets, templates and checklists</span><span class="si">වැඩ පත්‍රිකා, සැකිලි සහ චෙක්ලිස්ට්</span></b> — <span class="en">Resource materials for every session.</span><span class="si">සෑම සැසියකටම සම්පත්.</span></span></li><li>✅<span><b><span class="en">1-to-1 guidance</span><span class="si">පුද්ගලික මාර්ගෝපදේශනය</span></b> — <span class="en">Personal support with your own business challenges.</span><span class="si">ඔයාගේම ව්‍යාපාර අභියෝග සඳහා පුද්ගලික සහාය.</span></span></li><li>✅<span><b><span class="en">Tailored coaching</span><span class="si">ඔයාට හැඩගැසුණු මග පෙන්වීම</span></b> — <span class="en">Practical advice based on your idea, goals and progress.</span><span class="si">ඔයාගේ අදහස, ඉලක්ක සහ ප්‍රගතිය අනුව ප්‍රායෝගික උපදෙස්.</span></span></li><li>✅<span><b><span class="en">Between-session support</span><span class="si">සැසි අතර සහාය</span></b> — <span class="en">Get your questions answered and stay accountable.</span><span class="si">ඔයාගේ ප්‍රශ්නවලට පිළිතුරු ගන්න, වගවීමෙන් ඉන්න.</span></span></li><li>✅<span><b><span class="en">A cohort of 30, no more</span><span class="si">ආසන 30කට සීමා වූ කණ්ඩායමක්</span></b> — <span class="en">Every student gets personal attention and real feedback.</span><span class="si">සෑම සිසුවෙකුටම පුද්ගලික අවධානයක් සහ සැබෑ ප්‍රතිචාරයක්.</span></span></li></ul>
             <p>💰 <b><span class="en">All of it, one payment</span><span class="si">මේ සියල්ල, එක ගෙවීමකට</span></b> · <b>LKR 15,000</b></p>
             <h2><span class="en">The four weeks</span><span class="si">සති හතර</span></h2>
@@ -540,10 +541,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 <section id="reviews">
   <div class="wrap">
-    <div class="rv-head"><div class="sec-head"><div class="eyebrow"><span class="en">Reviews</span><span class="si">සමාලෝචන</span></div><h2><span class="en">What students say</span><span class="si">සිසුන් කියන දේ</span></h2></div><b id="rev-sum"></b></div>
-    <div id="rev-list"><p class="rv-empty"><span class="en">No reviews yet. Be the first.</span><span class="si">තවම සමාලෝචන නැහැ. පළමුවැන්නා වෙන්න.</span></p></div>
+    <div class="rv-head"><div class="sec-head"><div class="eyebrow"><span class="en">Reviews</span><span class="si">ඔබේ අදහස්</span></div><h2><span class="en">What students say</span><span class="si">සිසුන් කියන දේ</span></h2></div><b id="rev-sum"></b></div>
+    <div id="rev-list"><p class="rv-empty"><span class="en">No reviews yet. Be the first.</span><span class="si">තවම ඔබේ අදහස් නැහැ. පළමුවැන්නා වෙන්න.</span></p></div>
     <form id="rev-form" novalidate>
-      <h3><span class="en">Write a review</span><span class="si">සමාලෝචනයක් ලියන්න</span></h3>
+      <h3><span class="en">Write a review</span><span class="si">ඔබේ අදහස් එක් කරන්න</span></h3>
       <fieldset class="pick" aria-label="Rating"><input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5/5">★</label><input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4/5">★</label><input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3/5">★</label><input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2/5">★</label><input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1/5">★</label></fieldset>
       <input type="text" id="rev-name" maxlength="60" autocomplete="name" aria-label="Name" placeholder="Name · නම">
       <textarea id="rev-text" rows="4" maxlength="600" aria-label="Review" placeholder="Review · අදහස"></textarea>
@@ -629,18 +630,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     siBtn.setAttribute('aria-pressed', l === 'si' ? 'true' : 'false');
     resetCopy(); fillWa();
     if (persist) {
-      try { localStorage.setItem('bt-start-lang', l); } catch (e) {}
       try { history.replaceState(null, '', '#' + l); } catch (e) {}
     }
   }
   enBtn.addEventListener('click', function () { setLang('en', true); });
   siBtn.addEventListener('click', function () { setLang('si', true); });
 
-  var start = null;
-  if (location.hash === '#si') start = 'si';
-  else if (location.hash === '#en') start = 'en';
-  else { try { start = localStorage.getItem('bt-start-lang'); } catch (e) {} }
-  setLang(start === 'si' ? 'si' : 'en', false);
+  setLang(location.hash === '#en' ? 'en' : 'si', false);
 
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
