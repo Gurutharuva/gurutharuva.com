@@ -10,6 +10,84 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Gloock&family=Figtree:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../css/style.css">
+<style id="sk2-css">
+.sk2{background:#F5F4F2;color:#1F2430;padding:28px 0 72px;font-size:16px;line-height:1.55}
+.sk2,.sk2 *{box-sizing:border-box}
+.sk2-layout{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.sk2-main{display:grid;gap:16px;min-width:0}
+.sk2-card,.sk2-main>section,.sk2-more{background:#fff;border:1px solid #E5E3DE;border-radius:12px;padding:24px;margin:0}
+.sk2-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 6px}
+.sk2 h1{font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:800;margin:0;letter-spacing:0;font-family:inherit;text-wrap:balance}
+.sk2-rate{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:#6B6F7E;font-weight:600}
+.sk2-stars{color:#D8D5CC;letter-spacing:2px;font-size:16px}
+.sk2-media{display:block;width:100%;height:auto;border-radius:10px;margin-top:18px;background:#eee}
+.sk2-meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
+.sk2-body{margin-top:20px;font-size:15.5px}
+.sk2-body p{margin:0 0 12px}
+.sk2-body h2{font-size:15.5px;font-weight:800;margin:18px 0 6px;font-family:inherit;letter-spacing:0}
+.sk2-body ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px}
+.sk2-body li{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.sk2-body .gap{height:8px}
+.sk2-side{position:sticky;top:84px}
+.sk2-side-card{background:#fff;border:1px solid #E5E3DE;border-radius:12px;overflow:hidden}
+.sk2-side-card img{display:block;width:100%;height:auto}
+.sk2-side-body{padding:16px}
+.sk2-side-body h3{font-size:17px;font-weight:800;margin:0;font-family:inherit}
+.sk2-side-body small{display:block;color:#8A8E9B;font-size:12px;font-weight:600;margin-top:2px}
+.sk2-side-body p{font-size:14px;margin:10px 0 0;color:#2C3140}
+.sk2-stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-top:1px solid #ECE9E2;border-bottom:1px solid #ECE9E2;margin:16px 0;padding:12px 0;text-align:center}
+.sk2-stats div+div{border-left:1px solid #E5E3DE}
+.sk2-stats b{display:block;font-size:16px;font-weight:700}
+.sk2-stats span{font-size:12px;color:#6B6F7E}
+.sk2-join{display:block;width:100%;text-align:center;background:#E0D45C;color:#131A2B;font:800 14px/1.2 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;padding:14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.sk2-join:hover{filter:brightness(.96)}
+.sk2-contact{font-size:12px;color:#6B6F7E;text-align:center;margin-top:10px}
+.sk2-mbar{display:none}
+.sk2 .sec-head,.sk2 .sk2-h{margin-bottom:14px}
+.sk2 .sec-head h2,.sk2-card>h2{font-family:inherit;font-weight:800;font-size:20px;margin:0;letter-spacing:0}
+.sk2-card>.eyebrow,.sk2 .sec-head .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 4px}
+.review,.rv{padding-block:14px;border-bottom:1px solid #ECE9E2}
+.review .who,.rv .who{font-weight:700}.review .st,.rv .st{color:#E0A800}
+.review p,.rv p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review .when,.rv .when{font-size:13px;color:#6B6F7E}
+.sk2-empty,.rv-empty{color:#6B6F7E;margin:10px 0 0;padding:0}
+#rev-sum{color:#B98900;font-weight:700}
+.rv-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#rev-form{display:grid;gap:12px;margin-top:20px;max-width:640px}
+#rev-form h3{font-size:16px;font-weight:800;margin:0;font-family:inherit}
+#rev-form input[type=text],#rev-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #DAD7CF;border-radius:8px;background:#fff;color:#1F2430}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:32px;line-height:1;cursor:pointer;color:#D5D2C8}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:#E0A800}
+.pick input:focus-visible+label{outline:3px solid #131A2B;outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+#rev-msg{margin:0;font-size:15px;color:#6B6F7E;min-height:1.2em}
+.sk2-more>summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.sk2-more>summary::-webkit-details-marker{display:none}
+.sk2-more>summary::after{content:"+";font-size:22px;line-height:1}
+.sk2-more[open]>summary::after{content:"\2212"}
+.sk2-more>section{background:transparent;border:0;border-top:1px solid #ECE9E2;border-radius:0;padding:24px 0;margin:0}
+.sk2-more>section.alt{background:#131A2B;border:0;border-radius:10px;padding:24px;margin-block:12px}
+.sk2-more .wrap{max-width:none;padding:0}
+.sk2-more .path,.sk2-more .grid3,.sk2-more .fit,.sk2-more .doubts,.sk2-more .steps,.sk2-more .mocks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sk2-more .premise,.sk2-more .mentor,.sk2-more .cols{grid-template-columns:minmax(0,1fr);gap:24px}
+.sk2-more .shape{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.sk2-more .session{grid-template-columns:100px minmax(0,1fr);gap:18px}
+.sk2-more h2{font-family:inherit;font-weight:800;font-size:20px}
+.sk2-main .cta{border-radius:12px;padding:24px;--accent-text:#E0D45C}
+.sk2-main .cta-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.sk2-main .cta h2{font-size:clamp(24px,3vw,34px)}
+.sk2-main .price b{font-size:48px}
+@media (max-width:900px){
+ .sk2{padding:16px 0 96px}
+ .sk2-layout{grid-template-columns:minmax(0,1fr)}
+ .sk2-side{position:static}
+ .sk2-card,.sk2-main>section,.sk2-more{padding:18px}
+ .sk2-more .session{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sk2-mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #E5E3DE;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+}
+</style>
 </head>
 <body>
 
@@ -31,9 +109,14 @@
       <div class="nav-group">
         <a class="nav-parent" href="../../courses/">Courses</a>
         <div class="nav-sub">
+          <a href="../../courses/meta-ads/">Meta Ads Crash Course</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="nav-parent" href="../../courses/#jeewithayata-mathuramu">Free Live Sessions</a>
+        <div class="nav-sub">
           <a href="../../courses/jeewithayata-mathuramu/">ජීවිතයට මතුරමු</a>
           <a href="../../courses/punchi-wyawasayakaya/">පුංචි ව්‍යවසායකයා</a>
-          <a href="../../courses/meta-ads/">Meta Ads Crash Course</a>
         </div>
       </div>
       <a href="../../resources/">Resources</a>
@@ -41,7 +124,7 @@
       <a href="../../publications/">Publications</a>
       <a href="../../bookings/">Bookings</a>
     </nav>
-    <a class="btn btn--yellow header-cta" href="https://wa.me/94707665511">
+    <a class="btn btn--yellow header-cta" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1.">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
       <span>Talk on WhatsApp</span>
     </a>
@@ -52,69 +135,88 @@
 </header>
 
 <main>
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Programmes · 01 · Yourself</p>
-      <h1>Mirror Clinic: <em>change within.</em></h1>
-      <p class="intro">A 4-week live online personal development programme by Darshana Godawaththa. Understand yourself, break limiting patterns and create meaningful change from within.</p>
-      <nav class="jump" aria-label="Other programmes">
-        <a href="../business-therapy/"><span>02</span>Business Therapy</a>
-        <a href="../wealth-code/"><span>03</span>Wealth Code</a>
-        <a href="../"><span>+</span>All programmes</a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- Mirror Clinic -->
-  <section class="band prog-section" id="mirror-clinic">
-    <div class="wrap">
-      <img class="prog-banner" src="../../assets/img/banner-mirror-clinic.webp" alt="Mirror Clinic">
-      <div class="prog-grid">
-        <div class="prog-text">
-          <p class="eyebrow">01 · Yourself</p>
-          <h2 class="prog-tag">Change within. Change everything.</h2>
-          <p>A 4-week live online personal development programme for anyone ready to understand themselves, break limiting patterns, and create meaningful change from within.</p>
-          <p>Discover how you think, challenge the beliefs that hold you back, and learn to respond to life with greater awareness, clarity, and intention.</p>
+  <section class="sk2">
+    <div class="sk2-layout">
+      <div class="sk2-main">
+        <article class="sk2-card sk2-top" id="mirror-clinic">
+          <p class="sk2-eyebrow">Programmes · 01 · Yourself</p>
+          <h1>Mirror Clinic: change within.</h1>
+          <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate">No reviews yet</span></div>
+          <!-- VIDEO: to use a video instead of the banner, replace this img with a YouTube iframe (16:9) -->
+          <img class="sk2-media" src="../../assets/img/banner-mirror-clinic.webp" alt="Mirror Clinic">
+          <ul class="sk2-meta"><li>💻 Live on Zoom</li><li>🗓️ 4 weeks</li><li>🕗 Thursdays, 8:00 pm</li><li>🏷️ [PRICE]</li><li>👤 By Darshana Godawaththa</li></ul>
+          <div class="sk2-body">
+            <p>A 4-week live online personal development programme by Darshana Godawaththa. Understand yourself, break limiting patterns and create meaningful change from within.</p>
+            <h2>Change within. Change everything.</h2>
+            <p>A 4-week live online personal development programme for anyone ready to understand themselves, break limiting patterns, and create meaningful change from within.</p>
+            <p>Discover how you think, challenge the beliefs that hold you back, and learn to respond to life with greater awareness, clarity, and intention.</p>
+            <h2>Why learn from Darshana</h2>
+            <ul><li>🏆<span>ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span></li><li>🏆<span>Founder of Gurutharuva</span></li><li>🏆<span>Mirror Clinic is also a video series on his YouTube channel</span></li></ul>
+            <h2>What you get</h2>
+            <ul><li>✅<span>4 weeks of live sessions on Zoom, every Thursday at 8:00 pm</span></li><li>✅<span>A programme WhatsApp group with the session links, resource materials and updates</span></li></ul>
+            <div class="gap"></div>
+            <ul><li>💳<span>Paid programme. Pay by bank transfer; your place is confirmed when we receive your payment slip</span></li><li>💬<span>Message us on WhatsApp to reserve your place</span></li></ul>
+            <p>👉 Message us on WhatsApp to join the next batch.</p>
+          </div>
+        </article>
+        <article class="sk2-card" id="reviews">
+          <div class="rv-head"><h2>Reviews</h2><b id="rev-sum"></b></div>
+          <div id="rev-list"><p class="sk2-empty">No reviews yet. Be the first.</p></div>
+          <form id="rev-form" novalidate>
+            <h3>Write a review</h3>
+            <fieldset class="pick" aria-label="Rating"><input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5/5">★</label><input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4/5">★</label><input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3/5">★</label><input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2/5">★</label><input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1/5">★</label></fieldset>
+            <input type="text" id="rev-name" maxlength="60" autocomplete="name" aria-label="Name" placeholder="Name · නම">
+            <textarea id="rev-text" rows="4" maxlength="600" aria-label="Review" placeholder="Review · අදහස"></textarea>
+            <input class="hp" type="text" id="rev-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p id="rev-msg" role="status"></p>
+            <button class="sk2-join" type="submit" id="rev-go">Send review</button>
+          </form>
+        </article>
+        <article class="sk2-card faq" id="faq">
+          <p class="sk2-eyebrow">Questions</p>
+          <h2>Before you join</h2>
+          <div class="faq-list">
+            <details>
+              <summary>Which programme should I start with?</summary>
+              <p>Start where your problem is. If you feel stuck in yourself, start with Mirror Clinic. If you have a business idea or a young business, start with Business Therapy. Not sure? Message us on WhatsApp and we'll help you choose.</p>
+            </details>
+            <details>
+              <summary>What language are the sessions in?</summary>
+              <p>Business Therapy is taught in Sinhala and English. [CONFIRM FOR MIRROR CLINIC AND COACHING]</p>
+            </details>
+            <details>
+              <summary>How do I pay?</summary>
+              <p>Message us on WhatsApp to reserve your place. We'll send you the bank details, and your place is confirmed when we receive your payment slip.</p>
+            </details>
+            <details>
+              <summary>What happens after I join?</summary>
+              <p>You'll be added to the programme's WhatsApp group, where you get the session links, resource materials and updates.</p>
+            </details>
+          </div>
+        </article>
+        <nav class="jump" aria-label="Other programmes" style="margin-top:0">
+          <a href="../business-therapy/"><span>02</span>Business Therapy</a>
+          <a href="../wealth-code/"><span>03</span>Wealth Code</a>
+          <a href="../"><span>+</span>All programmes</a>
+        </nav>
+      </div>
+      <aside class="sk2-side">
+        <div class="sk2-side-card">
+          <img src="../../assets/img/banner-mirror-clinic.webp" alt="Mirror Clinic">
+          <div class="sk2-side-body">
+            <h3>Mirror Clinic</h3><small>gurutharuva.com/programs/mirror-clinic</small>
+            <p>A 4-week live online personal development programme.</p>
+            <div class="sk2-stats" style="--n:3"><div><b>4</b><span>Weeks</span></div><div><b>Live</b><span>On Zoom</span></div><div><b>Thu</b><span>8:00 pm</span></div></div>
+            <a class="sk2-join" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener">Next batch · [PRICE]</a>
+            <div class="sk2-contact">WhatsApp +94 70 766 5511</div>
+          </div>
         </div>
-        <aside class="prog-facts">
-          <dl>
-            <div><dt>Format</dt><dd>Live online on Zoom</dd></div>
-            <div><dt>Length</dt><dd>4 weeks</dd></div>
-            <div><dt>Schedule</dt><dd>[DAY &amp; TIME]</dd></div>
-            <div><dt>Investment</dt><dd>[PRICE]</dd></div>
-          </dl>
-          <a class="btn btn--navy" href="https://wa.me/94707665511" target="_blank" rel="noopener">Next Batch</a>
-        </aside>
-      </div>
+      </aside>
     </div>
   </section>
-
-  <!-- Questions -->
-  <section class="band band--tint faq">
-    <div class="wrap">
-      <p class="eyebrow">Questions</p>
-      <h2 class="h2">Before you join</h2>
-      <div class="faq-list">
-        <details>
-          <summary>Which programme should I start with?</summary>
-          <p>Start where your problem is. If you feel stuck in yourself, start with Mirror Clinic. If you have a business idea or a young business, start with Business Therapy. Not sure? Message us on WhatsApp and we'll help you choose.</p>
-        </details>
-        <details>
-          <summary>What language are the sessions in?</summary>
-          <p>Business Therapy is taught in Sinhala and English. [CONFIRM FOR MIRROR CLINIC AND COACHING]</p>
-        </details>
-        <details>
-          <summary>How do I pay?</summary>
-          <p>Message us on WhatsApp to reserve your place. We'll send you the bank details, and your place is confirmed when we receive your payment slip.</p>
-        </details>
-        <details>
-          <summary>What happens after I join?</summary>
-          <p>You'll be added to the programme's WhatsApp group, where you get the session links, resource materials and updates.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+  <div class="sk2-mbar"><a class="sk2-join" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener">Next batch</a></div>
 </main>
+
 
 <footer class="site-footer">
   <div class="wrap">
@@ -123,7 +225,7 @@
         <h2>Ready to start?</h2>
         <p>WhatsApp +94 70 766 5511 · gurutharuva@gmail.com</p>
       </div>
-      <a class="btn btn--yellow" href="https://wa.me/94707665511">Message us on WhatsApp</a>
+      <a class="btn btn--yellow" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1.">Message us on WhatsApp</a>
     </div>
     <div class="footer-cols">
       <div class="footer-brand">
@@ -150,7 +252,7 @@
         <strong>Contact</strong>
         <span>gurutharuva@gmail.com</span>
         <span>+94 70 766 5511</span>
-        <a href="https://wa.me/94707665511" style="color: var(--yellow); font-weight: 700">WhatsApp us</a>
+        <a href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1." style="color: var(--yellow); font-weight: 700">WhatsApp us</a>
       </div>
     </div>
     <p class="copyright">© 2026 Gurutharuva. All rights reserved.</p>
@@ -187,5 +289,53 @@
 </dialog>
 
 <script src="../../js/main.js"></script>
+<script>
+(function () {
+  /* REVIEWS: paste the Google Apps Script web app URL (see _tools/reviews-apps-script.gs). Empty = reviews arrive on WhatsApp. */
+  var REVIEWS_API = "";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+  function stars(n) { n = Math.max(1, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  if (REVIEWS_API) {
+    fetch(REVIEWS_API).then(function (r) { return r.json(); }).then(function (j) {
+      var list = j.reviews || [];
+      if (!list.length) return;
+      var sum = 0;
+      $('rev-list').replaceChildren.apply($('rev-list'), list.map(function (r) {
+        sum += Number(r.stars);
+        var d = el('div', 'review', '');
+        d.append(el('div', 'who', r.name), el('div', 'st', stars(r.stars)), el('p', '', r.text), el('div', 'when', r.date));
+        return d;
+      }));
+      $('rev-sum').textContent = '★ ' + (sum / list.length).toFixed(1) + ' · ' + list.length;
+      $('sk-rate').textContent = (sum / list.length).toFixed(1) + ' · ' + list.length + ' reviews'; $('sk-stars').style.color = '#E0A800';
+    }).catch(function () {});
+  }
+  function msg(s) { $('rev-msg').textContent = s; }
+  $('rev-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('rev-hp').value) return;
+    var picked = document.querySelector('input[name=stars]:checked');
+    var name = $('rev-name').value.trim(), text = $('rev-text').value.trim();
+    if (!picked || name.length < 2 || text.length < 5) { msg('Choose stars, then add your name and review. · තරු තෝරලා, නම සහ අදහස ලියන්න.'); return; }
+    if (!REVIEWS_API) {
+      window.open('https://wa.me/94707665511?text=' + encodeURIComponent('Mirror Clinic review: ' + picked.value + '/5\n' + name + '\n' + text), '_blank', 'noopener');
+      msg('Press send in WhatsApp to share your review. · අදහස යවන්න WhatsApp එකේ send ඔබන්න.');
+      return;
+    }
+    $('rev-go').disabled = true;
+    fetch(REVIEWS_API, { method: 'POST', body: new URLSearchParams({ name: name, stars: picked.value, text: text }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw 0;
+        $('rev-form').reset();
+        msg('Thank you. Your review will appear after a quick check. · ස්තුතියි. පොඩි පරීක්ෂාවකින් පස්සේ අදහස පළ වෙයි.');
+      })
+      .catch(function () { msg('Could not send. Please try again. · යවන්න බැරි වුණා. නැවත උත්සාහ කරන්න.'); })
+      .then(function () { $('rev-go').disabled = false; });
+  });
+})();
+</script>
+
 </body>
 </html>

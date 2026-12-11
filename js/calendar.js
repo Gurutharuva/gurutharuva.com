@@ -7,24 +7,24 @@
      Weekly repeat: { weekly:3 (0=Sun..6=Sat), from:'YYYY-MM-DD', ... }
      Example: { date:'2026-12-19', title:'Meta Ads masterclass', time:'10:00 am', type:'workshop' } */
   var EVENTS = [
-    { weekly:1, from:'2026-12-07', type:'webinar', access:'free', title:'ජීවිතයට මතුරමු', poster:['ජීවිතයට මතුරමු','Free Zoom program'], time:'8:00 pm',
-      bg:'#E0D45C', ink:'#131A2B', bd:'#131A2B', tag:'Free program',
-      desc:'A free weekly Zoom program, every Monday evening.',
+    { weekly:1, from:'2026-12-07', type:'webinar', access:'free', title:'ජීවිතයට මතුරමු', poster:['ජීවිතයට මතුරමු','Free Live Session'], time:'8:00 pm',
+      bg:'#E0D45C', ink:'#131A2B', bd:'#131A2B', tag:'Free live session',
+      desc:'A free weekly live Zoom session, every Monday evening.',
       stats:[['Every Mon','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
-      link:'gurutharuva.com/courses/jeewithayata-mathuramu', href:'/courses/jeewithayata-mathuramu/', btn:'View program' },
-    { weekly:2, from:'2026-12-01', type:'webinar', access:'free', title:'පුංචි ව්‍යවසායකයා', poster:['පුංචි ව්‍යවසායකයා','Free Zoom webinar'], time:'8:00 pm',
-      bg:'#C40000', ink:'#FFFFFF', tag:'Free webinar',
-      desc:'A free weekly Zoom webinar for small business owners. A new topic every week, chosen by what entrepreneurs are asking for.',
+      link:'gurutharuva.com/courses/jeewithayata-mathuramu', href:'/courses/jeewithayata-mathuramu/', btn:'View session' },
+    { weekly:2, from:'2026-12-01', type:'webinar', access:'free', title:'පුංචි ව්‍යවසායකයා', poster:['පුංචි ව්‍යවසායකයා','Free Live Session'], time:'8:00 pm',
+      bg:'#C40000', ink:'#FFFFFF', tag:'Free live session',
+      desc:'A free weekly live Zoom session for small business owners. A new topic every week, chosen by what entrepreneurs are asking for.',
       stats:[['Every Tue','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
-      link:'gurutharuva.com/courses/punchi-wyawasayakaya', href:'/courses/punchi-wyawasayakaya/', btn:'View webinar' },
+      link:'gurutharuva.com/courses/punchi-wyawasayakaya', href:'/courses/punchi-wyawasayakaya/', btn:'View session' },
     { weekly:3, from:'2026-12-09', type:'workshop', access:'paid', title:'Meta Ads Crash Course', poster:['Meta Ads','Crash Course'], bg:'#0866FF', ink:'#FFFFFF',
-      tag:'Workshop', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
+      tag:'Course', desc:'A one-day, hands-on course on running profitable Facebook and Instagram ads, from your first campaign to your first sale.',
       length:'3 hours', price:'LKR 3,000', link:'gurutharuva.com/courses/meta-ads', href:'/courses/meta-ads/', btn:'View course' },
-    { weekly:4, from:'2026-12-10', type:'webinar', access:'free', title:'Mirror Clinic', poster:['Mirror Clinic','Free Zoom program'], time:'8:00 pm',
-      bg:'#E0D45C', ink:'#131A2B', bd:'#131A2B', tag:'Free program',
-      desc:'A free weekly Zoom program, every Thursday evening.',
-      stats:[['Every Thu','Starts'],['8:00 pm','Time'],['Free','Price']], chip:'Live on Zoom · Free',
-      link:'gurutharuva.com/programs/mirror-clinic', href:'/programs/mirror-clinic/', btn:'View program' },
+    { weekly:4, from:'2026-12-10', type:'course', access:'paid', title:'Mirror Clinic', poster:['Mirror Clinic','4-week Programme'], time:'8:00 pm',
+      bg:'#E0D45C', ink:'#131A2B', bd:'#131A2B', tag:'Programme',
+      desc:'A 4-week live online personal development programme: understand how you think, break limiting patterns and create change from within.',
+      stats:[['Every Thu','Starts'],['8:00 pm','Time'],['Paid','Price']], chip:'Live on Zoom · Paid',
+      link:'gurutharuva.com/programs/mirror-clinic', href:'/programs/mirror-clinic/', btn:'View programme' },
     { weekly:6, from:'2026-12-12', type:'course', access:'paid', title:'Business Therapy START', poster:['Business Therapy','START'], time:'8:00 pm',
       bg:'#051D31', ink:'#FFFFFF', p2y:true, tag:'Programme',
       desc:'The first stage of Business Therapy: a live programme for people who want to start a business, taught live on Zoom.',
@@ -74,7 +74,7 @@
       cols += '<div class="' + cls + '"><div class="wk-dow">' + DOW[i] + '</div><div class="wk-date">' + d.getDate() + '</div>' + evs + '</div>';
     }
     root.innerHTML =
-      '<div class="wk-head"><div class="wk-tl"><h2 class="wk-title">' + title + '</h2><span class="wk-label">Programs and workshops</span></div><div class="wk-nav">' +
+      '<div class="wk-head"><div class="wk-tl"><h2 class="wk-title">' + title + '</h2><span class="wk-label">Programmes, courses and free sessions</span></div><div class="wk-nav">' +
       '<button class="wk-btn" type="button" data-wk="-1" aria-label="Previous week">‹</button>' +
       '<button class="wk-btn" type="button" data-wk="0">Today</button>' +
       '<button class="wk-btn" type="button" data-wk="1" aria-label="Next week">›</button></div></div>' +

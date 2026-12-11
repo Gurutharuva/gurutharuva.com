@@ -10,6 +10,84 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Gloock&family=Figtree:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../css/style.css">
+<style id="sk2-css">
+.sk2{background:#F5F4F2;color:#1F2430;padding:28px 0 72px;font-size:16px;line-height:1.55}
+.sk2,.sk2 *{box-sizing:border-box}
+.sk2-layout{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.sk2-main{display:grid;gap:16px;min-width:0}
+.sk2-card,.sk2-main>section,.sk2-more{background:#fff;border:1px solid #E5E3DE;border-radius:12px;padding:24px;margin:0}
+.sk2-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 6px}
+.sk2 h1{font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:800;margin:0;letter-spacing:0;font-family:inherit;text-wrap:balance}
+.sk2-rate{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:#6B6F7E;font-weight:600}
+.sk2-stars{color:#D8D5CC;letter-spacing:2px;font-size:16px}
+.sk2-media{display:block;width:100%;height:auto;border-radius:10px;margin-top:18px;background:#eee}
+.sk2-meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
+.sk2-body{margin-top:20px;font-size:15.5px}
+.sk2-body p{margin:0 0 12px}
+.sk2-body h2{font-size:15.5px;font-weight:800;margin:18px 0 6px;font-family:inherit;letter-spacing:0}
+.sk2-body ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px}
+.sk2-body li{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.sk2-body .gap{height:8px}
+.sk2-side{position:sticky;top:84px}
+.sk2-side-card{background:#fff;border:1px solid #E5E3DE;border-radius:12px;overflow:hidden}
+.sk2-side-card img{display:block;width:100%;height:auto}
+.sk2-side-body{padding:16px}
+.sk2-side-body h3{font-size:17px;font-weight:800;margin:0;font-family:inherit}
+.sk2-side-body small{display:block;color:#8A8E9B;font-size:12px;font-weight:600;margin-top:2px}
+.sk2-side-body p{font-size:14px;margin:10px 0 0;color:#2C3140}
+.sk2-stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-top:1px solid #ECE9E2;border-bottom:1px solid #ECE9E2;margin:16px 0;padding:12px 0;text-align:center}
+.sk2-stats div+div{border-left:1px solid #E5E3DE}
+.sk2-stats b{display:block;font-size:16px;font-weight:700}
+.sk2-stats span{font-size:12px;color:#6B6F7E}
+.sk2-join{display:block;width:100%;text-align:center;background:#E0D45C;color:#131A2B;font:800 14px/1.2 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;padding:14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.sk2-join:hover{filter:brightness(.96)}
+.sk2-contact{font-size:12px;color:#6B6F7E;text-align:center;margin-top:10px}
+.sk2-mbar{display:none}
+.sk2 .sec-head,.sk2 .sk2-h{margin-bottom:14px}
+.sk2 .sec-head h2,.sk2-card>h2{font-family:inherit;font-weight:800;font-size:20px;margin:0;letter-spacing:0}
+.sk2-card>.eyebrow,.sk2 .sec-head .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 4px}
+.review,.rv{padding-block:14px;border-bottom:1px solid #ECE9E2}
+.review .who,.rv .who{font-weight:700}.review .st,.rv .st{color:#E0A800}
+.review p,.rv p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review .when,.rv .when{font-size:13px;color:#6B6F7E}
+.sk2-empty,.rv-empty{color:#6B6F7E;margin:10px 0 0;padding:0}
+#rev-sum{color:#B98900;font-weight:700}
+.rv-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#rev-form{display:grid;gap:12px;margin-top:20px;max-width:640px}
+#rev-form h3{font-size:16px;font-weight:800;margin:0;font-family:inherit}
+#rev-form input[type=text],#rev-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #DAD7CF;border-radius:8px;background:#fff;color:#1F2430}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:32px;line-height:1;cursor:pointer;color:#D5D2C8}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:#E0A800}
+.pick input:focus-visible+label{outline:3px solid #131A2B;outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+#rev-msg{margin:0;font-size:15px;color:#6B6F7E;min-height:1.2em}
+.sk2-more>summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.sk2-more>summary::-webkit-details-marker{display:none}
+.sk2-more>summary::after{content:"+";font-size:22px;line-height:1}
+.sk2-more[open]>summary::after{content:"\2212"}
+.sk2-more>section{background:transparent;border:0;border-top:1px solid #ECE9E2;border-radius:0;padding:24px 0;margin:0}
+.sk2-more>section.alt{background:#131A2B;border:0;border-radius:10px;padding:24px;margin-block:12px}
+.sk2-more .wrap{max-width:none;padding:0}
+.sk2-more .path,.sk2-more .grid3,.sk2-more .fit,.sk2-more .doubts,.sk2-more .steps,.sk2-more .mocks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sk2-more .premise,.sk2-more .mentor,.sk2-more .cols{grid-template-columns:minmax(0,1fr);gap:24px}
+.sk2-more .shape{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.sk2-more .session{grid-template-columns:100px minmax(0,1fr);gap:18px}
+.sk2-more h2{font-family:inherit;font-weight:800;font-size:20px}
+.sk2-main .cta{border-radius:12px;padding:24px;--accent-text:#E0D45C}
+.sk2-main .cta-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.sk2-main .cta h2{font-size:clamp(24px,3vw,34px)}
+.sk2-main .price b{font-size:48px}
+@media (max-width:900px){
+ .sk2{padding:16px 0 96px}
+ .sk2-layout{grid-template-columns:minmax(0,1fr)}
+ .sk2-side{position:static}
+ .sk2-card,.sk2-main>section,.sk2-more{padding:18px}
+ .sk2-more .session{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sk2-mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #E5E3DE;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+}
+</style>
 </head>
 <body>
 
@@ -31,9 +109,14 @@
       <div class="nav-group">
         <a class="nav-parent" href="../../courses/">Courses</a>
         <div class="nav-sub">
+          <a href="../../courses/meta-ads/">Meta Ads Crash Course</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="nav-parent" href="../../courses/#jeewithayata-mathuramu">Free Live Sessions</a>
+        <div class="nav-sub">
           <a href="../../courses/jeewithayata-mathuramu/">ජීවිතයට මතුරමු</a>
           <a href="../../courses/punchi-wyawasayakaya/">පුංචි ව්‍යවසායකයා</a>
-          <a href="../../courses/meta-ads/">Meta Ads Crash Course</a>
         </div>
       </div>
       <a href="../../resources/">Resources</a>
@@ -41,7 +124,7 @@
       <a href="../../publications/">Publications</a>
       <a href="../../bookings/">Bookings</a>
     </nav>
-    <a class="btn btn--yellow header-cta" href="https://wa.me/94707665511">
+    <a class="btn btn--yellow header-cta" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Wealth%20Code%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%98%E0%B6%AD%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B6%9A%E0%B7%9C%E0%B6%A7%20%E0%B6%B8%E0%B6%A7%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%94%E0%B6%B8%E0%B7%8A%20%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1.">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
       <span>Talk on WhatsApp</span>
     </a>
@@ -52,66 +135,73 @@
 </header>
 
 <main>
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Programmes · 03 · Your wealth · Coming soon</p>
-      <h1>Wealth Code: <em>money works, wealth grows.</em></h1>
-      <p class="intro">A wealth creation and investing programme by Darshana Godawaththa. Learn how wealth is created, build productive assets and grow lasting wealth.</p>
-      <nav class="jump" aria-label="Other programmes">
-        <a href="../mirror-clinic/"><span>01</span>Mirror Clinic</a>
-        <a href="../business-therapy/"><span>02</span>Business Therapy</a>
-        <a href="../"><span>+</span>All programmes</a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- Wealth Code -->
-  <section class="band prog-section" id="wealth-code">
-    <div class="wrap">
-      <img class="prog-banner" src="../../assets/img/banner-wealth-code.webp" alt="Wealth Code">
-      <div class="prog-grid">
-        <div class="prog-text">
-          <p class="eyebrow">03 · Your wealth · Coming soon</p>
-          <h2 class="prog-tag">Money Works. Wealth Grows.</h2>
-          <p>A wealth creation and investing programme for anyone ready to think differently about money, build productive assets, and create lasting wealth.</p>
-          <p>Discover how wealth is created, understand the principles of ownership and compounding, and develop your own philosophy for building wealth, growing your capital, and creating the freedom to live life on your terms.</p>
+  <section class="sk2">
+    <div class="sk2-layout">
+      <div class="sk2-main">
+        <article class="sk2-card sk2-top" id="wealth-code">
+          <p class="sk2-eyebrow">Programmes · 03 · Your wealth · Coming soon</p>
+          <h1>Wealth Code: money works, wealth grows.</h1>
+          <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate">No reviews yet</span></div>
+          <!-- VIDEO: to use a video instead of the banner, replace this img with a YouTube iframe (16:9) -->
+          <img class="sk2-media" src="../../assets/img/banner-wealth-code.webp" alt="Wealth Code">
+          <ul class="sk2-meta"><li>🛠️ Being designed now</li><li>🔔 Register to hear first</li><li>👤 By Darshana Godawaththa</li></ul>
+          <div class="sk2-body">
+            <p>A wealth creation and investing programme by Darshana Godawaththa. Learn how wealth is created, build productive assets and grow lasting wealth.</p>
+            <h2>Money Works. Wealth Grows.</h2>
+            <p>A wealth creation and investing programme for anyone ready to think differently about money, build productive assets, and create lasting wealth.</p>
+            <p>Discover how wealth is created, understand the principles of ownership and compounding, and develop your own philosophy for building wealth, growing your capital, and creating the freedom to live life on your terms.</p>
+            <h2>Why learn from Darshana</h2>
+            <ul><li>🏆<span>ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span></li><li>🏆<span>Founder of Gurutharuva</span></li><li>🏆<span>Wealth Code is also a video series on his YouTube channel</span></li></ul>
+            <h2>What you will explore</h2>
+            <ul><li>✅<span>How wealth is created</span></li><li>✅<span>Building productive assets</span></li><li>✅<span>The principles of ownership and compounding</span></li><li>✅<span>Your own philosophy for growing your capital and living life on your terms</span></li></ul>
+            <div class="gap"></div>
+            <ul><li>🛠️<span>Being designed now</span></li><li>🔔<span>Register your interest to hear first when it opens</span></li></ul>
+          </div>
+        </article>
+        <article class="sk2-card" id="reviews"><h2>Reviews</h2><p class="sk2-empty">Wealth Code has not started yet. Reviews open after the first batch finishes.</p></article>
+        <article class="sk2-card faq" id="faq">
+          <p class="sk2-eyebrow">Questions</p>
+          <h2>Before you join</h2>
+          <div class="faq-list">
+            <details>
+              <summary>Which programme should I start with?</summary>
+              <p>Start where your problem is. If you feel stuck in yourself, start with Mirror Clinic. If you have a business idea or a young business, start with Business Therapy. Not sure? Message us on WhatsApp and we'll help you choose.</p>
+            </details>
+            <details>
+              <summary>What language are the sessions in?</summary>
+              <p>Business Therapy is taught in Sinhala and English. [CONFIRM FOR MIRROR CLINIC AND COACHING]</p>
+            </details>
+            <details>
+              <summary>How do I pay?</summary>
+              <p>Message us on WhatsApp to reserve your place. We'll send you the bank details, and your place is confirmed when we receive your payment slip.</p>
+            </details>
+            <details>
+              <summary>What happens after I join?</summary>
+              <p>You'll be added to the programme's WhatsApp group, where you get the session links, resource materials and updates.</p>
+            </details>
+          </div>
+        </article>
+        <nav class="jump" aria-label="Other programmes" style="margin-top:0">
+          <a href="../mirror-clinic/"><span>01</span>Mirror Clinic</a>
+          <a href="../business-therapy/"><span>02</span>Business Therapy</a>
+          <a href="../"><span>+</span>All programmes</a>
+        </nav>
+      </div>
+      <aside class="sk2-side">
+        <div class="sk2-side-card">
+          <img src="../../assets/img/banner-wealth-code.webp" alt="Wealth Code">
+          <div class="sk2-side-body">
+            <h3>Wealth Code</h3><small>gurutharuva.com/programs/wealth-code</small>
+            <p>A wealth creation and investing programme. Coming soon.</p>
+            <div class="sk2-stats" style="--n:2"><div><b>Designing</b><span>Status</span></div><div><b>Register</b><span>to hear first</span></div></div>
+            <button class="sk2-join" type="button" data-interest="Wealth Code">Register interest</button>
+            <div class="sk2-contact">WhatsApp +94 70 766 5511 · <a href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Wealth%20Code%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%98%E0%B6%AD%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B6%9A%E0%B7%9C%E0%B6%A7%20%E0%B6%B8%E0%B6%A7%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%94%E0%B6%B8%E0%B7%8A%20%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener">Message us</a></div>
+          </div>
         </div>
-        <aside class="prog-facts">
-          <dl>
-            <div><dt>Status</dt><dd>Being designed now</dd></div>
-            <div><dt>Opens</dt><dd>Register to hear first</dd></div>
-          </dl>
-          <button class="btn btn--navy" type="button" data-interest="Wealth Code">Register interest</button>
-        </aside>
-      </div>
+      </aside>
     </div>
   </section>
-
-  <!-- Questions -->
-  <section class="band band--tint faq">
-    <div class="wrap">
-      <p class="eyebrow">Questions</p>
-      <h2 class="h2">Before you join</h2>
-      <div class="faq-list">
-        <details>
-          <summary>Which programme should I start with?</summary>
-          <p>Start where your problem is. If you feel stuck in yourself, start with Mirror Clinic. If you have a business idea or a young business, start with Business Therapy. Not sure? Message us on WhatsApp and we'll help you choose.</p>
-        </details>
-        <details>
-          <summary>What language are the sessions in?</summary>
-          <p>Business Therapy is taught in Sinhala and English. [CONFIRM FOR MIRROR CLINIC AND COACHING]</p>
-        </details>
-        <details>
-          <summary>How do I pay?</summary>
-          <p>Message us on WhatsApp to reserve your place. We'll send you the bank details, and your place is confirmed when we receive your payment slip.</p>
-        </details>
-        <details>
-          <summary>What happens after I join?</summary>
-          <p>You'll be added to the programme's WhatsApp group, where you get the session links, resource materials and updates.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+  <div class="sk2-mbar"><button class="sk2-join" type="button" data-interest="Wealth Code">Register interest</button></div>
 </main>
 
 <footer class="site-footer">
@@ -121,7 +211,7 @@
         <h2>Ready to start?</h2>
         <p>WhatsApp +94 70 766 5511 · gurutharuva@gmail.com</p>
       </div>
-      <a class="btn btn--yellow" href="https://wa.me/94707665511">Message us on WhatsApp</a>
+      <a class="btn btn--yellow" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Wealth%20Code%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%98%E0%B6%AD%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B6%9A%E0%B7%9C%E0%B6%A7%20%E0%B6%B8%E0%B6%A7%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%94%E0%B6%B8%E0%B7%8A%20%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1.">Message us on WhatsApp</a>
     </div>
     <div class="footer-cols">
       <div class="footer-brand">
@@ -148,7 +238,7 @@
         <strong>Contact</strong>
         <span>gurutharuva@gmail.com</span>
         <span>+94 70 766 5511</span>
-        <a href="https://wa.me/94707665511" style="color: var(--yellow); font-weight: 700">WhatsApp us</a>
+        <a href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Wealth%20Code%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%98%E0%B6%AD%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B6%9A%E0%B7%9C%E0%B6%A7%20%E0%B6%B8%E0%B6%A7%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%94%E0%B6%B8%E0%B7%8A%20%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1." style="color: var(--yellow); font-weight: 700">WhatsApp us</a>
       </div>
     </div>
     <p class="copyright">© 2026 Gurutharuva. All rights reserved.</p>

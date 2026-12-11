@@ -306,6 +306,103 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </style>
 <style>html{color-scheme:dark} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <style id="ivory-palette">html{color-scheme:light} :root{--bg:#F6F2E4;--surface:#FBF8EE;--surface-2:#EDE7D2;--fg:#131A2B;--fg-soft:#4A5168;--line:#D8D1B8;--accent-text:#131A2B} body{background:var(--bg);color:var(--fg)} .hero{--accent-text:#E0D45C} section.alt{background:#131A2B;color:#F6F2E4;--fg:#F6F2E4;--surface:#1C2540;--line:#2E3755;--fg-soft:#B9BDCB;--accent-text:#E0D45C}</style>
+<style id="reviews-css">
+#reviews .rv-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+#reviews .rv-head b{color:#B98900;font-family:var(--bold);font-size:26px;letter-spacing:.02em;font-weight:400}
+.rv{padding-block:16px;border-bottom:1px solid var(--line)}
+.rv .who{font-weight:700}.rv .st{color:#E0A800}
+.rv p{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv .when{font-size:13px;color:var(--fg-soft)}
+.rv-empty{color:var(--fg-soft);padding:20px 0}
+#rev-form{display:grid;gap:12px;margin-top:24px;max-width:640px}
+#rev-form h3{font-size:22px}
+#rev-form input[type=text],#rev-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:34px;line-height:1;cursor:pointer;color:#C9C4B0}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:#E0A800}
+.pick input:focus-visible+label{outline:3px solid var(--fg);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+#rev-msg{font-size:15px;color:var(--fg-soft);min-height:1.2em}
+</style>
+<style id="sk2-css">
+.sk2{background:#F5F4F2;color:#1F2430;padding:28px 0 72px;font-size:16px;line-height:1.55}
+.sk2,.sk2 *{box-sizing:border-box}
+.sk2-layout{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.sk2-main{display:grid;gap:16px;min-width:0}
+.sk2-card,.sk2-main>section,.sk2-more{background:#fff;border:1px solid #E5E3DE;border-radius:12px;padding:24px;margin:0}
+.sk2-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 6px}
+.sk2 h1{font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:800;margin:0;letter-spacing:0;font-family:inherit;text-wrap:balance}
+.sk2-rate{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:#6B6F7E;font-weight:600}
+.sk2-stars{color:#D8D5CC;letter-spacing:2px;font-size:16px}
+.sk2-media{display:block;width:100%;height:auto;border-radius:10px;margin-top:18px;background:#eee}
+.sk2-meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
+.sk2-body{margin-top:20px;font-size:15.5px}
+.sk2-body p{margin:0 0 12px}
+.sk2-body h2{font-size:15.5px;font-weight:800;margin:18px 0 6px;font-family:inherit;letter-spacing:0}
+.sk2-body ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px}
+.sk2-body li{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.sk2-body .gap{height:8px}
+.sk2-side{position:sticky;top:84px}
+.sk2-side-card{background:#fff;border:1px solid #E5E3DE;border-radius:12px;overflow:hidden}
+.sk2-side-card img{display:block;width:100%;height:auto}
+.sk2-side-body{padding:16px}
+.sk2-side-body h3{font-size:17px;font-weight:800;margin:0;font-family:inherit}
+.sk2-side-body small{display:block;color:#8A8E9B;font-size:12px;font-weight:600;margin-top:2px}
+.sk2-side-body p{font-size:14px;margin:10px 0 0;color:#2C3140}
+.sk2-stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-top:1px solid #ECE9E2;border-bottom:1px solid #ECE9E2;margin:16px 0;padding:12px 0;text-align:center}
+.sk2-stats div+div{border-left:1px solid #E5E3DE}
+.sk2-stats b{display:block;font-size:16px;font-weight:700}
+.sk2-stats span{font-size:12px;color:#6B6F7E}
+.sk2-join{display:block;width:100%;text-align:center;background:#E0D45C;color:#131A2B;font:800 14px/1.2 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;padding:14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.sk2-join:hover{filter:brightness(.96)}
+.sk2-contact{font-size:12px;color:#6B6F7E;text-align:center;margin-top:10px}
+.sk2-mbar{display:none}
+.sk2 .sec-head,.sk2 .sk2-h{margin-bottom:14px}
+.sk2 .sec-head h2,.sk2-card>h2{font-family:inherit;font-weight:800;font-size:20px;margin:0;letter-spacing:0}
+.sk2-card>.eyebrow,.sk2 .sec-head .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6F7E;margin:0 0 4px}
+.review,.rv{padding-block:14px;border-bottom:1px solid #ECE9E2}
+.review .who,.rv .who{font-weight:700}.review .st,.rv .st{color:#E0A800}
+.review p,.rv p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review .when,.rv .when{font-size:13px;color:#6B6F7E}
+.sk2-empty,.rv-empty{color:#6B6F7E;margin:10px 0 0;padding:0}
+#rev-sum{color:#B98900;font-weight:700}
+.rv-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#rev-form{display:grid;gap:12px;margin-top:20px;max-width:640px}
+#rev-form h3{font-size:16px;font-weight:800;margin:0;font-family:inherit}
+#rev-form input[type=text],#rev-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #DAD7CF;border-radius:8px;background:#fff;color:#1F2430}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:32px;line-height:1;cursor:pointer;color:#D5D2C8}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:#E0A800}
+.pick input:focus-visible+label{outline:3px solid #131A2B;outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+#rev-msg{margin:0;font-size:15px;color:#6B6F7E;min-height:1.2em}
+.sk2-more>summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.sk2-more>summary::-webkit-details-marker{display:none}
+.sk2-more>summary::after{content:"+";font-size:22px;line-height:1}
+.sk2-more[open]>summary::after{content:"\2212"}
+.sk2-more>section{background:transparent;border:0;border-top:1px solid #ECE9E2;border-radius:0;padding:24px 0;margin:0}
+.sk2-more>section.alt{background:#131A2B;border:0;border-radius:10px;padding:24px;margin-block:12px}
+.sk2-more .wrap{max-width:none;padding:0}
+.sk2-more .path,.sk2-more .grid3,.sk2-more .fit,.sk2-more .doubts,.sk2-more .steps,.sk2-more .mocks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sk2-more .premise,.sk2-more .mentor,.sk2-more .cols{grid-template-columns:minmax(0,1fr);gap:24px}
+.sk2-more .shape{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.sk2-more .session{grid-template-columns:100px minmax(0,1fr);gap:18px}
+.sk2-more h2{font-family:inherit;font-weight:800;font-size:20px}
+.sk2-main .cta{border-radius:12px;padding:24px;--accent-text:#E0D45C}
+.sk2-main .cta-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.sk2-main .cta h2{font-size:clamp(24px,3vw,34px)}
+.sk2-main .price b{font-size:48px}
+@media (max-width:900px){
+ .sk2{padding:16px 0 96px}
+ .sk2-layout{grid-template-columns:minmax(0,1fr)}
+ .sk2-side{position:static}
+ .sk2-card,.sk2-main>section,.sk2-more{padding:18px}
+ .sk2-more .session{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sk2-mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #E5E3DE;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+}
+</style>
 </head>
 <body>
 
@@ -318,422 +415,113 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           <button type="button" id="lang-en" aria-pressed="true">EN</button>
           <button type="button" id="lang-si" aria-pressed="false">සිං</button>
         </div>
-        <a class="btn small" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat</span><span class="si">ආසනය වෙන් කරගන්න</span></a>
+        <a class="btn small" href="https://wa.me/94707665511" data-wa target="_blank" rel="noopener"><span class="en">Book your seat</span><span class="si">ආසනය වෙන් කරගන්න</span></a>
       </div>
   </div>
 </header>
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-grid" id="top">
-      <div>
-        <div class="eyebrow"><span class="en">Business Therapy &middot; Stage 1 of 3 &middot; Start</span><span class="si">Business Therapy &middot; 3 න් 1 වන අදියර &middot; Start</span></div>
-        <h1><span class="en">From idea to <em>first customer</em> in four live sessions.</span><span class="si">අදහසක සිට <em>පළමු පාරිභෝගිකයා</em> දක්වා, සජීවී සැසි හතරකින්.</span></h1>
-        <p class="lede"><span class="en">Four live sessions, one a week for four weeks. You change how you think in the first two, then build the business itself in the last two. You work on your own idea between sessions, so you finish with a real business and not a notebook of notes.</span><span class="si">සතියකට එක් සජීවී සැසියක්, සති හතරක් පුරා. මුල් සති දෙකේදී ඔයා හිතන විදිහ වෙනස් කරගන්නවා; අන්තිම සති දෙකේදී ව්‍යාපාරය ම ගොඩනඟනවා. සැසි අතර කාලයේදී ඔයාගේම අදහස මත වැඩ කරන නිසා, අවසානයේ ඔයාට ලැබෙන්නේ සටහන් පොතක් නෙවෙයි, සැබෑ ව්‍යාපාරයක්.</span></p>
-        <ul class="proof">
-          <li><span class="en">Taught live by Darshana Godawaththa, ABNLP-certified NLP coach</span><span class="si">සජීවීව උගන්වන්නේ ABNLP සහතික ලත් NLP පුහුණුකරු Darshana Godawaththa</span></li>
-          <li><span class="en">Limited to 30 seats, so you get real feedback</span><span class="si">ආසන 30කට පමණක් සීමා වෙලා, ඒ නිසා සැබෑ ප්‍රතිචාර ලැබෙනවා</span></li>
-          <li><span class="en">Sinhala and English, live on Zoom</span><span class="si">සිංහල සහ ඉංග්‍රීසි, Zoom එකෙන් සජීවීව</span></li>
-        </ul>
-        <div class="hero-actions">
-          <a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a>
-          <a class="btn ghost" href="#sessions"><span class="en">See the four sessions</span><span class="si">සැසි හතර බලන්න</span></a>
-        </div>
-      </div>
-      <dl class="facts">
-        <div><dt><span class="en">Live sessions</span><span class="si">සජීවී සැසි</span></dt><dd>4</dd></div>
-        <div><dt><span class="en">Seats per batch</span><span class="si">එක් කණ්ඩායමකට ආසන</span></dt><dd>30</dd></div>
-        <div><dt><span class="en">Language</span><span class="si">භාෂාව</span></dt><dd><small><span class="en">Sinhala &amp; English</span><span class="si">සිංහල සහ ඉංග්‍රීසි</span></small></dd></div>
-        <div><dt><span class="en">Where</span><span class="si">කොහේද</span></dt><dd><small><span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></small></dd></div>
-      </dl>
-    </div>
-    <ol class="flow" aria-label="The four weeks">
-      <li><span class="w"><span class="en">Week 1</span><span class="si">1 වන සතිය</span></span><span class="s"><span class="en">Find it</span><span class="si">සොයාගන්න</span></span><span class="x"><span class="en">The business that fits you</span><span class="si">ඔයාට ගැලපෙන ව්‍යාපාරය</span></span></li>
-      <li><span class="w"><span class="en">Week 2</span><span class="si">2 වන සතිය</span></span><span class="s"><span class="en">Rewire it</span><span class="si">වෙනස් කරන්න</span></span><span class="x"><span class="en">Your mindset and money beliefs</span><span class="si">ඔයාගේ මානසිකත්වය සහ මුදල් විශ්වාස</span></span></li>
-      <li><span class="w"><span class="en">Week 3</span><span class="si">3 වන සතිය</span></span><span class="s"><span class="en">Build it</span><span class="si">ගොඩනඟන්න</span></span><span class="x"><span class="en">Your offer and money model</span><span class="si">ඔයාගේ දීමනාව සහ මුදල් ආකෘතිය</span></span></li>
-      <li><span class="w"><span class="en">Week 4</span><span class="si">4 වන සතිය</span></span><span class="s"><span class="en">Sell it</span><span class="si">විකුණන්න</span></span><span class="x"><span class="en">Your first customer</span><span class="si">ඔයාගේ පළමු පාරිභෝගිකයා</span></span></li>
-    </ol>
-  </div>
-</div>
-
-<main>
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">Right now you might be thinking</span><span class="si">දැන් ඔයා හිතනවා ඇති</span></div>
-      <h2><span class="en">Sound familiar? Start is built for the very beginning.</span><span class="si">හුරු පුරුදුයි වගේද? Start හදලා තියෙන්නේ ඉතාම මුල් තැනටයි.</span></h2>
-      <p class="lede"><span class="en">If any of these sounds like you, you are in the right place. Each one has a session that answers it.</span><span class="si">මේවා අතරින් එකක් ඔයාට හිතෙනවා නම්, ඔයා ඉන්නේ හරි තැනේ. සෑම එකකටම පිළිතුරු දෙන සැසියක් තියෙනවා.</span></p>
-    </div>
-    <div class="doubts">
-      <div class="doubt"><p class="qt"><span class="en">&ldquo;I don't know what business to start&rdquo;</span><span class="si">&ldquo;මොන ව්‍යාපාරයක් පටන් ගන්නද කියලා මම දන්නේ නැහැ&rdquo;</span></p><p class="a"><b><span class="en">Session 1.</span><span class="si">1 වන සැසිය.</span></b> <span class="en">The Holland Code and the seven idea methods match a business to who you are.</span><span class="si">Holland Code එකෙන් සහ අදහස් ක්‍රම හතෙන්, ව්‍යාපාරයක් ඔයා කවුද කියන එකට ගැලපෙනවා.</span></p></div>
-      <div class="doubt"><p class="qt"><span class="en">&ldquo;I have an idea but no idea where to start&rdquo;</span><span class="si">&ldquo;මට අදහසක් තියෙනවා, ඒත් පටන් ගන්න ඕන කොහෙන්ද කියලා දන්නේ නැහැ&rdquo;</span></p><p class="a"><b><span class="en">Sessions 1 and 3.</span><span class="si">1 සහ 3 වන සැසි.</span></b> <span class="en">Test it with real people, register it, then build an offer around it.</span><span class="si">සැබෑ මිනිසුන් එක්ක පරීක්ෂා කරන්න, ලියාපදිංචි කරන්න, ඉන්පසු ඒ වටා දීමනාවක් හදන්න.</span></p></div>
-      <div class="doubt"><p class="qt"><span class="en">&ldquo;I don't believe I deserve to be an entrepreneur&rdquo;</span><span class="si">&ldquo;ව්‍යවසායකයෙක් වෙන්න මම සුදුසු බව මට විශ්වාස නැහැ&rdquo;</span></p><p class="a"><b><span class="en">Session 2.</span><span class="si">2 වන සැසිය.</span></b> <span class="en">Rewrite the money beliefs and the identity that hold you back.</span><span class="si">ඔයාව පස්සට ඇදගන්න මුදල් විශ්වාස සහ අනන්‍යතාව නැවත ලියන්න.</span></p></div>
-      <div class="doubt"><p class="qt"><span class="en">&ldquo;I don't know how to sell&rdquo;</span><span class="si">&ldquo;විකුණන්න මම දන්නේ නැහැ&rdquo;</span></p><p class="a"><b><span class="en">Sessions 3 and 4.</span><span class="si">3 සහ 4 වන සැසි.</span></b> <span class="en">Build the offer, then make real asks to people who already trust you.</span><span class="si">දීමනාව හදලා, ඔයාව දැනටමත් විශ්වාස කරන අයගෙන් සැබෑ ඉල්ලීම් කරන්න.</span></p></div>
-      <div class="doubt"><p class="qt"><span class="en">&ldquo;I'm stuck in my head&rdquo;</span><span class="si">&ldquo;මම මගේ හිස ඇතුළේම හිරවෙලා&rdquo;</span></p><p class="a"><b><span class="en">Session 2.</span><span class="si">2 වන සැසිය.</span></b> <span class="en">Use the Rule of 3 to decide, and leave every session with one action.</span><span class="si">තීරණය ගන්න 3 රීතිය පාවිච්චි කරන්න, සෑම සැසියකින්ම එක ක්‍රියාමාර්ගයක් අරගෙන යන්න.</span></p></div>
-      <div class="doubt"><p class="qt"><span class="en">&ldquo;I don't know the right order of things&rdquo;</span><span class="si">&ldquo;වැඩ කරන්න ඕන නිවැරදි පිළිවෙළ මම දන්නේ නැහැ&rdquo;</span></p><p class="a"><b><span class="en">All four.</span><span class="si">හතරම.</span></b> <span class="en">The four sessions are the order: idea, mindset, strategy, execution.</span><span class="si">සැසි හතරම ඒ පිළිවෙළයි: අදහස, මානසිකත්වය, උපායමාර්ගය, ක්‍රියාත්මක කිරීම.</span></p></div>
-    </div>
-    <div class="inline-cta">
-      <a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a>
-      <p><span class="en">Not sure it fits you? Message us first.</span><span class="si">ඔයාට ගැලපෙනවාද කියලා විශ්වාස නැද්ද? මුලින් පණිවිඩයක් දාන්න.</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="goal">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">The end goal</span><span class="si">අවසාන ඉලක්කය</span></div>
-      <h2><span class="en">By the end of week 4, this is what you have</span><span class="si">4 වන සතියේ අවසානයට, ඔයා ළඟ මේ තියෙනවා</span></h2>
-      <p class="lede"><span class="en">The goal of Start is simple: a real business you can show people. These are drawn as examples of what you will have built.</span><span class="si">Start එකේ ඉලක්කය සරලයි: මිනිසුන්ට පෙන්වන්න පුළුවන් සැබෑ ව්‍යාපාරයක්. ඔයා හදලා ඉවර වෙනකොට තියෙන දේවල් උදාහරණ ලෙස මෙතන ඇඳලා තියෙනවා.</span></p>
-    </div>
-    <div class="mocks">
-      <div class="mock"><div class="sheet"><div class="tabs"><i></i><i></i><i></i></div><span class="tag"><span class="en">Example</span><span class="si">උදාහරණයක්</span></span><svg class="ill" viewBox="0 0 240 200" role="img" aria-label="Example one-page website">
-  <rect class="ln" x="8" y="8" width="224" height="184" rx="10"/>
-  <circle class="acc" cx="22" cy="22" r="3.5"/><circle class="bar" cx="34" cy="22" r="3.5"/><circle class="bar" cx="46" cy="22" r="3.5"/>
-  <rect class="bar" x="62" y="16" width="120" height="12" rx="6"/>
-  <text class="strong" x="20" y="58"><tspan class="en">Your promise in one line</tspan><tspan class="si">ඔයාගේ පොරොන්දුව එක පේළියකින්</tspan></text>
-  <rect class="bar" x="20" y="66" width="170" height="6" rx="3"/><rect class="bar" x="20" y="77" width="120" height="6" rx="3"/>
-  <rect class="acc" x="20" y="92" width="92" height="24" rx="12"/>
-  <text class="ink" x="66" y="108" text-anchor="middle"><tspan class="en">Book now</tspan><tspan class="si">වෙන් කරගන්න</tspan></text>
-  <rect class="soft" x="20" y="130" width="62" height="50" rx="6"/><rect class="ln" x="20" y="130" width="62" height="50" rx="6"/>
-  <rect class="soft" x="89" y="130" width="62" height="50" rx="6"/><rect class="ln" x="89" y="130" width="62" height="50" rx="6"/>
-  <rect class="soft" x="158" y="130" width="62" height="50" rx="6"/><rect class="ln" x="158" y="130" width="62" height="50" rx="6"/>
-  <circle class="acc" cx="32" cy="142" r="5"/><circle class="acc" cx="101" cy="142" r="5"/><circle class="acc" cx="170" cy="142" r="5"/>
-  <rect class="bar" x="28" y="154" width="46" height="5" rx="2.5"/><rect class="bar" x="97" y="154" width="46" height="5" rx="2.5"/><rect class="bar" x="166" y="154" width="46" height="5" rx="2.5"/>
-  <rect class="bar" x="28" y="164" width="30" height="5" rx="2.5"/><rect class="bar" x="97" y="164" width="30" height="5" rx="2.5"/><rect class="bar" x="166" y="164" width="30" height="5" rx="2.5"/>
-</svg></div><span class="wk"><span class="en">Built by session 4</span><span class="si">4 වන සැසිය වෙද්දී</span></span><h3><span class="en">A live one-page website</span><span class="si">සජීවී එක-පිටු වෙබ් අඩවියක්</span></h3><p><span class="en">One promise, one offer, one button. Something you can send to any customer.</span><span class="si">එක පොරොන්දුවක්, එක දීමනාවක්, එක බොත්තමක්. ඕනෑම පාරිභෝගිකයෙකුට යවන්න පුළුවන් දෙයක්.</span></p></div>
-      <div class="mock"><div class="sheet"><div class="tabs"><i></i><i></i><i></i></div><span class="tag"><span class="en">Example</span><span class="si">උදාහරණයක්</span></span><svg class="ill" viewBox="0 0 240 200" role="img" aria-label="Example social media profile">
-  <circle class="acc" cx="42" cy="44" r="24"/>
-  <polygon fill="#131A2B" points="42,30 46,40 57,40 48,47 51,58 42,51 33,58 36,47 27,40 38,40"/>
-  <text class="strong" x="80" y="36">@yourbusiness</text>
-  <rect class="bar" x="80" y="44" width="140" height="6" rx="3"/><rect class="bar" x="80" y="55" width="105" height="6" rx="3"/>
-  <rect class="ln" x="80" y="68" width="62" height="18" rx="9"/>
-  <text x="111" y="80" text-anchor="middle"><tspan class="en">Follow</tspan><tspan class="si">අනුගමනය</tspan></text>
-  <rect class="soft" x="14" y="100" width="64" height="64" rx="6"/><rect class="ln" x="14" y="100" width="64" height="64" rx="6"/>
-  <rect class="soft" x="88" y="100" width="64" height="64" rx="6"/><rect class="ln" x="88" y="100" width="64" height="64" rx="6"/>
-  <rect class="soft" x="162" y="100" width="64" height="64" rx="6"/><rect class="ln" x="162" y="100" width="64" height="64" rx="6"/>
-  <polygon class="acc" points="46,114 51,127 65,127 54,135 58,148 46,140 34,148 38,135 27,127 41,127"/>
-  <rect class="bar" x="100" y="116" width="40" height="6" rx="3"/><rect class="bar" x="100" y="128" width="40" height="6" rx="3"/><rect class="bar" x="100" y="140" width="26" height="6" rx="3"/>
-  <circle class="acc" cx="194" cy="132" r="14"/>
-  <text x="120" y="184" text-anchor="middle"><tspan class="en">your first 3 posts</tspan><tspan class="si">ඔයාගේ පළමු පෝස්ට් 3</tspan></text>
-</svg></div><span class="wk"><span class="en">Built by session 4</span><span class="si">4 වන සැසිය වෙද්දී</span></span><h3><span class="en">An active profile</span><span class="si">සක්‍රීය ගිණුමක්</span></h3><p><span class="en">A clear bio, your first posts, and one specific person in mind.</span><span class="si">පැහැදිලි හැඳින්වීමක්, ඔයාගේ පළමු පෝස්ට්, සහ නිශ්චිත එක් පුද්ගලයෙකු ගැන හිතලා.</span></p></div>
-      <div class="mock"><div class="sheet"><div class="tabs"><i></i><i></i><i></i></div><span class="tag"><span class="en">Example</span><span class="si">උදාහරණයක්</span></span><svg class="ill" viewBox="0 0 240 200" role="img" aria-label="Example first customer conversation">
-  <rect class="acc" x="40" y="10" width="186" height="36" rx="14"/>
-  <text class="ink en" x="52" y="26">Hi! I'm starting a new service.</text><text class="ink en" x="52" y="39">Can I tell you about it?</text>
-  <text class="ink si" x="52" y="26">හායි! මම අලුත් සේවාවක් පටන් ගත්තා.</text><text class="ink si" x="52" y="39">ඒ ගැන කියන්නද?</text>
-  <rect class="soft" x="14" y="56" width="150" height="26" rx="12"/><rect class="ln" x="14" y="56" width="150" height="26" rx="12"/>
-  <text class="en" x="26" y="73">Yes, please tell me more.</text><text class="si" x="26" y="73">ඔව්, කියන්න.</text>
-  <rect class="acc" x="70" y="92" width="156" height="26" rx="13"/>
-  <text class="ink en" x="82" y="109">Here is how it works...</text><text class="ink si" x="82" y="109">මේක වැඩ කරන හැටි...</text>
-  <rect class="soft" x="14" y="128" width="110" height="26" rx="12"/><rect class="ln" x="14" y="128" width="110" height="26" rx="12"/>
-  <text class="en" x="26" y="145">Yes. I'm in.</text><text class="si" x="26" y="145">ඔව්. මම එනවා.</text>
-  <rect fill="none" class="accs" stroke-width="2" x="14" y="166" width="150" height="24" rx="12"/>
-  <polygon class="acc" points="30,172 33,178 39,178 34,182 36,188 30,184 24,188 26,182 21,178 27,178"/>
-  <text class="strong" x="46" y="182"><tspan class="en">Your first customer</tspan><tspan class="si">ඔයාගේ පළමු පාරිභෝගිකයා</tspan></text>
-</svg></div><span class="wk"><span class="en">Started in session 4</span><span class="si">4 වන සැසියේදී පටන් ගන්නවා</span></span><h3><span class="en">Your first real conversations</span><span class="si">ඔයාගේ පළමු සැබෑ සංවාද</span></h3><p><span class="en">Warm outreach with a clear ask, and a real yes or no back.</span><span class="si">පැහැදිලි ඉල්ලීමක් සහිත උණුසුම් සම්බන්ධ වීම, ඒකට සැබෑ 'ඔව්' හෝ 'නැහැ' එකක්.</span></p></div>
-    </div>
-    <div class="goals">
-      <span class="gl"><span class="en">Also yours by then:</span><span class="si">ඒ වෙද්දී ඔයා ළඟ තියෙනවා:</span></span>
-      <span class="pill"><span class="en">A validated idea</span><span class="si">පරීක්ෂා කරපු අදහසක්</span></span><span class="pill"><span class="en">A registration decision</span><span class="si">ලියාපදිංචි කිරීමේ තීරණයක්</span></span><span class="pill"><span class="en">An offer and money model</span><span class="si">දීමනාවක් සහ මුදල් ආකෘතියක්</span></span><span class="pill"><span class="en">Upgraded money beliefs</span><span class="si">වෙනස් වූ මුදල් විශ්වාස</span></span>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">The Business Therapy path</span><span class="si">Business Therapy ගමන</span></div>
-      <h2>Start. Fix. Grow.</h2>
-      <p class="lede"><span class="en">Business Therapy is built in three stages. Start is the first: it takes you from no business to a real one with a customer.</span><span class="si">Business Therapy හදලා තියෙන්නේ අදියර තුනකින්. Start කියන්නේ පළමු අදියර: ව්‍යාපාරයක් නැති තැනින් පටන් අරගෙන, පාරිභෝගිකයෙක් ඉන්න සැබෑ ව්‍යාපාරයකට ඔයාව ගෙනියනවා.</span></p>
-    </div>
-    <div class="path">
-      <div class="stage here"><span class="tag"><span class="en">You are here &middot; Stage 1</span><span class="si">ඔයා ඉන්නේ මෙතන &middot; 1 වන අදියර</span></span><h3>Start</h3><p><span class="en">Find the right idea, fix your mindset, design how the business makes money, and sell to your first customer.</span><span class="si">නිවැරදි අදහස හොයාගන්න, මානසිකත්වය හදාගන්න, ව්‍යාපාරය සල්ලි හොයන හැටි සැලසුම් කරන්න, පළමු පාරිභෝගිකයාට විකුණන්න.</span></p></div>
-      <div class="stage later"><span class="tag"><span class="en">Stage 2</span><span class="si">2 වන අදියර</span></span><h3>Fix</h3><p><span class="en">Comes after Start.</span><span class="si">Start එකෙන් පස්සේ එනවා.</span></p></div>
-      <div class="stage later"><span class="tag"><span class="en">Stage 3</span><span class="si">3 වන අදියර</span></span><h3>Grow</h3><p><span class="en">Comes after Fix.</span><span class="si">Fix එකෙන් පස්සේ එනවා.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap premise">
-    <div>
-      <div class="eyebrow"><span class="en">Why it works</span><span class="si">මේක වැඩ කරන්නේ ඇයි</span></div>
-      <blockquote><span class="en">Most programmes teach you what to do. We teach you who you need to become to do it.</span><span class="si">බොහෝ වැඩසටහන් උගන්වන්නේ මොනවා කරන්නද කියලයි. අපි උගන්වන්නේ ඒක කරන්න ඔයා කවුද වෙන්න ඕනේද කියලයි.</span><cite><span class="en">Entrepreneurship is personal development in disguise</span><span class="si">ව්‍යවසායකත්වය කියන්නේ වෙස් වළා ගත් පෞද්ගලික සංවර්ධනයයි</span></cite></blockquote>
-    </div>
-    <div class="split">
-      <div><span class="t"><span class="en">Strategy without mindset</span><span class="si">මානසිකත්වයක් නැති උපායමාර්ග</span></span><span class="en">leads to self-sabotage.</span><span class="si">ඒවා ආත්ම-කඩාකප්පල්කාරී බවට හැරෙනවා.</span></div>
-      <div><span class="t"><span class="en">Mindset without business skills</span><span class="si">ව්‍යාපාරික හැකියා නැති හොඳ මානසිකත්වයක්</span></span><span class="en">leads to endless dreaming.</span><span class="si">ඒක නිමක් නැති සිහිනවලට හැරෙනවා.</span></div>
-      <div><span class="t">Business Therapy</span><span class="en">teaches both, in one run: sessions 1 and 2 change how you think, decide and handle fear. Sessions 3 and 4 build the business.</span><span class="si">දෙකම එකම ගමනකින් උගන්වනවා: 1 සහ 2 සැසිවලදී ඔයා හිතන, තීරණය ගන්න, බයට මුහුණ දෙන හැටි වෙනස් වෙනවා. 3 සහ 4 සැසිවලදී ව්‍යාපාරය ගොඩනැඟෙනවා.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="sessions">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">The four sessions</span><span class="si">සැසි හතර</span></div>
-      <h2><span class="en">One live day a week, one step closer to a customer</span><span class="si">සතියකට එක් සජීවී දිනයක්, පාරිභෝගිකයාට තව එක පියවරක් ළඟින්</span></h2>
-      <p class="lede"><span class="en">Each session ends with something you can show, and an action to finish before the next one.</span><span class="si">සෑම සැසියක්ම අවසන් වෙන්නේ ඔයාට පෙන්වන්න පුළුවන් දෙයක් එක්ක, සහ ඊළඟ සැසියට කලින් කරන්න ඕන වැඩක් එක්ක.</span></p>
-    </div>
-    <div class="sessions">
-
-      <article class="session">
-        <div><div class="num" aria-hidden="true">1</div><div class="session-meta"><span class="d"><span class="en">Day 1 &middot; Week 1</span><span class="si">1 වන දිනය &middot; 1 වන සතිය</span></span><span class="h"><span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></span></div></div>
-        <div>
-          <h3><span class="en">The Clarity</span><span class="si">පැහැදිලි බව</span></h3>
-          <p class="q"><span class="en">What business should you actually start?</span><span class="si">ඇත්තටම ඔයා පටන් ගන්න ඕන මොන ව්‍යාපාරයද?</span></p>
-          <div class="cols">
-            <div class="panel"><h4><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></h4><ul>
-              <li><span class="en">Seven ways to find a business idea</span><span class="si">ව්‍යාපාර අදහසක් හොයාගන්න ක්‍රම හතක්</span></li>
-              <li><span class="en">Personality test (Holland Code): the work that fits you, not what sounds cool</span><span class="si">පෞරුෂ පරීක්ෂණය (Holland Code): ඇහෙන්න හොඳ දේ නෙවෙයි, ඔයාට ගැලපෙන වැඩේ</span></li>
-              <li><span class="en">Validation with real people</span><span class="si">සැබෑ මිනිසුන් එක්ක අදහස පරීක්ෂා කිරීම</span></li>
-              <li><span class="en">Registration: sole proprietor or private limited</span><span class="si">ලියාපදිංචිය: තනි හිමිකාර ව්‍යාපාරයක්ද, පෞද්ගලික සමාගමක්ද</span></li>
-              <li><span class="en">Workspace, tools, starting capital and working rhythm</span><span class="si">වැඩ කරන ස්ථානය, මෙවලම්, ආරම්භක ප්‍රාග්ධනය සහ වැඩ රටාව</span></li>
-            </ul></div>
-            <div class="panel leave"><h4><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></h4><ul>
-              <li><span class="en">One idea tested against real people</span><span class="si">සැබෑ මිනිසුන් එක්ක පරීක්ෂා කරපු එක් අදහසක්</span></li>
-              <li><span class="en">Your Holland Code and what it says about your business</span><span class="si">ඔයාගේ Holland Code එක සහ ඒකෙන් ව්‍යාපාරයට කියන දේ</span></li>
-              <li><span class="en">A registration decision and date</span><span class="si">ලියාපදිංචි කිරීමේ තීරණයක් සහ දිනයක්</span></li>
-              <li><span class="en">A one-page setup sheet</span><span class="si">පිටුවක සැකසුම් සටහනක්</span></li>
-            </ul></div>
+<div class="sk2"><div class="sk2-layout">
+<div class="sk2-main">
+<article class="sk2-card sk2-top" id="top">
+  <p class="sk2-eyebrow"><span class="en">Business Therapy &middot; Stage 1 of 3 &middot; Start</span><span class="si">Business Therapy &middot; 3 න් 1 වන අදියර &middot; Start</span></p>
+  <h1>Business Therapy: Start</h1>
+  <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate"><span class="en">No reviews yet</span><span class="si">තවම සමාලෝචන නැහැ</span></span></div>
+  <!-- VIDEO: to use a video instead of the banner, replace this img with a YouTube iframe (16:9) -->
+  <img class="sk2-media" src="../../assets/img/banner-business-therapy.webp" alt="Business Therapy">
+  <ul class="sk2-meta"><li>💻 <span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></li><li>🗓️ <span class="en">4 live sessions</span><span class="si">සජීවී සැසි 4</span></li><li>👥 <span class="en">30 seats</span><span class="si">ආසන 30</span></li><li>🌐 <span class="en">Sinhala &amp; English</span><span class="si">සිංහල සහ ඉංග්‍රීසි</span></li><li>🏷️ LKR 15,000</li><li>👤 By Darshana Godawaththa</li></ul>
+  <div class="sk2-body">
+            <p><b><span class="en">From idea to <em>first customer</em> in four live sessions.</span><span class="si">අදහසක සිට <em>පළමු පාරිභෝගිකයා</em> දක්වා, සජීවී සැසි හතරකින්.</span></b></p>
+            <p><span class="en">Four live sessions, one a week for four weeks. You change how you think in the first two, then build the business itself in the last two. You work on your own idea between sessions, so you finish with a real business and not a notebook of notes.</span><span class="si">සතියකට එක් සජීවී සැසියක්, සති හතරක් පුරා. මුල් සති දෙකේදී ඔයා හිතන විදිහ වෙනස් කරගන්නවා; අන්තිම සති දෙකේදී ව්‍යාපාරය ම ගොඩනඟනවා. සැසි අතර කාලයේදී ඔයාගේම අදහස මත වැඩ කරන නිසා, අවසානයේ ඔයාට ලැබෙන්නේ සටහන් පොතක් නෙවෙයි, සැබෑ ව්‍යාපාරයක්.</span></p>
+            <h2><span class="en">Why learn from Darshana</span><span class="si">Darshana ගෙන් ඉගෙන ගන්නේ ඇයි</span></h2>
+            <ul><li>🏆<span><span class="en">Taught live by Darshana Godawaththa, ABNLP-certified NLP coach</span><span class="si">සජීවීව උගන්වන්නේ ABNLP සහතික ලත් NLP පුහුණුකරු Darshana Godawaththa</span></span></li><li>🏆<span><span class="en">Limited to 30 seats, so you get real feedback</span><span class="si">ආසන 30කට පමණක් සීමා වෙලා, ඒ නිසා සැබෑ ප්‍රතිචාර ලැබෙනවා</span></span></li><li>🏆<span><span class="en">Sinhala and English, live on Zoom</span><span class="si">සිංහල සහ ඉංග්‍රීසි, Zoom එකෙන් සජීවීව</span></span></li><li>🏆<span><span class="en">ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span><span class="si">ABNLP සහතික ලත්: NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy සහ Train the Trainer</span></span></li></ul>
+            <h2><span class="en">The four weeks</span><span class="si">සති හතර</span></h2>
+            <ul><li>📅<span><b><span class="en">Week 1</span><span class="si">1 වන සතිය</span></b> · <span class="en">Find it</span><span class="si">සොයාගන්න</span> · <span class="en">The business that fits you</span><span class="si">ඔයාට ගැලපෙන ව්‍යාපාරය</span></span></li><li>📅<span><b><span class="en">Week 2</span><span class="si">2 වන සතිය</span></b> · <span class="en">Rewire it</span><span class="si">වෙනස් කරන්න</span> · <span class="en">Your mindset and money beliefs</span><span class="si">ඔයාගේ මානසිකත්වය සහ මුදල් විශ්වාස</span></span></li><li>📅<span><b><span class="en">Week 3</span><span class="si">3 වන සතිය</span></b> · <span class="en">Build it</span><span class="si">ගොඩනඟන්න</span> · <span class="en">Your offer and money model</span><span class="si">ඔයාගේ දීමනාව සහ මුදල් ආකෘතිය</span></span></li><li>📅<span><b><span class="en">Week 4</span><span class="si">4 වන සතිය</span></b> · <span class="en">Sell it</span><span class="si">විකුණන්න</span> · <span class="en">Your first customer</span><span class="si">ඔයාගේ පළමු පාරිභෝගිකයා</span></span></li></ul>
+            <h2><span class="en">Sound familiar? Start is built for the very beginning.</span><span class="si">හුරු පුරුදුයි වගේද? Start හදලා තියෙන්නේ ඉතාම මුල් තැනටයි.</span></h2>
+            <p><span class="en">If any of these sounds like you, you are in the right place. Each one has a session that answers it.</span><span class="si">මේවා අතරින් එකක් ඔයාට හිතෙනවා නම්, ඔයා ඉන්නේ හරි තැනේ. සෑම එකකටම පිළිතුරු දෙන සැසියක් තියෙනවා.</span></p>
+            <ul><li>💭<span><b><span class="en">“I don't know what business to start”</span><span class="si">“මොන ව්‍යාපාරයක් පටන් ගන්නද කියලා මම දන්නේ නැහැ”</span></b> <b><span class="en">Session 1.</span><span class="si">1 වන සැසිය.</span></b> <span class="en">The Holland Code and the seven idea methods match a business to who you are.</span><span class="si">Holland Code එකෙන් සහ අදහස් ක්‍රම හතෙන්, ව්‍යාපාරයක් ඔයා කවුද කියන එකට ගැලපෙනවා.</span></span></li><li>💭<span><b><span class="en">“I have an idea but no idea where to start”</span><span class="si">“මට අදහසක් තියෙනවා, ඒත් පටන් ගන්න ඕන කොහෙන්ද කියලා දන්නේ නැහැ”</span></b> <b><span class="en">Sessions 1 and 3.</span><span class="si">1 සහ 3 වන සැසි.</span></b> <span class="en">Test it with real people, register it, then build an offer around it.</span><span class="si">සැබෑ මිනිසුන් එක්ක පරීක්ෂා කරන්න, ලියාපදිංචි කරන්න, ඉන්පසු ඒ වටා දීමනාවක් හදන්න.</span></span></li><li>💭<span><b><span class="en">“I don't believe I deserve to be an entrepreneur”</span><span class="si">“ව්‍යවසායකයෙක් වෙන්න මම සුදුසු බව මට විශ්වාස නැහැ”</span></b> <b><span class="en">Session 2.</span><span class="si">2 වන සැසිය.</span></b> <span class="en">Rewrite the money beliefs and the identity that hold you back.</span><span class="si">ඔයාව පස්සට ඇදගන්න මුදල් විශ්වාස සහ අනන්‍යතාව නැවත ලියන්න.</span></span></li><li>💭<span><b><span class="en">“I don't know how to sell”</span><span class="si">“විකුණන්න මම දන්නේ නැහැ”</span></b> <b><span class="en">Sessions 3 and 4.</span><span class="si">3 සහ 4 වන සැසි.</span></b> <span class="en">Build the offer, then make real asks to people who already trust you.</span><span class="si">දීමනාව හදලා, ඔයාව දැනටමත් විශ්වාස කරන අයගෙන් සැබෑ ඉල්ලීම් කරන්න.</span></span></li><li>💭<span><b><span class="en">“I'm stuck in my head”</span><span class="si">“මම මගේ හිස ඇතුළේම හිරවෙලා”</span></b> <b><span class="en">Session 2.</span><span class="si">2 වන සැසිය.</span></b> <span class="en">Use the Rule of 3 to decide, and leave every session with one action.</span><span class="si">තීරණය ගන්න 3 රීතිය පාවිච්චි කරන්න, සෑම සැසියකින්ම එක ක්‍රියාමාර්ගයක් අරගෙන යන්න.</span></span></li><li>💭<span><b><span class="en">“I don't know the right order of things”</span><span class="si">“වැඩ කරන්න ඕන නිවැරදි පිළිවෙළ මම දන්නේ නැහැ”</span></b> <b><span class="en">All four.</span><span class="si">හතරම.</span></b> <span class="en">The four sessions are the order: idea, mindset, strategy, execution.</span><span class="si">සැසි හතරම ඒ පිළිවෙළයි: අදහස, මානසිකත්වය, උපායමාර්ගය, ක්‍රියාත්මක කිරීම.</span></span></li></ul>
+            <p>👉 <span class="en">Not sure it fits you? Message us first.</span><span class="si">ඔයාට ගැලපෙනවාද කියලා විශ්වාස නැද්ද? මුලින් පණිවිඩයක් දාන්න.</span></p>
+            <h2><span class="en">By the end of week 4, this is what you have</span><span class="si">4 වන සතියේ අවසානයට, ඔයා ළඟ මේ තියෙනවා</span></h2>
+            <p><span class="en">The goal of Start is simple: a real business you can show people. These are drawn as examples of what you will have built.</span><span class="si">Start එකේ ඉලක්කය සරලයි: මිනිසුන්ට පෙන්වන්න පුළුවන් සැබෑ ව්‍යාපාරයක්. ඔයා හදලා ඉවර වෙනකොට තියෙන දේවල් උදාහරණ ලෙස මෙතන ඇඳලා තියෙනවා.</span></p>
+            <ul><li>🧩<span><b><span class="en">A live one-page website</span><span class="si">සජීවී එක-පිටු වෙබ් අඩවියක්</span></b> (<span class="en">Built by session 4</span><span class="si">4 වන සැසිය වෙද්දී</span>) — <span class="en">One promise, one offer, one button. Something you can send to any customer.</span><span class="si">එක පොරොන්දුවක්, එක දීමනාවක්, එක බොත්තමක්. ඕනෑම පාරිභෝගිකයෙකුට යවන්න පුළුවන් දෙයක්.</span></span></li><li>🧩<span><b><span class="en">An active profile</span><span class="si">සක්‍රීය ගිණුමක්</span></b> (<span class="en">Built by session 4</span><span class="si">4 වන සැසිය වෙද්දී</span>) — <span class="en">A clear bio, your first posts, and one specific person in mind.</span><span class="si">පැහැදිලි හැඳින්වීමක්, ඔයාගේ පළමු පෝස්ට්, සහ නිශ්චිත එක් පුද්ගලයෙකු ගැන හිතලා.</span></span></li><li>🧩<span><b><span class="en">Your first real conversations</span><span class="si">ඔයාගේ පළමු සැබෑ සංවාද</span></b> (<span class="en">Started in session 4</span><span class="si">4 වන සැසියේදී පටන් ගන්නවා</span>) — <span class="en">Warm outreach with a clear ask, and a real yes or no back.</span><span class="si">පැහැදිලි ඉල්ලීමක් සහිත උණුසුම් සම්බන්ධ වීම, ඒකට සැබෑ 'ඔව්' හෝ 'නැහැ' එකක්.</span></span></li></ul>
+            <p>🎯 <b><span class="en">Also yours by then:</span><span class="si">ඒ වෙද්දී ඔයා ළඟ තියෙනවා:</span></b> <span class="en">A validated idea</span><span class="si">පරීක්ෂා කරපු අදහසක්</span> · <span class="en">A registration decision</span><span class="si">ලියාපදිංචි කිරීමේ තීරණයක්</span> · <span class="en">An offer and money model</span><span class="si">දීමනාවක් සහ මුදල් ආකෘතියක්</span> · <span class="en">Upgraded money beliefs</span><span class="si">වෙනස් වූ මුදල් විශ්වාස</span></p>
+            <h2>Start. Fix. Grow.</h2>
+            <p><span class="en">Business Therapy is built in three stages. Start is the first: it takes you from no business to a real one with a customer.</span><span class="si">Business Therapy හදලා තියෙන්නේ අදියර තුනකින්. Start කියන්නේ පළමු අදියර: ව්‍යාපාරයක් නැති තැනින් පටන් අරගෙන, පාරිභෝගිකයෙක් ඉන්න සැබෑ ව්‍යාපාරයකට ඔයාව ගෙනියනවා.</span></p>
+            <ul><li>🧭<span><b><span class="en">You are here · Stage 1</span><span class="si">ඔයා ඉන්නේ මෙතන · 1 වන අදියර</span> · Start</b> — <span class="en">Find the right idea, fix your mindset, design how the business makes money, and sell to your first customer.</span><span class="si">නිවැරදි අදහස හොයාගන්න, මානසිකත්වය හදාගන්න, ව්‍යාපාරය සල්ලි හොයන හැටි සැලසුම් කරන්න, පළමු පාරිභෝගිකයාට විකුණන්න.</span></span></li><li>🧭<span><b><span class="en">Stage 2</span><span class="si">2 වන අදියර</span> · Fix</b> — <span class="en">Comes after Start.</span><span class="si">Start එකෙන් පස්සේ එනවා.</span></span></li><li>🧭<span><b><span class="en">Stage 3</span><span class="si">3 වන අදියර</span> · Grow</b> — <span class="en">Comes after Fix.</span><span class="si">Fix එකෙන් පස්සේ එනවා.</span></span></li></ul>
+            <h2></h2>
+            <p><b><span class="en">Most programmes teach you what to do. We teach you who you need to become to do it.</span><span class="si">බොහෝ වැඩසටහන් උගන්වන්නේ මොනවා කරන්නද කියලයි. අපි උගන්වන්නේ ඒක කරන්න ඔයා කවුද වෙන්න ඕනේද කියලයි.</span></b><br><span class="en">Entrepreneurship is personal development in disguise</span><span class="si">ව්‍යවසායකත්වය කියන්නේ වෙස් වළා ගත් පෞද්ගලික සංවර්ධනයයි</span></p>
+            <ul><li>⚖️<span><b><span class="en">Strategy without mindset</span><span class="si">මානසිකත්වයක් නැති උපායමාර්ග</span></b> <span class="en">leads to self-sabotage.</span><span class="si">ඒවා ආත්ම-කඩාකප්පල්කාරී බවට හැරෙනවා.</span></span></li><li>⚖️<span><b><span class="en">Mindset without business skills</span><span class="si">ව්‍යාපාරික හැකියා නැති හොඳ මානසිකත්වයක්</span></b> <span class="en">leads to endless dreaming.</span><span class="si">ඒක නිමක් නැති සිහිනවලට හැරෙනවා.</span></span></li><li>⚖️<span><b>Business Therapy</b> <span class="en">teaches both, in one run: sessions 1 and 2 change how you think, decide and handle fear. Sessions 3 and 4 build the business.</span><span class="si">දෙකම එකම ගමනකින් උගන්වනවා: 1 සහ 2 සැසිවලදී ඔයා හිතන, තීරණය ගන්න, බයට මුහුණ දෙන හැටි වෙනස් වෙනවා. 3 සහ 4 සැසිවලදී ව්‍යාපාරය ගොඩනැඟෙනවා.</span></span></li></ul>
+            <h2 id="sessions"><span class="en">One live day a week, one step closer to a customer</span><span class="si">සතියකට එක් සජීවී දිනයක්, පාරිභෝගිකයාට තව එක පියවරක් ළඟින්</span></h2>
+            <p><span class="en">Each session ends with something you can show, and an action to finish before the next one.</span><span class="si">සෑම සැසියක්ම අවසන් වෙන්නේ ඔයාට පෙන්වන්න පුළුවන් දෙයක් එක්ක, සහ ඊළඟ සැසියට කලින් කරන්න ඕන වැඩක් එක්ක.</span></p>
+            <p><b>1. <span class="en">The Clarity</span><span class="si">පැහැදිලි බව</span></b> · <span class="en">Day 1 · Week 1</span><span class="si">1 වන දිනය · 1 වන සතිය</span> · <span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></p>
+            <p><i><span class="en">What business should you actually start?</span><span class="si">ඇත්තටම ඔයා පටන් ගන්න ඕන මොන ව්‍යාපාරයද?</span></i></p>
+            <p><b><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></b></p>
+            <ul><li>▪️<span><span class="en">Seven ways to find a business idea</span><span class="si">ව්‍යාපාර අදහසක් හොයාගන්න ක්‍රම හතක්</span></span></li><li>▪️<span><span class="en">Personality test (Holland Code): the work that fits you, not what sounds cool</span><span class="si">පෞරුෂ පරීක්ෂණය (Holland Code): ඇහෙන්න හොඳ දේ නෙවෙයි, ඔයාට ගැලපෙන වැඩේ</span></span></li><li>▪️<span><span class="en">Validation with real people</span><span class="si">සැබෑ මිනිසුන් එක්ක අදහස පරීක්ෂා කිරීම</span></span></li><li>▪️<span><span class="en">Registration: sole proprietor or private limited</span><span class="si">ලියාපදිංචිය: තනි හිමිකාර ව්‍යාපාරයක්ද, පෞද්ගලික සමාගමක්ද</span></span></li><li>▪️<span><span class="en">Workspace, tools, starting capital and working rhythm</span><span class="si">වැඩ කරන ස්ථානය, මෙවලම්, ආරම්භක ප්‍රාග්ධනය සහ වැඩ රටාව</span></span></li></ul>
+            <p><b><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></b></p>
+            <ul><li>✅<span><span class="en">One idea tested against real people</span><span class="si">සැබෑ මිනිසුන් එක්ක පරීක්ෂා කරපු එක් අදහසක්</span></span></li><li>✅<span><span class="en">Your Holland Code and what it says about your business</span><span class="si">ඔයාගේ Holland Code එක සහ ඒකෙන් ව්‍යාපාරයට කියන දේ</span></span></li><li>✅<span><span class="en">A registration decision and date</span><span class="si">ලියාපදිංචි කිරීමේ තීරණයක් සහ දිනයක්</span></span></li><li>✅<span><span class="en">A one-page setup sheet</span><span class="si">පිටුවක සැකසුම් සටහනක්</span></span></li></ul>
+            <p>📝 <span class="en"><b>Before session 2:</b> talk to five people who could be your customers. Ask about their problem, not your solution.</span><span class="si"><b>2 වන සැසියට කලින්:</b> ඔයාගේ පාරිභෝගිකයන් වෙන්න පුළුවන් පස් දෙනෙක් එක්ක කතා කරන්න. අහන්නේ ඔවුන්ගේ ගැටලුව ගැනයි, ඔයාගේ විසඳුම ගැන නෙවෙයි.</span></p>
+            <p><b>2. <span class="en">The Inner Game &amp; Mindset</span><span class="si">අභ්‍යන්තර ක්‍රීඩාව සහ මානසිකත්වය</span></b> · <span class="en">Day 2 · Week 2</span><span class="si">2 වන දිනය · 2 වන සතිය</span> · <span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></p>
+            <p><i><span class="en">What is actually stopping you from taking action?</span><span class="si">ඇත්තටම ඔයාව වැඩට බැසීමෙන් නවත්තන්නේ මොකක්ද?</span></i></p>
+            <p><b><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></b></p>
+            <ul><li>▪️<span><span class="en">Money beliefs: where they came from, and how to rewrite them with NLP</span><span class="si">මුදල් විශ්වාස: ඒවා ආවේ කොහෙන්ද, NLP වලින් ඒවා නැවත ලියන හැටි</span></span></li><li>▪️<span><span class="en">Identity: who you are becoming</span><span class="si">අනන්‍යතාව: ඔයා බවට පත් වෙන්නේ කවුද</span></span></li><li>▪️<span><span class="en">Inner language: what you tell yourself all day</span><span class="si">අභ්‍යන්තර භාෂාව: දවස පුරා ඔයාටම කියන දේ</span></span></li><li>▪️<span><span class="en">Decisions: the Rule of 3, and why you overthink</span><span class="si">තීරණ: 3 රීතිය, සහ ඔයා අධික ලෙස හිතන්නේ ඇයි</span></span></li><li>▪️<span><span class="en">Business capital: what you already own and where money will come from</span><span class="si">ව්‍යාපාරික ප්‍රාග්ධනය: ඔයාට දැනටමත් තියෙන දේ සහ සල්ලි එන්නේ කොහෙන්ද</span></span></li></ul>
+            <p><b><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></b></p>
+            <ul><li>✅<span><span class="en">Three money beliefs replaced, backed by evidence</span><span class="si">සාක්ෂි සහිතව වෙනස් කරපු මුදල් විශ්වාස තුනක්</span></span></li><li>✅<span><span class="en">A written identity statement</span><span class="si">ලියා තැබූ අනන්‍යතා ප්‍රකාශයක්</span></span></li><li>✅<span><span class="en">One avoided decision finally made</span><span class="si">මග හැරපු තීරණයක් අන්තිමේ ගත්තා</span></span></li><li>✅<span><span class="en">A capital audit, ranked by speed to cash</span><span class="si">ප්‍රාග්ධන විගණනයක්, සල්ලි ලැබෙන වේගය අනුව පෙළගස්වපු</span></span></li></ul>
+            <p>📝 <span class="en"><b>Before session 3:</b> spend an hour somewhere just above your comfort level, such as a high-end restaurant, and write down what you notice in the room and in yourself.</span><span class="si"><b>3 වන සැසියට කලින්:</b> ඔයාගේ සුවපහසු මට්ටමට වඩා ටිකක් උඩින් තියෙන තැනක, උදාහරණයක් විදිහට මිල අධික අවන්හලක, පැයක් ගත කරන්න. ඒ කාමරයේ සහ ඔයා තුළ දැනුණු දේ ලියා තබන්න.</span></p>
+            <p><b>3. <span class="en">The Strategy</span><span class="si">උපායමාර්ගය</span></b> · <span class="en">Day 3 · Week 3</span><span class="si">3 වන දිනය · 3 වන සතිය</span> · <span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></p>
+            <p><i><span class="en">How will you get customers and make money?</span><span class="si">පාරිභෝගිකයන් හොයාගෙන සල්ලි හොයන්නේ කොහොමද?</span></i></p>
+            <p><b><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></b></p>
+            <ul><li>▪️<span><span class="en">Know your why: your life, your business and your customer</span><span class="si">ඔයාගේ 'ඇයි' දැනගන්න: ජීවිතය, ව්‍යාපාරය, පාරිභෝගිකයා</span></span></li><li>▪️<span><span class="en">Lead system: how customers find you, starting with people who already trust you</span><span class="si">ලීඩ් පද්ධතිය: ඔයාව දැනටමත් විශ්වාස කරන අයගෙන් පටන් අරගෙන, පාරිභෝගිකයන් ඔයාව සොයාගන්නා ක්‍රමය</span></span></li><li>▪️<span><span class="en">Your offer: the promise, the proof and the guarantee</span><span class="si">ඔයාගේ දීමනාව (offer): පොරොන්දුව, සාක්ෂිය සහ සහතිකය</span></span></li><li>▪️<span><span class="en">Money model: how one customer becomes worth ten</span><span class="si">මුදල් ආකෘතිය: එක් පාරිභෝගිකයෙක් දහ දෙනෙකුගේ වටිනාකමට හැරෙන හැටි</span></span></li><li>▪️<span><span class="en">Systems thinking: what to automate, delegate or drop</span><span class="si">පද්ධති චින්තනය: ස්වයංක්‍රීය කරන්නේ, පවරන්නේ, අත්හරින්නේ මොනවාද</span></span></li></ul>
+            <p><b><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></b></p>
+            <ul><li>✅<span><span class="en">Three whys, each in one sentence</span><span class="si">එක වාක්‍යයකින් ලියපු 'ඇයි' තුනක්</span></span></li><li>✅<span><span class="en">A one-page offer you can read aloud</span><span class="si">හයියෙන් කියවන්න පුළුවන් පිටුවක දීමනාවක්</span></span></li><li>✅<span><span class="en">A money ladder: attract, upsell, continue</span><span class="si">මුදල් ඉණිමගක්: ආකර්ෂණය, ඉහළ විකිණීම, අඛණ්ඩ ආදායම</span></span></li><li>✅<span><span class="en">A list of 50 people to contact</span><span class="si">සම්බන්ධ කරගන්න පුළුවන් පුද්ගලයන් 50 දෙනෙකුගේ ලැයිස්තුවක්</span></span></li></ul>
+            <p>📝 <span class="en"><b>Before session 4:</b> send your first ten warm messages. No pitch, just a clear and honest ask.</span><span class="si"><b>4 වන සැසියට කලින්:</b> ඔයාගේ පළමු උණුසුම් පණිවිඩ දහය යවන්න. විකුණන කතාවක් නැතුව, පැහැදිලි, අවංක ඉල්ලීමක් විතරයි.</span></p>
+            <p><b>4. <span class="en">The Execution</span><span class="si">ක්‍රියාත්මක කිරීම</span></b> · <span class="en">Day 4 · Week 4</span><span class="si">4 වන දිනය · 4 වන සතිය</span> · <span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></p>
+            <p><i><span class="en">Now you build it, launch it and sell.</span><span class="si">දැන් ඔයා ඒක හදනවා, දියත් කරනවා, විකුණනවා.</span></i></p>
+            <p><b><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></b></p>
+            <ul><li>▪️<span><span class="en">AI in your business: move faster without losing your judgment</span><span class="si">ව්‍යාපාරයේ AI: ඔයාගේ විනිශ්චය නැති නොකරගෙන වේගවත් වෙන්න</span></span></li><li>▪️<span><span class="en">Audience and social media: get visible in one lane</span><span class="si">ප්‍රේක්ෂකයන් සහ සමාජ මාධ්‍ය: එක් මාර්ගයක් තුළ පෙනී සිටින්න</span></span></li><li>▪️<span><span class="en">A simple website that builds credibility</span><span class="si">විශ්වාසය ගොඩනඟන සරල වෙබ් අඩවියක්</span></span></li><li>▪️<span><span class="en">Warm outreach: the direct ask</span><span class="si">උණුසුම් සම්බන්ධ වීම: සෘජු ඉල්ලීම</span></span></li><li>▪️<span><span class="en">Your first sale: prove it works</span><span class="si">ඔයාගේ පළමු විකුණුම: ඒක වැඩ කරනවා කියලා ඔප්පු කරන්න</span></span></li></ul>
+            <p><b><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></b></p>
+            <ul><li>✅<span><span class="en">A live one-page website</span><span class="si">සජීවී එක්-පිටු වෙබ් අඩවියක්</span></span></li><li>✅<span><span class="en">An active profile with your first posts</span><span class="si">පළමු පෝස්ට් සහිත සක්‍රීය ගිණුමක්</span></span></li><li>✅<span><span class="en">Real asks made to real buyers</span><span class="si">සැබෑ ගැනුම්කරුවන්ට කරපු සැබෑ ඉල්ලීම්</span></span></li><li>✅<span><span class="en">A clear yes or no from your first customers</span><span class="si">පළමු පාරිභෝගිකයන්ගෙන් පැහැදිලි 'ඔව්' හෝ 'නැහැ' එකක්</span></span></li></ul>
+            <p>📝 <span class="en"><b>After the programme:</b> keep asking until you have your first paying customer. A no is information. A yes is a business.</span><span class="si"><b>වැඩසටහනින් පස්සේ:</b> පළමු ගෙවන පාරිභෝගිකයා ලැබෙන තුරු දිගටම ඉල්ලන්න. 'නැහැ' කියන්නේ තොරතුරක්. 'ඔව්' කියන්නේ ව්‍යාපාරයක්.</span></p>
+            <h2><span class="en">Real tools you keep, not just slides</span><span class="si">ස්ලයිඩ් විතරක් නෙවෙයි, ඔයා ළඟ තියාගන්න සැබෑ මෙවලම්</span></h2>
+            <p><span class="en">Every session produces something you can hold up and use. Here are three of them, drawn as examples.</span><span class="si">සෑම සැසියකින්ම ඔයාට පෙන්වන්න, පාවිච්චි කරන්න පුළුවන් දෙයක් හැදෙනවා. උදාහරණ ලෙස ඒවායින් තුනක් මෙන්න.</span></p>
+            <ul><li>🧩<span><b><span class="en">Your Holland Code</span><span class="si">ඔයාගේ Holland Code එක</span></b> (<span class="en">Session 1</span><span class="si">1 වන සැසිය</span>) — <span class="en">Match your personality to the kind of business that gives you energy instead of draining it.</span><span class="si">ඔයාගේ පෞරුෂයට ගැලපෙන, ශක්තිය ඉවර කරනවා වෙනුවට ශක්තිය දෙන ව්‍යාපාරය හොයාගන්න.</span></span></li><li>🧩<span><b><span class="en">Your one-page offer</span><span class="si">ඔයාගේ එක-පිටු දීමනාව</span></b> (<span class="en">Session 3</span><span class="si">3 වන සැසිය</span>) — <span class="en">Promise, proof and guarantee on one page you can read aloud. If they ask the price, you are close.</span><span class="si">පොරොන්දුව, සාක්ෂිය සහ සහතිකය හයියෙන් කියවන්න පුළුවන් එක පිටුවක. මිල අහනවා නම්, ඔයා ළඟයි.</span></span></li><li>🧩<span><b><span class="en">Your money ladder</span><span class="si">ඔයාගේ මුදල් ඉණිමග</span></b> (<span class="en">Session 3</span><span class="si">3 වන සැසිය</span>) — <span class="en">Attract, upsell, continue: how one customer becomes worth ten.</span><span class="si">ආකර්ෂණය, ඉහළ විකිණීම, අඛණ්ඩ ආදායම: එක් පාරිභෝගිකයෙක් දහ දෙනෙකුගේ වටිනාකමට හැරෙන හැටි.</span></span></li></ul>
+            <h2><span class="en">Three steps to your seat</span><span class="si">ඔයාගේ ආසනයට පියවර තුනක්</span></h2>
+            <ul><li>1️⃣<span><b><span class="en">Message us on WhatsApp</span><span class="si">WhatsApp එකෙන් පණිවිඩයක් දාන්න</span></b> — <span class="en">Ask anything about the programme and whether it fits you.</span><span class="si">වැඩසටහන ගැනත්, ඒක ඔයාට ගැලපෙනවාද කියලත් ඕනෑම දෙයක් අහන්න.</span></span></li><li>2️⃣<span><b><span class="en">Reserve your seat</span><span class="si">ඔයාගේ ආසනය වෙන් කරගන්න</span></b> — <span class="en">Each batch is limited to 30 students.</span><span class="si">එක් කණ්ඩායමකට සිසුන් 30 දෙනෙකුට පමණයි.</span></span></li><li>3️⃣<span><b><span class="en">Build with us, live</span><span class="si">අපි එක්ක සජීවීව ගොඩනඟන්න</span></b> — <span class="en">Four live sessions, one a week, building your own business as you go.</span><span class="si">සතියකට එක බැගින් සජීවී සැසි හතරක්, ඔයාගේම ව්‍යාපාරය හදමින්.</span></span></li></ul>
+            <h2><span class="en">Every session runs the same way</span><span class="si">සෑම සැසියක්ම එකම විදිහට සිදු වෙනවා</span></h2>
+            <ul><li>1️⃣<span><span class="en">The teaching, in plain language</span><span class="si">ඉගැන්වීම, සරල භාෂාවෙන්</span></span></li><li>2️⃣<span><span class="en">Build your own business, live, with feedback</span><span class="si">ඔයාගේම ව්‍යාපාරය සජීවීව, ප්‍රතිචාර සහිතව ගොඩනඟනවා</span></span></li><li>3️⃣<span><span class="en">Commit to your next action</span><span class="si">ඊළඟ ක්‍රියාමාර්ගයට කැපවීම</span></span></li></ul>
+            <p><span class="en">Most of the time goes to building your own business, not listening.</span><span class="si">වැඩි කාලයක් යන්නේ අහන් ඉන්නවාට නෙවෙයි, ඔයාගේම ව්‍යාපාරය හදන්නයි.</span></p>
+            <h2><span class="en">What you will have</span><span class="si">ඔයාට ලැබෙන දේ</span></h2>
+            <ul><li>✅<span><b><span class="en">Clarity</span><span class="si">පැහැදිලි බව</span></b> — <span class="en">You know why you are doing this, and which business fits you.</span><span class="si">ඔයා මේක කරන්නේ ඇයි කියලත්, ඔයාට ගැලපෙන ව්‍යාපාරය මොකක්ද කියලත් දන්නවා.</span></span></li><li>✅<span><b><span class="en">A registered business</span><span class="si">ලියාපදිංචි ව්‍යාපාරයක්</span></b> — <span class="en">The business exists on paper, with a structure you chose on purpose.</span><span class="si">ඔයා හිතාමතා තෝරාගත් ව්‍යුහයක් සහිතව ව්‍යාපාරය කඩදාසියේ පවා පවතිනවා.</span></span></li><li>✅<span><b><span class="en">A live website</span><span class="si">සජීවී වෙබ් අඩවියක්</span></b> — <span class="en">A simple, credible page you can send to any customer.</span><span class="si">ඕනෑම පාරිභෝගිකයෙකුට යවන්න පුළුවන් සරල, විශ්වාසදායක පිටුවක්.</span></span></li><li>✅<span><b><span class="en">A visible presence</span><span class="si">පෙනී සිටීමක්</span></b> — <span class="en">Active social media in one lane, aimed at one specific person.</span><span class="si">නිශ්චිත එක් පුද්ගලයෙකු ඉලක්ක කරපු, එක් මාර්ගයක සක්‍රීය සමාජ මාධ්‍ය.</span></span></li><li>✅<span><b><span class="en">An upgraded money belief</span><span class="si">වෙනස් වූ මුදල් විශ්වාස</span></b> — <span class="en">The beliefs that capped your income, replaced with ones you can prove.</span><span class="si">ඔයාගේ ආදායම සීමා කරපු විශ්වාස, ඔප්පු කරන්න පුළුවන් ඒවායින් ප්‍රතිස්ථාපනය වෙනවා.</span></span></li><li>✅<span><b><span class="en">Confidence to sell</span><span class="si">විකුණන්න විශ්වාසය</span></b> — <span class="en">An offer, a money model and a real conversation with your first buyers.</span><span class="si">දීමනාවක්, මුදල් ආකෘතියක් සහ ඔයාගේ පළමු ගැනුම්කරුවන් එක්ක සැබෑ සංවාදයක්.</span></span></li></ul>
+            <p>👉 <span class="en">Only 30 seats per batch.</span><span class="si">එක් කණ්ඩායමකට ආසන 30යි.</span></p>
+            <h2 id="included"><span class="en">Everything that is included</span><span class="si">ඇතුළත් සියල්ල</span></h2>
+            <ul><li>✅<span><b><span class="en">Four live training sessions</span><span class="si">සජීවී පුහුණු සැසි හතරක්</span></b> — <span class="en">Taught live on Zoom, one a week, while you build your business as you go.</span><span class="si">Zoom එකෙන් සජීවීව, සතියකට එකක් බැගින්, ඔයාගේ ව්‍යාපාරය ගොඩනඟමින්.</span></span></li><li>✅<span><b><span class="en">Worksheets, templates and checklists</span><span class="si">වැඩ පත්‍රිකා, සැකිලි සහ චෙක්ලිස්ට්</span></b> — <span class="en">Resource materials for every session.</span><span class="si">සෑම සැසියකටම සම්පත්.</span></span></li><li>✅<span><b><span class="en">1-to-1 guidance</span><span class="si">පුද්ගලික මාර්ගෝපදේශනය</span></b> — <span class="en">Personal support with your own business challenges.</span><span class="si">ඔයාගේම ව්‍යාපාර අභියෝග සඳහා පුද්ගලික සහාය.</span></span></li><li>✅<span><b><span class="en">Tailored coaching</span><span class="si">ඔයාට හැඩගැසුණු මග පෙන්වීම</span></b> — <span class="en">Practical advice based on your idea, goals and progress.</span><span class="si">ඔයාගේ අදහස, ඉලක්ක සහ ප්‍රගතිය අනුව ප්‍රායෝගික උපදෙස්.</span></span></li><li>✅<span><b><span class="en">Between-session support</span><span class="si">සැසි අතර සහාය</span></b> — <span class="en">Get your questions answered and stay accountable.</span><span class="si">ඔයාගේ ප්‍රශ්නවලට පිළිතුරු ගන්න, වගවීමෙන් ඉන්න.</span></span></li><li>✅<span><b><span class="en">A cohort of 30, no more</span><span class="si">ආසන 30කට සීමා වූ කණ්ඩායමක්</span></b> — <span class="en">Every student gets personal attention and real feedback.</span><span class="si">සෑම සිසුවෙකුටම පුද්ගලික අවධානයක් සහ සැබෑ ප්‍රතිචාරයක්.</span></span></li></ul>
+            <p>💰 <b><span class="en">All of it, one payment</span><span class="si">මේ සියල්ල, එක ගෙවීමකට</span></b> · <b>LKR 15,000</b></p>
+            <h2><span class="en">Is Business Therapy Start right for you?</span><span class="si">Business Therapy Start ඔයාට ගැලපෙනවාද?</span></h2>
+            <p><b><span class="en">Yes, if you</span><span class="si">ඔව්, ඔයා නම්</span></b></p>
+            <ul><li>✅<span><span class="en">Have a business idea, or three</span><span class="si">ව්‍යාපාර අදහසක් (හෝ තුනක්) තියෙනවා</span></span></li><li>✅<span><span class="en">Are tired of thinking about it</span><span class="si">ඒ ගැන හිතලා හිතලා වෙහෙසිලා</span></span></li><li>✅<span><span class="en">Want to build something real</span><span class="si">සැබෑ දෙයක් ගොඩනඟන්න ඕනේ</span></span></li><li>✅<span><span class="en">Are willing to do the inner work</span><span class="si">අභ්‍යන්තර වැඩ කරන්න කැමතියි</span></span></li><li>✅<span><span class="en">Believe you deserve this</span><span class="si">මේක ඔයාට හිමි බව විශ්වාස කරනවා</span></span></li></ul>
+            <p><b><span class="en">Maybe, if you</span><span class="si">සමහර විට, ඔයා නම්</span></b></p>
+            <ul><li>🤔<span><span class="en">Already have a business: you will scale faster</span><span class="si">දැනටමත් ව්‍යාපාරයක් තියෙනවා: ඔයා වේගයෙන් වැඩි දියුණු වෙයි</span></span></li><li>🤔<span><span class="en">Are scared: fear means you care</span><span class="si">බයයි: බය කියන්නේ ඔයාට වැදගත් කියන එක</span></span></li><li>🤔<span><span class="en">Have failed before: we learn from that</span><span class="si">කලින් අසාර්ථක වෙලා තියෙනවා: ඒකෙන් අපි ඉගෙනගන්නවා</span></span></li></ul>
+            <p><b><span class="en">No, if you</span><span class="si">නැහැ, ඔයා නම්</span></b></p>
+            <ul><li>🚫<span><span class="en">Want to stay comfortable</span><span class="si">සුවපහසුවේම ඉන්න ඕනේ</span></span></li><li>🚫<span><span class="en">Want a magic formula</span><span class="si">ඉන්ද්‍රජාලික සූත්‍රයක් ඕනේ</span></span></li><li>🚫<span><span class="en">Are not willing to take imperfect action</span><span class="si">අසම්පූර්ණ ක්‍රියාමාර්ග ගන්න කැමති නැහැ</span></span></li></ul>
+            <h2><span class="en">Your mentor</span><span class="si">ඔයාගේ උපදේශකයා</span>: Darshana Godawaththa</h2>
+            <p><span class="en">Born and raised in Badulla, Sri Lanka. Darshana studied Film &amp; Television, then spent ten years in Beijing on a scholarship, learning how people think across cultures, languages and mindsets.</span><span class="si">ශ්‍රී ලංකාවේ බදුල්ලේ ඉපදී හැදුණු Darshana, චිත්‍රපට සහ රූපවාහිනී අධ්‍යයනය කළා. ඉන්පසු ශිෂ්‍යත්වයක් යටතේ බෙයිජිං නුවර වසර දහයක් ගත කරමින්, විවිධ සංස්කෘතීන්, භාෂා සහ මානසිකත්වයන් හරහා මිනිසුන් හිතන විදිහ ඉගෙනගත්තා.</span></p>
+            <p><span class="en">After leading strategy at Sri Road and Ceylon Tips, he followed one question: what truly makes people change, grow and thrive? That question led him to found Gurutharuva.</span><span class="si">Sri Road සහ Ceylon Tips හි උපායමාර්ග මෙහෙයවූ පසු, ඔහු එක් ප්‍රශ්නයක් පසුපස ගියා: මිනිසුන් සැබවින්ම වෙනස් වෙන්නේ, වැඩෙන්නේ, සාර්ථක වෙන්නේ කුමක් නිසාද? ඒ ප්‍රශ්නය ඔහුව ගුරුතරුව ආරම්භ කිරීමට යොමු කළා.</span></p>
+            <p>💬 <b><span class="en">“You don't have to live with your problems. You have the power to solve them.”</span><span class="si">“ඔයාට ඔයාගේ ප්‍රශ්න එක්ක ජීවත් වෙන්න අවශ්‍ය නැහැ. ඒවා විසඳන්න ඔයාට බලය තියෙනවා.”</span></b></p>
+            <ul><li>🏆<span>NLP Practitioner</span></li><li>🏆<span>NLP Coaching</span></li><li>🏆<span>Hypnotherapy</span></li><li>🏆<span>Time Line Therapy®</span></li><li>🏆<span>Train the Trainer · ABNLP</span></li></ul>
+            <p>👉 <span class="en">Not sure it fits you? Message us first.</span><span class="si">ඔයාට ගැලපෙනවාද කියලා විශ්වාස නැද්ද? මුලින් පණිවිඩයක් දාන්න.</span></p>
           </div>
-          <p class="between"><span class="en"><b>Before session 2:</b> talk to five people who could be your customers. Ask about their problem, not your solution.</span><span class="si"><b>2 වන සැසියට කලින්:</b> ඔයාගේ පාරිභෝගිකයන් වෙන්න පුළුවන් පස් දෙනෙක් එක්ක කතා කරන්න. අහන්නේ ඔවුන්ගේ ගැටලුව ගැනයි, ඔයාගේ විසඳුම ගැන නෙවෙයි.</span></p>
-        </div>
-      </article>
+</article>
 
-      <article class="session">
-        <div><div class="num" aria-hidden="true">2</div><div class="session-meta"><span class="d"><span class="en">Day 2 &middot; Week 2</span><span class="si">2 වන දිනය &middot; 2 වන සතිය</span></span><span class="h"><span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></span></div></div>
-        <div>
-          <h3><span class="en">The Inner Game &amp; Mindset</span><span class="si">අභ්‍යන්තර ක්‍රීඩාව සහ මානසිකත්වය</span></h3>
-          <p class="q"><span class="en">What is actually stopping you from taking action?</span><span class="si">ඇත්තටම ඔයාව වැඩට බැසීමෙන් නවත්තන්නේ මොකක්ද?</span></p>
-          <div class="cols">
-            <div class="panel"><h4><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></h4><ul>
-              <li><span class="en">Money beliefs: where they came from, and how to rewrite them with NLP</span><span class="si">මුදල් විශ්වාස: ඒවා ආවේ කොහෙන්ද, NLP වලින් ඒවා නැවත ලියන හැටි</span></li>
-              <li><span class="en">Identity: who you are becoming</span><span class="si">අනන්‍යතාව: ඔයා බවට පත් වෙන්නේ කවුද</span></li>
-              <li><span class="en">Inner language: what you tell yourself all day</span><span class="si">අභ්‍යන්තර භාෂාව: දවස පුරා ඔයාටම කියන දේ</span></li>
-              <li><span class="en">Decisions: the Rule of 3, and why you overthink</span><span class="si">තීරණ: 3 රීතිය, සහ ඔයා අධික ලෙස හිතන්නේ ඇයි</span></li>
-              <li><span class="en">Business capital: what you already own and where money will come from</span><span class="si">ව්‍යාපාරික ප්‍රාග්ධනය: ඔයාට දැනටමත් තියෙන දේ සහ සල්ලි එන්නේ කොහෙන්ද</span></li>
-            </ul></div>
-            <div class="panel leave"><h4><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></h4><ul>
-              <li><span class="en">Three money beliefs replaced, backed by evidence</span><span class="si">සාක්ෂි සහිතව වෙනස් කරපු මුදල් විශ්වාස තුනක්</span></li>
-              <li><span class="en">A written identity statement</span><span class="si">ලියා තැබූ අනන්‍යතා ප්‍රකාශයක්</span></li>
-              <li><span class="en">One avoided decision finally made</span><span class="si">මග හැරපු තීරණයක් අන්තිමේ ගත්තා</span></li>
-              <li><span class="en">A capital audit, ranked by speed to cash</span><span class="si">ප්‍රාග්ධන විගණනයක්, සල්ලි ලැබෙන වේගය අනුව පෙළගස්වපු</span></li>
-            </ul></div>
-          </div>
-          <p class="between"><span class="en"><b>Before session 3:</b> spend an hour somewhere just above your comfort level, such as a high-end restaurant, and write down what you notice in the room and in yourself.</span><span class="si"><b>3 වන සැසියට කලින්:</b> ඔයාගේ සුවපහසු මට්ටමට වඩා ටිකක් උඩින් තියෙන තැනක, උදාහරණයක් විදිහට මිල අධික අවන්හලක, පැයක් ගත කරන්න. ඒ කාමරයේ සහ ඔයා තුළ දැනුණු දේ ලියා තබන්න.</span></p>
-        </div>
-      </article>
-
-      <article class="session">
-        <div><div class="num" aria-hidden="true">3</div><div class="session-meta"><span class="d"><span class="en">Day 3 &middot; Week 3</span><span class="si">3 වන දිනය &middot; 3 වන සතිය</span></span><span class="h"><span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></span></div></div>
-        <div>
-          <h3><span class="en">The Strategy</span><span class="si">උපායමාර්ගය</span></h3>
-          <p class="q"><span class="en">How will you get customers and make money?</span><span class="si">පාරිභෝගිකයන් හොයාගෙන සල්ලි හොයන්නේ කොහොමද?</span></p>
-          <div class="cols">
-            <div class="panel"><h4><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></h4><ul>
-              <li><span class="en">Know your why: your life, your business and your customer</span><span class="si">ඔයාගේ 'ඇයි' දැනගන්න: ජීවිතය, ව්‍යාපාරය, පාරිභෝගිකයා</span></li>
-              <li><span class="en">Lead system: how customers find you, starting with people who already trust you</span><span class="si">ලීඩ් පද්ධතිය: ඔයාව දැනටමත් විශ්වාස කරන අයගෙන් පටන් අරගෙන, පාරිභෝගිකයන් ඔයාව සොයාගන්නා ක්‍රමය</span></li>
-              <li><span class="en">Your offer: the promise, the proof and the guarantee</span><span class="si">ඔයාගේ දීමනාව (offer): පොරොන්දුව, සාක්ෂිය සහ සහතිකය</span></li>
-              <li><span class="en">Money model: how one customer becomes worth ten</span><span class="si">මුදල් ආකෘතිය: එක් පාරිභෝගිකයෙක් දහ දෙනෙකුගේ වටිනාකමට හැරෙන හැටි</span></li>
-              <li><span class="en">Systems thinking: what to automate, delegate or drop</span><span class="si">පද්ධති චින්තනය: ස්වයංක්‍රීය කරන්නේ, පවරන්නේ, අත්හරින්නේ මොනවාද</span></li>
-            </ul></div>
-            <div class="panel leave"><h4><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></h4><ul>
-              <li><span class="en">Three whys, each in one sentence</span><span class="si">එක වාක්‍යයකින් ලියපු 'ඇයි' තුනක්</span></li>
-              <li><span class="en">A one-page offer you can read aloud</span><span class="si">හයියෙන් කියවන්න පුළුවන් පිටුවක දීමනාවක්</span></li>
-              <li><span class="en">A money ladder: attract, upsell, continue</span><span class="si">මුදල් ඉණිමගක්: ආකර්ෂණය, ඉහළ විකිණීම, අඛණ්ඩ ආදායම</span></li>
-              <li><span class="en">A list of 50 people to contact</span><span class="si">සම්බන්ධ කරගන්න පුළුවන් පුද්ගලයන් 50 දෙනෙකුගේ ලැයිස්තුවක්</span></li>
-            </ul></div>
-          </div>
-          <p class="between"><span class="en"><b>Before session 4:</b> send your first ten warm messages. No pitch, just a clear and honest ask.</span><span class="si"><b>4 වන සැසියට කලින්:</b> ඔයාගේ පළමු උණුසුම් පණිවිඩ දහය යවන්න. විකුණන කතාවක් නැතුව, පැහැදිලි, අවංක ඉල්ලීමක් විතරයි.</span></p>
-        </div>
-      </article>
-
-      <article class="session">
-        <div><div class="num" aria-hidden="true">4</div><div class="session-meta"><span class="d"><span class="en">Day 4 &middot; Week 4</span><span class="si">4 වන දිනය &middot; 4 වන සතිය</span></span><span class="h"><span class="en">Live on Zoom</span><span class="si">Zoom හරහා සජීවීව</span></span></div></div>
-        <div>
-          <h3><span class="en">The Execution</span><span class="si">ක්‍රියාත්මක කිරීම</span></h3>
-          <p class="q"><span class="en">Now you build it, launch it and sell.</span><span class="si">දැන් ඔයා ඒක හදනවා, දියත් කරනවා, විකුණනවා.</span></p>
-          <div class="cols">
-            <div class="panel"><h4><span class="en">What you work on</span><span class="si">ඔයා වැඩ කරන දේ</span></h4><ul>
-              <li><span class="en">AI in your business: move faster without losing your judgment</span><span class="si">ව්‍යාපාරයේ AI: ඔයාගේ විනිශ්චය නැති නොකරගෙන වේගවත් වෙන්න</span></li>
-              <li><span class="en">Audience and social media: get visible in one lane</span><span class="si">ප්‍රේක්ෂකයන් සහ සමාජ මාධ්‍ය: එක් මාර්ගයක් තුළ පෙනී සිටින්න</span></li>
-              <li><span class="en">A simple website that builds credibility</span><span class="si">විශ්වාසය ගොඩනඟන සරල වෙබ් අඩවියක්</span></li>
-              <li><span class="en">Warm outreach: the direct ask</span><span class="si">උණුසුම් සම්බන්ධ වීම: සෘජු ඉල්ලීම</span></li>
-              <li><span class="en">Your first sale: prove it works</span><span class="si">ඔයාගේ පළමු විකුණුම: ඒක වැඩ කරනවා කියලා ඔප්පු කරන්න</span></li>
-            </ul></div>
-            <div class="panel leave"><h4><span class="en">You leave with</span><span class="si">ඔයාට ලැබෙන දේ</span></h4><ul>
-              <li><span class="en">A live one-page website</span><span class="si">සජීවී එක්-පිටු වෙබ් අඩවියක්</span></li>
-              <li><span class="en">An active profile with your first posts</span><span class="si">පළමු පෝස්ට් සහිත සක්‍රීය ගිණුමක්</span></li>
-              <li><span class="en">Real asks made to real buyers</span><span class="si">සැබෑ ගැනුම්කරුවන්ට කරපු සැබෑ ඉල්ලීම්</span></li>
-              <li><span class="en">A clear yes or no from your first customers</span><span class="si">පළමු පාරිභෝගිකයන්ගෙන් පැහැදිලි 'ඔව්' හෝ 'නැහැ' එකක්</span></li>
-            </ul></div>
-          </div>
-          <p class="between"><span class="en"><b>After the programme:</b> keep asking until you have your first paying customer. A no is information. A yes is a business.</span><span class="si"><b>වැඩසටහනින් පස්සේ:</b> පළමු ගෙවන පාරිභෝගිකයා ලැබෙන තුරු දිගටම ඉල්ලන්න. 'නැහැ' කියන්නේ තොරතුරක්. 'ඔව්' කියන්නේ ව්‍යාපාරයක්.</span></p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="alt">
+<section id="reviews">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">What you will build</span><span class="si">ඔයා හදන දේ</span></div>
-      <h2><span class="en">Real tools you keep, not just slides</span><span class="si">ස්ලයිඩ් විතරක් නෙවෙයි, ඔයා ළඟ තියාගන්න සැබෑ මෙවලම්</span></h2>
-      <p class="lede"><span class="en">Every session produces something you can hold up and use. Here are three of them, drawn as examples.</span><span class="si">සෑම සැසියකින්ම ඔයාට පෙන්වන්න, පාවිච්චි කරන්න පුළුවන් දෙයක් හැදෙනවා. උදාහරණ ලෙස ඒවායින් තුනක් මෙන්න.</span></p>
-    </div>
-    <div class="mocks">
-      <div class="mock"><div class="sheet"><div class="tabs"><i></i><i></i><i></i></div><span class="tag"><span class="en">Example</span><span class="si">උදාහරණයක්</span></span><svg class="ill" viewBox="0 0 240 200" role="img" aria-label="Example Holland Code hexagon chart">
-  <polygon class="ln" points="120,30 180.6,65 180.6,135 120,170 59.4,135 59.4,65"/>
-  <polygon class="ln" points="120,65 150.3,82.5 150.3,117.5 120,135 89.7,117.5 89.7,82.5"/>
-  <line class="ln" x1="120" y1="100" x2="120" y2="30"/><line class="ln" x1="120" y1="100" x2="180.6" y2="65"/><line class="ln" x1="120" y1="100" x2="180.6" y2="135"/>
-  <line class="ln" x1="120" y1="100" x2="120" y2="170"/><line class="ln" x1="120" y1="100" x2="59.4" y2="135"/><line class="ln" x1="120" y1="100" x2="59.4" y2="65"/>
-  <polygon class="acc" fill-opacity=".55" stroke="none" points="120,72 168.5,72 141.2,112.3 120,170 83.6,121 65.4,68.5"/>
-  <polygon fill="none" class="accs" stroke-width="2" points="120,72 168.5,72 141.2,112.3 120,170 83.6,121 65.4,68.5"/>
-  <circle class="acc" cx="120" cy="170" r="4"/><circle class="acc" cx="65.4" cy="68.5" r="4"/><circle class="acc" cx="168.5" cy="72" r="4"/>
-  <text class="strong" x="120" y="20" text-anchor="middle">R</text><text class="strong" x="200" y="62" text-anchor="middle">I</text><text class="strong" x="200" y="146" text-anchor="middle">A</text>
-  <text class="strong" x="120" y="192" text-anchor="middle">S</text><text class="strong" x="40" y="146" text-anchor="middle">E</text><text class="strong" x="40" y="62" text-anchor="middle">C</text>
-</svg></div><span class="wk"><span class="en">Session 1</span><span class="si">1 වන සැසිය</span></span><h3><span class="en">Your Holland Code</span><span class="si">ඔයාගේ Holland Code එක</span></h3><p><span class="en">Match your personality to the kind of business that gives you energy instead of draining it.</span><span class="si">ඔයාගේ පෞරුෂයට ගැලපෙන, ශක්තිය ඉවර කරනවා වෙනුවට ශක්තිය දෙන ව්‍යාපාරය හොයාගන්න.</span></p></div>
-      <div class="mock"><div class="sheet"><div class="tabs"><i></i><i></i><i></i></div><span class="tag"><span class="en">Example</span><span class="si">උදාහරණයක්</span></span><svg class="ill" viewBox="0 0 240 200" role="img" aria-label="Example one-page offer sheet">
-  <text class="strong" x="14" y="18"><tspan class="en">YOUR OFFER, ONE PAGE</tspan><tspan class="si">ඔයාගේ දීමනාව, එක පිටුවක්</tspan></text>
-  <text x="14" y="42"><tspan class="en">Who it is for</tspan><tspan class="si">කාටද</tspan></text><rect class="bar" x="14" y="47" width="150" height="7" rx="3.5"/>
-  <text x="14" y="72"><tspan class="en">The result you promise</tspan><tspan class="si">ඔයා දෙන පොරොන්දුව</tspan></text><rect class="bar" x="14" y="77" width="190" height="7" rx="3.5"/><rect class="bar" x="14" y="89" width="120" height="7" rx="3.5"/>
-  <text x="14" y="114"><tspan class="en">Time frame</tspan><tspan class="si">කාල සීමාව</tspan></text><rect class="bar" x="14" y="119" width="80" height="7" rx="3.5"/>
-  <text x="14" y="144"><tspan class="en">What is included</tspan><tspan class="si">ඇතුළත් දේ</tspan></text><rect class="bar" x="14" y="149" width="170" height="7" rx="3.5"/>
-  <text x="14" y="174"><tspan class="en">Guarantee</tspan><tspan class="si">සහතිකය</tspan></text><rect class="bar" x="14" y="179" width="110" height="7" rx="3.5"/>
-  <rect class="acc" x="150" y="108" width="80" height="34" rx="17"/><polygon class="acc" points="164,140 172,140 166,150"/>
-  <text class="ink" x="190" y="129" text-anchor="middle"><tspan class="en">&#8220;How much?&#8221;</tspan><tspan class="si">&#8220;කීයද?&#8221;</tspan></text>
-</svg></div><span class="wk"><span class="en">Session 3</span><span class="si">3 වන සැසිය</span></span><h3><span class="en">Your one-page offer</span><span class="si">ඔයාගේ එක-පිටු දීමනාව</span></h3><p><span class="en">Promise, proof and guarantee on one page you can read aloud. If they ask the price, you are close.</span><span class="si">පොරොන්දුව, සාක්ෂිය සහ සහතිකය හයියෙන් කියවන්න පුළුවන් එක පිටුවක. මිල අහනවා නම්, ඔයා ළඟයි.</span></p></div>
-      <div class="mock"><div class="sheet"><div class="tabs"><i></i><i></i><i></i></div><span class="tag"><span class="en">Example</span><span class="si">උදාහරණයක්</span></span><svg class="ill" viewBox="0 0 240 200" role="img" aria-label="Example money ladder with three steps">
-  <line class="ln" x1="10" y1="170" x2="230" y2="170"/>
-  <rect class="soft" x="20" y="120" width="64" height="50" rx="6"/><rect fill="none" class="ln" x="20" y="120" width="64" height="50" rx="6"/>
-  <rect class="soft" x="88" y="85" width="64" height="85" rx="6"/><rect fill="none" class="ln" x="88" y="85" width="64" height="85" rx="6"/>
-  <rect class="acc" x="156" y="40" width="64" height="130" rx="6"/>
-  <text class="strong" x="52" y="150" text-anchor="middle"><tspan class="en">Attract</tspan><tspan class="si">ආකර්ෂණය</tspan></text>
-  <text class="strong" x="120" y="132" text-anchor="middle"><tspan class="en">Upsell</tspan><tspan class="si">ඉහළ විකිණීම</tspan></text>
-  <text class="ink" x="188" y="108" text-anchor="middle"><tspan class="en">Continue</tspan><tspan class="si">අඛණ්ඩව</tspan></text>
-  <text x="52" y="112" text-anchor="middle"><tspan class="en">low price</tspan><tspan class="si">අඩු මිල</tspan></text>
-  <text x="120" y="77" text-anchor="middle"><tspan class="en">deeper help</tspan><tspan class="si">ගැඹුරු උදව්</tspan></text>
-  <text class="ink" x="188" y="124" text-anchor="middle"><tspan class="en">every month</tspan><tspan class="si">සෑම මාසයකම</tspan></text>
-  <path class="accs" fill="none" stroke-width="2" stroke-linecap="round" d="M60 104 Q90 70 112 66 M128 60 Q160 28 182 30"/>
-  <polygon class="acc" points="180,24 190,31 179,36"/>
-</svg></div><span class="wk"><span class="en">Session 3</span><span class="si">3 වන සැසිය</span></span><h3><span class="en">Your money ladder</span><span class="si">ඔයාගේ මුදල් ඉණිමග</span></h3><p><span class="en">Attract, upsell, continue: how one customer becomes worth ten.</span><span class="si">ආකර්ෂණය, ඉහළ විකිණීම, අඛණ්ඩ ආදායම: එක් පාරිභෝගිකයෙක් දහ දෙනෙකුගේ වටිනාකමට හැරෙන හැටි.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">How it works</span><span class="si">මේක වැඩ කරන හැටි</span></div>
-      <h2><span class="en">Three steps to your seat</span><span class="si">ඔයාගේ ආසනයට පියවර තුනක්</span></h2>
-    </div>
-    <ol class="steps">
-      <li><span class="n">1</span><h3><span class="en">Message us on WhatsApp</span><span class="si">WhatsApp එකෙන් පණිවිඩයක් දාන්න</span></h3><p><span class="en">Ask anything about the programme and whether it fits you.</span><span class="si">වැඩසටහන ගැනත්, ඒක ඔයාට ගැලපෙනවාද කියලත් ඕනෑම දෙයක් අහන්න.</span></p></li>
-      <li><span class="n">2</span><h3><span class="en">Reserve your seat</span><span class="si">ඔයාගේ ආසනය වෙන් කරගන්න</span></h3><p><span class="en">Each batch is limited to 30 students.</span><span class="si">එක් කණ්ඩායමකට සිසුන් 30 දෙනෙකුට පමණයි.</span></p></li>
-      <li><span class="n">3</span><h3><span class="en">Build with us, live</span><span class="si">අපි එක්ක සජීවීව ගොඩනඟන්න</span></h3><p><span class="en">Four live sessions, one a week, building your own business as you go.</span><span class="si">සතියකට එක බැගින් සජීවී සැසි හතරක්, ඔයාගේම ව්‍යාපාරය හදමින්.</span></p></li>
-    </ol>
-    <div class="inline-cta">
-      <a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Start on WhatsApp</span><span class="si">WhatsApp එකෙන් පටන් ගන්න</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">Inside each live session</span><span class="si">සෑම සජීවී සැසියක් ඇතුළතම</span></div>
-      <h2><span class="en">Every session runs the same way</span><span class="si">සෑම සැසියක්ම එකම විදිහට සිදු වෙනවා</span></h2>
-    </div>
-    <div class="shape">
-      <div><span class="n">1</span><span class="t"><span class="en">The teaching, in plain language</span><span class="si">ඉගැන්වීම, සරල භාෂාවෙන්</span></span></div>
-      <div><span class="n">2</span><span class="t"><span class="en">Build your own business, live, with feedback</span><span class="si">ඔයාගේම ව්‍යාපාරය සජීවීව, ප්‍රතිචාර සහිතව ගොඩනඟනවා</span></span></div>
-      <div><span class="n">3</span><span class="t"><span class="en">Commit to your next action</span><span class="si">ඊළඟ ක්‍රියාමාර්ගයට කැපවීම</span></span></div>
-    </div>
-    <p class="note"><span class="en">Most of the time goes to building your own business, not listening.</span><span class="si">වැඩි කාලයක් යන්නේ අහන් ඉන්නවාට නෙවෙයි, ඔයාගේම ව්‍යාපාරය හදන්නයි.</span></p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">After four weeks</span><span class="si">සති හතරකට පස්සේ</span></div>
-      <h2><span class="en">What you will have</span><span class="si">ඔයාට ලැබෙන දේ</span></h2>
-    </div>
-    <div class="grid3">
-      <div class="card"><h3><span class="en">Clarity</span><span class="si">පැහැදිලි බව</span></h3><p><span class="en">You know why you are doing this, and which business fits you.</span><span class="si">ඔයා මේක කරන්නේ ඇයි කියලත්, ඔයාට ගැලපෙන ව්‍යාපාරය මොකක්ද කියලත් දන්නවා.</span></p></div>
-      <div class="card"><h3><span class="en">A registered business</span><span class="si">ලියාපදිංචි ව්‍යාපාරයක්</span></h3><p><span class="en">The business exists on paper, with a structure you chose on purpose.</span><span class="si">ඔයා හිතාමතා තෝරාගත් ව්‍යුහයක් සහිතව ව්‍යාපාරය කඩදාසියේ පවා පවතිනවා.</span></p></div>
-      <div class="card"><h3><span class="en">A live website</span><span class="si">සජීවී වෙබ් අඩවියක්</span></h3><p><span class="en">A simple, credible page you can send to any customer.</span><span class="si">ඕනෑම පාරිභෝගිකයෙකුට යවන්න පුළුවන් සරල, විශ්වාසදායක පිටුවක්.</span></p></div>
-      <div class="card"><h3><span class="en">A visible presence</span><span class="si">පෙනී සිටීමක්</span></h3><p><span class="en">Active social media in one lane, aimed at one specific person.</span><span class="si">නිශ්චිත එක් පුද්ගලයෙකු ඉලක්ක කරපු, එක් මාර්ගයක සක්‍රීය සමාජ මාධ්‍ය.</span></p></div>
-      <div class="card"><h3><span class="en">An upgraded money belief</span><span class="si">වෙනස් වූ මුදල් විශ්වාස</span></h3><p><span class="en">The beliefs that capped your income, replaced with ones you can prove.</span><span class="si">ඔයාගේ ආදායම සීමා කරපු විශ්වාස, ඔප්පු කරන්න පුළුවන් ඒවායින් ප්‍රතිස්ථාපනය වෙනවා.</span></p></div>
-      <div class="card"><h3><span class="en">Confidence to sell</span><span class="si">විකුණන්න විශ්වාසය</span></h3><p><span class="en">An offer, a money model and a real conversation with your first buyers.</span><span class="si">දීමනාවක්, මුදල් ආකෘතියක් සහ ඔයාගේ පළමු ගැනුම්කරුවන් එක්ක සැබෑ සංවාදයක්.</span></p></div>
-    </div>
-    <div class="inline-cta">
-      <a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a>
-      <p><span class="en">Only 30 seats per batch.</span><span class="si">එක් කණ්ඩායමකට ආසන 30යි.</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="included">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">What you get</span><span class="si">ඔයාට ලැබෙන්නේ</span></div>
-      <h2><span class="en">Everything that is included</span><span class="si">ඇතුළත් සියල්ල</span></h2>
-    </div>
-    <div class="stack">
-      <div><div class="t"><span class="h"><span class="en">Four live training sessions</span><span class="si">සජීවී පුහුණු සැසි හතරක්</span></span><span class="d"><span class="en">Taught live on Zoom, one a week, while you build your business as you go.</span><span class="si">Zoom එකෙන් සජීවීව, සතියකට එකක් බැගින්, ඔයාගේ ව්‍යාපාරය ගොඩනඟමින්.</span></span></div><span class="ok"><span class="en">Included</span><span class="si">ඇතුළත්</span></span></div>
-      <div><div class="t"><span class="h"><span class="en">Worksheets, templates and checklists</span><span class="si">වැඩ පත්‍රිකා, සැකිලි සහ චෙක්ලිස්ට්</span></span><span class="d"><span class="en">Resource materials for every session.</span><span class="si">සෑම සැසියකටම සම්පත්.</span></span></div><span class="ok"><span class="en">Included</span><span class="si">ඇතුළත්</span></span></div>
-      <div><div class="t"><span class="h"><span class="en">1-to-1 guidance</span><span class="si">පුද්ගලික මාර්ගෝපදේශනය</span></span><span class="d"><span class="en">Personal support with your own business challenges.</span><span class="si">ඔයාගේම ව්‍යාපාර අභියෝග සඳහා පුද්ගලික සහාය.</span></span></div><span class="ok"><span class="en">Included</span><span class="si">ඇතුළත්</span></span></div>
-      <div><div class="t"><span class="h"><span class="en">Tailored coaching</span><span class="si">ඔයාට හැඩගැසුණු මග පෙන්වීම</span></span><span class="d"><span class="en">Practical advice based on your idea, goals and progress.</span><span class="si">ඔයාගේ අදහස, ඉලක්ක සහ ප්‍රගතිය අනුව ප්‍රායෝගික උපදෙස්.</span></span></div><span class="ok"><span class="en">Included</span><span class="si">ඇතුළත්</span></span></div>
-      <div><div class="t"><span class="h"><span class="en">Between-session support</span><span class="si">සැසි අතර සහාය</span></span><span class="d"><span class="en">Get your questions answered and stay accountable.</span><span class="si">ඔයාගේ ප්‍රශ්නවලට පිළිතුරු ගන්න, වගවීමෙන් ඉන්න.</span></span></div><span class="ok"><span class="en">Included</span><span class="si">ඇතුළත්</span></span></div>
-      <div><div class="t"><span class="h"><span class="en">A cohort of 30, no more</span><span class="si">ආසන 30කට සීමා වූ කණ්ඩායමක්</span></span><span class="d"><span class="en">Every student gets personal attention and real feedback.</span><span class="si">සෑම සිසුවෙකුටම පුද්ගලික අවධානයක් සහ සැබෑ ප්‍රතිචාරයක්.</span></span></div><span class="ok"><span class="en">Included</span><span class="si">ඇතුළත්</span></span></div>
-    </div>
-    <div class="sum"><span class="l"><span class="en">All of it, one payment</span><span class="si">මේ සියල්ල, එක ගෙවීමකට</span></span><span class="p">LKR 15,000</span></div>
-    <div class="inline-cta">
-      <a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="en">Who it is for</span><span class="si">මේක කාටද</span></div>
-      <h2><span class="en">Is Business Therapy Start right for you?</span><span class="si">Business Therapy Start ඔයාට ගැලපෙනවාද?</span></h2>
-    </div>
-    <div class="fit">
-      <div><span class="chip yes"><span class="en">Yes, if you</span><span class="si">ඔව්, ඔයා නම්</span></span><ul>
-        <li><span class="en">Have a business idea, or three</span><span class="si">ව්‍යාපාර අදහසක් (හෝ තුනක්) තියෙනවා</span></li>
-        <li><span class="en">Are tired of thinking about it</span><span class="si">ඒ ගැන හිතලා හිතලා වෙහෙසිලා</span></li>
-        <li><span class="en">Want to build something real</span><span class="si">සැබෑ දෙයක් ගොඩනඟන්න ඕනේ</span></li>
-        <li><span class="en">Are willing to do the inner work</span><span class="si">අභ්‍යන්තර වැඩ කරන්න කැමතියි</span></li>
-        <li><span class="en">Believe you deserve this</span><span class="si">මේක ඔයාට හිමි බව විශ්වාස කරනවා</span></li></ul></div>
-      <div><span class="chip maybe"><span class="en">Maybe, if you</span><span class="si">සමහර විට, ඔයා නම්</span></span><ul>
-        <li><span class="en">Already have a business: you will scale faster</span><span class="si">දැනටමත් ව්‍යාපාරයක් තියෙනවා: ඔයා වේගයෙන් වැඩි දියුණු වෙයි</span></li>
-        <li><span class="en">Are scared: fear means you care</span><span class="si">බයයි: බය කියන්නේ ඔයාට වැදගත් කියන එක</span></li>
-        <li><span class="en">Have failed before: we learn from that</span><span class="si">කලින් අසාර්ථක වෙලා තියෙනවා: ඒකෙන් අපි ඉගෙනගන්නවා</span></li></ul></div>
-      <div><span class="chip no"><span class="en">No, if you</span><span class="si">නැහැ, ඔයා නම්</span></span><ul>
-        <li><span class="en">Want to stay comfortable</span><span class="si">සුවපහසුවේම ඉන්න ඕනේ</span></li>
-        <li><span class="en">Want a magic formula</span><span class="si">ඉන්ද්‍රජාලික සූත්‍රයක් ඕනේ</span></li>
-        <li><span class="en">Are not willing to take imperfect action</span><span class="si">අසම්පූර්ණ ක්‍රියාමාර්ග ගන්න කැමති නැහැ</span></li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap mentor">
-    <div>
-      <div class="eyebrow"><span class="en">Your mentor</span><span class="si">ඔයාගේ උපදේශකයා</span></div>
-      <h3>Darshana Godawaththa</h3>
-      <p><span class="en">Born and raised in Badulla, Sri Lanka. Darshana studied Film &amp; Television, then spent ten years in Beijing on a scholarship, learning how people think across cultures, languages and mindsets.</span><span class="si">ශ්‍රී ලංකාවේ බදුල්ලේ ඉපදී හැදුණු Darshana, චිත්‍රපට සහ රූපවාහිනී අධ්‍යයනය කළා. ඉන්පසු ශිෂ්‍යත්වයක් යටතේ බෙයිජිං නුවර වසර දහයක් ගත කරමින්, විවිධ සංස්කෘතීන්, භාෂා සහ මානසිකත්වයන් හරහා මිනිසුන් හිතන විදිහ ඉගෙනගත්තා.</span></p>
-      <p><span class="en">After leading strategy at Sri Road and Ceylon Tips, he followed one question: what truly makes people change, grow and thrive? That question led him to found Gurutharuva.</span><span class="si">Sri Road සහ Ceylon Tips හි උපායමාර්ග මෙහෙයවූ පසු, ඔහු එක් ප්‍රශ්නයක් පසුපස ගියා: මිනිසුන් සැබවින්ම වෙනස් වෙන්නේ, වැඩෙන්නේ, සාර්ථක වෙන්නේ කුමක් නිසාද? ඒ ප්‍රශ්නය ඔහුව ගුරුතරුව ආරම්භ කිරීමට යොමු කළා.</span></p>
-      <p class="pull"><span class="en">&ldquo;You don't have to live with your problems. You have the power to solve them.&rdquo;</span><span class="si">&ldquo;ඔයාට ඔයාගේ ප්‍රශ්න එක්ක ජීවත් වෙන්න අවශ්‍ය නැහැ. ඒවා විසඳන්න ඔයාට බලය තියෙනවා.&rdquo;</span></p>
-    </div>
-    <div class="creds" role="list" aria-label="Certifications">
-      <span class="cred" role="listitem">NLP Practitioner</span><span class="cred" role="listitem">NLP Coaching</span><span class="cred" role="listitem">Hypnotherapy</span><span class="cred" role="listitem">Time Line Therapy&reg;</span><span class="cred" role="listitem">Train the Trainer &middot; ABNLP</span>
-    </div>
+    <div class="rv-head"><div class="sec-head"><div class="eyebrow"><span class="en">Reviews</span><span class="si">සමාලෝචන</span></div><h2><span class="en">What students say</span><span class="si">සිසුන් කියන දේ</span></h2></div><b id="rev-sum"></b></div>
+    <div id="rev-list"><p class="rv-empty"><span class="en">No reviews yet. Be the first.</span><span class="si">තවම සමාලෝචන නැහැ. පළමුවැන්නා වෙන්න.</span></p></div>
+    <form id="rev-form" novalidate>
+      <h3><span class="en">Write a review</span><span class="si">සමාලෝචනයක් ලියන්න</span></h3>
+      <fieldset class="pick" aria-label="Rating"><input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5/5">★</label><input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4/5">★</label><input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3/5">★</label><input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2/5">★</label><input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1/5">★</label></fieldset>
+      <input type="text" id="rev-name" maxlength="60" autocomplete="name" aria-label="Name" placeholder="Name · නම">
+      <textarea id="rev-text" rows="4" maxlength="600" aria-label="Review" placeholder="Review · අදහස"></textarea>
+      <input class="hp" type="text" id="rev-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="rev-msg" role="status"></p>
+      <button class="btn" type="submit" id="rev-go"><span class="en">Send review</span><span class="si">යවන්න</span></button>
+    </form>
   </div>
 </section>
 
@@ -749,7 +537,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </div>
 </section>
-</main>
 
 <div class="cta">
   <div class="wrap cta-grid">
@@ -760,7 +547,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
     <div>
       <div class="price"><b>LKR 15,000</b><span class="u"><span class="en">for the full programme &middot; 30 seats</span><span class="si">සම්පූර්ණ වැඩසටහනට &middot; ආසන 30</span></span></div>
-      <div class="cta-actions"><a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a></div>
+      <div class="cta-actions"><a class="btn" href="https://wa.me/94707665511" data-wa target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a></div>
       <div class="contact">
         <div>WhatsApp <code>+94 70 766 5511</code><button class="copy" type="button" data-copy="+94 70 766 5511" id="copy-wa"></button></div>
         <div><span class="en">Email</span><span class="si">විද්‍යුත් තැපෑල</span> <code>gurutharuva@gmail.com</code><button class="copy" type="button" data-copy="gurutharuva@gmail.com" id="copy-mail"></button></div>
@@ -769,8 +556,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </div>
 </div>
+</div>
 
-<div class="mbar"><a class="btn" href="https://wa.me/94707665511" target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a></div>
+<aside class="sk2-side" id="join">
+  <div class="sk2-side-card">
+    <img src="../../assets/img/banner-business-therapy.webp" alt="Business Therapy">
+    <div class="sk2-side-body">
+      <h3>Business Therapy: Start</h3><small>gurutharuva.com/programs/business-therapy</small>
+      <p><span class="en">Four live sessions to take you from idea to first customer.</span><span class="si">අදහසක සිට පළමු පාරිභෝගිකයා දක්වා, සජීවී සැසි හතරක්.</span></p>
+      <div class="sk2-stats" style="--n:3"><div><b>4</b><span><span class="en">Sessions</span><span class="si">සැසි</span></span></div><div><b>30</b><span><span class="en">Seats</span><span class="si">ආසන</span></span></div><div><b>Zoom</b><span><span class="en">Live</span><span class="si">සජීවී</span></span></div></div>
+      <a class="sk2-join" href="https://wa.me/94707665511" data-wa target="_blank" rel="noopener"><span class="en">Book your seat</span><span class="si">ආසනය වෙන් කරගන්න</span> · LKR 15,000</a>
+      <div class="sk2-contact">WhatsApp +94 70 766 5511</div>
+    </div>
+  </div>
+</aside>
+</div></div>
+
+<div class="mbar"><a class="btn" href="https://wa.me/94707665511" data-wa target="_blank" rel="noopener"><span class="en">Book your seat on WhatsApp</span><span class="si">WhatsApp හරහා ආසනය වෙන් කරගන්න</span></a></div>
 
 <footer class="wrap">
   <span>Gurutharuva &middot; You are the guiding star of your own life.</span>
@@ -785,12 +587,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var labels = { en: { copy: 'Copy', done: 'Copied', manual: 'Select and copy' }, si: { copy: 'පිටපත් කරන්න', done: 'පිටපත් විය', manual: 'තෝරා පිටපත් කරන්න' } };
   function lang() { return root.getAttribute('data-lang') === 'si' ? 'si' : 'en'; }
   function resetCopy() { document.querySelectorAll('.copy').forEach(function (b) { b.textContent = labels[lang()].copy; }); }
+  var WHATSAPP = "94707665511";
+  var MSG = { en: "Hi! I want to join Business Therapy. Please send the details of START and FIX and how to pay.", si: "ආයුබෝවන්! මට Business Therapy වැඩසටහනට සම්බන්ධ වෙන්න ඕන. START සහ FIX ගැන විස්තර සහ ගෙවන හැටි එවන්න." };
+  function fillWa() {
+    var u = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG[lang()]);
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = u; });
+  }
   function setLang(l, persist) {
     root.setAttribute('data-lang', l);
     root.setAttribute('lang', l);
     enBtn.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
     siBtn.setAttribute('aria-pressed', l === 'si' ? 'true' : 'false');
-    resetCopy();
+    resetCopy(); fillWa();
     if (persist) {
       try { localStorage.setItem('bt-start-lang', l); } catch (e) {}
       try { history.replaceState(null, '', '#' + l); } catch (e) {}
@@ -820,5 +628,62 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 })();
 </script>
 
+<script>
+(function () {
+  /* REVIEWS: paste the Google Apps Script web app URL (see _tools/reviews-apps-script.gs). Empty = reviews arrive on WhatsApp. Use a separate sheet per page. */
+  var REVIEWS_API = "";
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  function L() { return root.getAttribute('data-lang') === 'si' ? 'si' : 'en'; }
+  var T = {
+    pick: { en: 'Choose stars, then add your name and review.', si: 'තරු තෝරලා, නම සහ අදහස ලියන්න.' },
+    wa: { en: 'Press send in WhatsApp to share your review.', si: 'අදහස යවන්න WhatsApp එකේ send ඔබන්න.' },
+    ok: { en: 'Thank you. Your review will appear after a quick check.', si: 'ස්තුතියි. පොඩි පරීක්ෂාවකින් පස්සේ අදහස පළ වෙයි.' },
+    bad: { en: 'Could not send. Please try again.', si: 'යවන්න බැරි වුණා. නැවත උත්සාහ කරන්න.' }
+  };
+  function ph() { $('rev-name').placeholder = L() === 'si' ? 'නම' : 'Name'; $('rev-text').placeholder = L() === 'si' ? 'ඔයාගේ අදහස' : 'Your review'; }
+  ph(); new MutationObserver(ph).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+  function msg(k) { $('rev-msg').textContent = T[k][L()]; }
+  function stars(n) { n = Math.max(1, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+  if (REVIEWS_API) {
+    fetch(REVIEWS_API).then(function (r) { return r.json(); }).then(function (j) {
+      var list = j.reviews || []; if (!list.length) return; var sum = 0;
+      $('rev-list').replaceChildren.apply($('rev-list'), list.map(function (r) {
+        sum += Number(r.stars); var d = el('div', 'rv', '');
+        d.append(el('div', 'who', r.name), el('div', 'st', stars(r.stars)), el('p', '', r.text), el('div', 'when', r.date)); return d;
+      }));
+      $('rev-sum').textContent = '★ ' + (sum / list.length).toFixed(1) + ' · ' + list.length;
+      $('sk-rate').textContent = (sum / list.length).toFixed(1) + ' · ' + list.length; $('sk-stars').style.color = '#E0A800';
+    }).catch(function () {});
+  }
+  $('rev-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('rev-hp').value) return;
+    var p = document.querySelector('input[name=stars]:checked'), name = $('rev-name').value.trim(), text = $('rev-text').value.trim();
+    if (!p || name.length < 2 || text.length < 5) { msg('pick'); return; }
+    if (!REVIEWS_API) {
+      window.open('https://wa.me/94707665511?text=' + encodeURIComponent('Business Therapy review: ' + p.value + '/5\n' + name + '\n' + text), '_blank', 'noopener');
+      msg('wa'); return;
+    }
+    $('rev-go').disabled = true;
+    fetch(REVIEWS_API, { method: 'POST', body: new URLSearchParams({ name: name, stars: p.value, text: text }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw 0; $('rev-form').reset(); msg('ok'); })
+      .catch(function () { msg('bad'); })
+      .then(function () { $('rev-go').disabled = false; });
+  });
+})();
+</script>
+<script>
+(function () {
+  function openFor() {
+    var id = location.hash.slice(1); if (!id) return;
+    var el = document.getElementById(id), d = el && el.closest('details');
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFor); openFor();
+})();
+</script>
 </body>
 </html>
