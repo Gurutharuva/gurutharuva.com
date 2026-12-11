@@ -23,11 +23,13 @@
 .sk2-media{display:block;width:100%;height:auto;border-radius:10px;margin-top:18px;background:#eee}
 .sk2-meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
 .sk2-body{margin-top:20px;font-size:15.5px}
-.sk2-body p{margin:0 0 12px}
-.sk2-body h2{font-size:15.5px;font-weight:800;margin:18px 0 6px;font-family:inherit;letter-spacing:0}
-.sk2-body ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px}
-.sk2-body li{display:grid;grid-template-columns:28px minmax(0,1fr)}
-.sk2-body .gap{height:8px}
+.sk2-body p{margin:0 0 14px}
+.sk2-body h2{font-size:16.5px;font-weight:800;margin:22px 0 8px;font-family:inherit;letter-spacing:0}
+.sk2-body ul{list-style:none;margin:0 0 14px;padding:0;display:block}
+.sk2-body li{display:block;line-height:1.55}
+.sk2-body li>span{margin-left:.45em}
+.sk2-body li>span>b:first-child{font-weight:700}
+.sk2-body .gap{height:0}
 .sk2-side{position:sticky;top:84px}
 .sk2-side-card{background:#fff;border:1px solid #E5E3DE;border-radius:12px;overflow:hidden}
 .sk2-side-card img{display:block;width:100%;height:auto}
@@ -41,6 +43,9 @@
 .sk2-stats span{font-size:12px;color:#6B6F7E}
 .sk2-join{display:block;width:100%;text-align:center;background:#E0D45C;color:#131A2B;font:800 14px/1.2 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;padding:14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
 .sk2-join:hover{filter:brightness(.96)}
+.sk2-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px 16px;background:#25D366;color:#fff!important;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:.02em}
+.sk2-wa:hover{background:#1EBE5A}
+.sk2-wa svg{width:18px;height:18px;fill:#fff}
 .sk2-contact{font-size:12px;color:#6B6F7E;text-align:center;margin-top:10px}
 .sk2-mbar{display:none}
 .sk2 .sec-head,.sk2 .sk2-h{margin-bottom:14px}
@@ -87,6 +92,25 @@
  .sk2-more .session{grid-template-columns:minmax(0,1fr);gap:10px}
  .sk2-mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #E5E3DE;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
 }
+</style>
+<style id="sk2-video-css">
+.sk2-player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111;margin-top:18px;isolation:isolate}
+.sk2-player::before{content:"";position:absolute;inset:0;background:var(--poster) center/cover;filter:blur(22px) saturate(1.1);transform:scale(1.25);z-index:-1}
+.sk2-player .sk2-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sk2-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sk2-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:52px;border:0;border-radius:14px;background:rgba(20,22,30,.82);cursor:pointer;display:grid;place-items:center;padding:0}
+.sk2-play::after{content:"";border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.sk2-play:hover{background:rgba(20,22,30,.95)}
+.sk2-soon{position:absolute;left:12px;bottom:12px;background:rgba(20,22,30,.85);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.sk2-soon.on{opacity:1}
+.sk2-dur{position:absolute;right:10px;bottom:10px;background:rgba(20,22,30,.85);color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:5px}
+.sk2-player.img-mode .sk2-play,.sk2-player.img-mode .sk2-soon{display:none}
+.sk2-thumbs{display:flex;gap:8px;margin-top:10px}
+.sk2-thumbs button{position:relative;width:76px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#ddd}
+.sk2-thumbs button.on{border-color:#1F2430}
+.sk2-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.sk2-thumbs .tp{position:absolute;inset:0;display:grid;place-items:center}
+.sk2-thumbs .tp::after{content:"";border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
 </style>
 </head>
 <body>
@@ -142,20 +166,26 @@
           <p class="sk2-eyebrow">Programmes · 03 · Your wealth · Coming soon</p>
           <h1>Wealth Code: money works, wealth grows.</h1>
           <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate">No reviews yet</span></div>
-          <!-- VIDEO: to use a video instead of the banner, replace this img with a YouTube iframe (16:9) -->
-          <img class="sk2-media" src="../../assets/img/banner-wealth-code.webp" alt="Wealth Code">
+          <!-- VIDEO: paste your YouTube link into data-video below (e.g. https://youtu.be/XXXXXXXXXXX). Empty = shows "coming soon". Optional: data-duration="3:04" shows the length badge. -->
+          <div class="sk2-player" id="sk-player" data-video="" data-duration="" style="--poster:url(../../assets/img/banner-wealth-code.webp)">
+            <img class="sk2-poster" src="../../assets/img/banner-wealth-code.webp" alt="Wealth Code">
+            <button class="sk2-play" type="button" aria-label="Play video"></button>
+            <span class="sk2-soon">Video coming soon</span>
+          </div>
+          <div class="sk2-thumbs"><button type="button" class="on" data-t="video" aria-label="Video"><img src="../../assets/img/banner-wealth-code.webp" alt=""><span class="tp"></span></button><button type="button" data-t="img" aria-label="Banner"><img src="../../assets/img/banner-wealth-code.webp" alt=""></button></div>
           <ul class="sk2-meta"><li>🛠️ Being designed now</li><li>🔔 Register to hear first</li><li>👤 By Darshana Godawaththa</li></ul>
           <div class="sk2-body">
+            <p>If you are ready to think differently about money, build productive assets, and create lasting wealth, you're in the right place.</p>
             <p>A wealth creation and investing programme by Darshana Godawaththa. Learn how wealth is created, build productive assets and grow lasting wealth.</p>
             <h2>Money Works. Wealth Grows.</h2>
             <p>A wealth creation and investing programme for anyone ready to think differently about money, build productive assets, and create lasting wealth.</p>
             <p>Discover how wealth is created, understand the principles of ownership and compounding, and develop your own philosophy for building wealth, growing your capital, and creating the freedom to live life on your terms.</p>
-            <h2>Why learn from Darshana</h2>
-            <ul><li>🏆<span>ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span></li><li>🏆<span>Founder of Gurutharuva</span></li><li>🏆<span>Wealth Code is also a video series on his YouTube channel</span></li></ul>
-            <h2>What you will explore</h2>
+            <h2>Why Learn From Me</h2>
+            <ul><li>🏆<span>ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span></li><li>🏆<span>Founder of Gurutharuva</span></li><li>🏆<span>Wealth Code is also a video series on my YouTube channel</span></li></ul>
+            <h2>What You Will Explore</h2>
             <ul><li>✅<span>How wealth is created</span></li><li>✅<span>Building productive assets</span></li><li>✅<span>The principles of ownership and compounding</span></li><li>✅<span>Your own philosophy for growing your capital and living life on your terms</span></li></ul>
-            <div class="gap"></div>
-            <ul><li>🛠️<span>Being designed now</span></li><li>🔔<span>Register your interest to hear first when it opens</span></li></ul>
+            <ul><li>🛠️<span>Status: being designed now</span></li><li>🔔<span>Register your interest to hear first when it opens</span></li></ul>
+            <p>👉 Tap "Register interest" to hear first when Wealth Code opens.</p>
           </div>
         </article>
         <article class="sk2-card" id="reviews"><h2>Reviews</h2><p class="sk2-empty">Wealth Code has not started yet. Reviews open after the first batch finishes.</p></article>
@@ -195,7 +225,7 @@
             <p>A wealth creation and investing programme. Coming soon.</p>
             <div class="sk2-stats" style="--n:2"><div><b>Designing</b><span>Status</span></div><div><b>Register</b><span>to hear first</span></div></div>
             <button class="sk2-join" type="button" data-interest="Wealth Code">Register interest</button>
-            <div class="sk2-contact">WhatsApp +94 70 766 5511 · <a href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Wealth%20Code%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%98%E0%B6%AD%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B6%9A%E0%B7%9C%E0%B6%A7%20%E0%B6%B8%E0%B6%A7%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%94%E0%B6%B8%E0%B7%8A%20%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener">Message us</a></div>
+            <a class="sk2-wa" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Wealth%20Code%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%20%E0%B6%9C%E0%B7%90%E0%B6%B1%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B6%9C%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%98%E0%B6%AD%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B6%9A%E0%B7%9C%E0%B6%A7%20%E0%B6%B8%E0%B6%A7%20%E0%B6%AF%E0%B7%90%E0%B6%B1%E0%B7%94%E0%B6%B8%E0%B7%8A%20%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6a11.9 11.9 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 0 1-1.5-5.2C2.2 6.4 6.6 2 12 2c2.6 0 5.1 1 6.9 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.9-9.8 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.2-.7.1-1.800-.9-3-1.600-4.100-3.600-.3-.5.3-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.2 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.600.8.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp +94 70 766 5511</a>
           </div>
         </div>
       </aside>
@@ -275,5 +305,30 @@
 </dialog>
 
 <script src="../../js/main.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('sk-player'); if (!box) return;
+  var play = box.querySelector('.sk2-play'), soon = box.querySelector('.sk2-soon'), poster = box.querySelector('.sk2-poster');
+  if (box.getAttribute('data-duration')) { var d = document.createElement('span'); d.className = 'sk2-dur'; d.textContent = box.getAttribute('data-duration'); box.appendChild(d); }
+  function ytId(u) {
+    var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : '';
+  }
+  play.addEventListener('click', function () {
+    var id = ytId(box.getAttribute('data-video'));
+    if (!id) { soon.classList.add('on'); setTimeout(function () { soon.classList.remove('on'); }, 2200); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Video';
+    box.appendChild(f); play.hidden = true;
+  });
+  document.querySelectorAll('.sk2-thumbs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.sk2-thumbs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var f = box.querySelector('iframe'); if (f) f.remove(); play.hidden = false;
+      box.classList.toggle('img-mode', b.getAttribute('data-t') === 'img');
+    });
+  });
+})();
+</script>
 </body>
 </html>

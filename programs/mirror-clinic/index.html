@@ -23,11 +23,13 @@
 .sk2-media{display:block;width:100%;height:auto;border-radius:10px;margin-top:18px;background:#eee}
 .sk2-meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600}
 .sk2-body{margin-top:20px;font-size:15.5px}
-.sk2-body p{margin:0 0 12px}
-.sk2-body h2{font-size:15.5px;font-weight:800;margin:18px 0 6px;font-family:inherit;letter-spacing:0}
-.sk2-body ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px}
-.sk2-body li{display:grid;grid-template-columns:28px minmax(0,1fr)}
-.sk2-body .gap{height:8px}
+.sk2-body p{margin:0 0 14px}
+.sk2-body h2{font-size:16.5px;font-weight:800;margin:22px 0 8px;font-family:inherit;letter-spacing:0}
+.sk2-body ul{list-style:none;margin:0 0 14px;padding:0;display:block}
+.sk2-body li{display:block;line-height:1.55}
+.sk2-body li>span{margin-left:.45em}
+.sk2-body li>span>b:first-child{font-weight:700}
+.sk2-body .gap{height:0}
 .sk2-side{position:sticky;top:84px}
 .sk2-side-card{background:#fff;border:1px solid #E5E3DE;border-radius:12px;overflow:hidden}
 .sk2-side-card img{display:block;width:100%;height:auto}
@@ -41,6 +43,9 @@
 .sk2-stats span{font-size:12px;color:#6B6F7E}
 .sk2-join{display:block;width:100%;text-align:center;background:#E0D45C;color:#131A2B;font:800 14px/1.2 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;padding:14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
 .sk2-join:hover{filter:brightness(.96)}
+.sk2-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px 16px;background:#25D366;color:#fff!important;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:.02em}
+.sk2-wa:hover{background:#1EBE5A}
+.sk2-wa svg{width:18px;height:18px;fill:#fff}
 .sk2-contact{font-size:12px;color:#6B6F7E;text-align:center;margin-top:10px}
 .sk2-mbar{display:none}
 .sk2 .sec-head,.sk2 .sk2-h{margin-bottom:14px}
@@ -87,6 +92,34 @@
  .sk2-more .session{grid-template-columns:minmax(0,1fr);gap:10px}
  .sk2-mbar{display:block;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #E5E3DE;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
 }
+</style>
+<style id="sk2-video-css">
+.sk2-player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111;margin-top:18px;isolation:isolate}
+.sk2-player::before{content:"";position:absolute;inset:0;background:var(--poster) center/cover;filter:blur(22px) saturate(1.1);transform:scale(1.25);z-index:-1}
+.sk2-player .sk2-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sk2-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sk2-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:52px;border:0;border-radius:14px;background:rgba(20,22,30,.82);cursor:pointer;display:grid;place-items:center;padding:0}
+.sk2-play::after{content:"";border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.sk2-play:hover{background:rgba(20,22,30,.95)}
+.sk2-soon{position:absolute;left:12px;bottom:12px;background:rgba(20,22,30,.85);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.sk2-soon.on{opacity:1}
+.sk2-dur{position:absolute;right:10px;bottom:10px;background:rgba(20,22,30,.85);color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:5px}
+.sk2-player.img-mode .sk2-play,.sk2-player.img-mode .sk2-soon{display:none}
+.sk2-thumbs{display:flex;gap:8px;margin-top:10px}
+.sk2-thumbs button{position:relative;width:76px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#ddd}
+.sk2-thumbs button.on{border-color:#1F2430}
+.sk2-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.sk2-thumbs .tp{position:absolute;inset:0;display:grid;place-items:center}
+.sk2-thumbs .tp::after{content:"";border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+</style>
+<style id="sk2-lang-css">
+html[data-lang="en"] .si{display:none}
+html:not([data-lang="en"]) .en{display:none}
+html:not([data-lang="en"]) .sk2-main,html:not([data-lang="en"]) .sk2-side,html:not([data-lang="en"]) .sk2-mbar{font-family:"Noto Serif Sinhala","Iskoola Pota",serif;line-height:1.8}
+.sk2-lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid #D9D6CE;border-radius:6px;overflow:hidden;z-index:3;background:#fff}
+.sk2-lang button{border:0;background:#fff;padding:6px 12px;font:700 12px/1 inherit;cursor:pointer;color:#3C4052}
+.sk2-lang button.on{background:#131A2B;color:#fff}
+.sk2-top{position:relative}
 </style>
 </head>
 <body>
@@ -139,58 +172,64 @@
     <div class="sk2-layout">
       <div class="sk2-main">
         <article class="sk2-card sk2-top" id="mirror-clinic">
-          <p class="sk2-eyebrow">Programmes · 01 · Yourself</p>
-          <h1>Mirror Clinic: change within.</h1>
+          <div class="sk2-lang" role="group" aria-label="Language"><button type="button" data-l="si">සිංහල</button><button type="button" data-l="en">English</button></div>
+          <p class="sk2-eyebrow"><span class="en">Programmes · 01 · Yourself</span><span class="si">වැඩසටහන් · 01 · ඔයාම</span></p>
+          <h1><span class="en">Mirror Clinic: change within.</span><span class="si">Mirror Clinic: ඇතුළතින් වෙනස් වෙන්න.</span></h1>
           <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate">No reviews yet</span></div>
-          <!-- VIDEO: to use a video instead of the banner, replace this img with a YouTube iframe (16:9) -->
-          <img class="sk2-media" src="../../assets/img/banner-mirror-clinic.webp" alt="Mirror Clinic">
-          <ul class="sk2-meta"><li>💻 Live on Zoom</li><li>🗓️ 4 weeks</li><li>🕗 Thursdays, 8:00 pm</li><li>🏷️ [PRICE]</li><li>👤 By Darshana Godawaththa</li></ul>
+          <!-- VIDEO: paste your YouTube link into data-video below (e.g. https://youtu.be/XXXXXXXXXXX). Empty = shows "coming soon". Optional: data-duration="3:04" shows the length badge. -->
+          <div class="sk2-player" id="sk-player" data-video="" data-duration="" style="--poster:url(../../assets/img/banner-mirror-clinic.webp)">
+            <img class="sk2-poster" src="../../assets/img/banner-mirror-clinic.webp" alt="Mirror Clinic">
+            <button class="sk2-play" type="button" aria-label="Play video"></button>
+            <span class="sk2-soon"><span class="en">Video coming soon</span><span class="si">වීඩියෝව ඉක්මනින්</span></span>
+          </div>
+          <div class="sk2-thumbs"><button type="button" class="on" data-t="video" aria-label="Video"><img src="../../assets/img/banner-mirror-clinic.webp" alt=""><span class="tp"></span></button><button type="button" data-t="img" aria-label="Banner"><img src="../../assets/img/banner-mirror-clinic.webp" alt=""></button></div>
+          <ul class="sk2-meta"><li><span class="en">💻 Live on Zoom</span><span class="si">💻 Zoom හරහා සජීවී</span></li><li><span class="en">🗓️ 4 weeks</span><span class="si">🗓️ සති 4ක්</span></li><li><span class="en">🕗 Thursdays, 8:00 pm</span><span class="si">🕗 බ්‍රහස්පතින්දා රාත්‍රී 8:00</span></li><li><span class="en">🏷️ LKR 15,000 per person</span><span class="si">🏷️ එක් අයෙකුට රු. 15,000</span></li><li><span class="en">👥 Only 30 students</span><span class="si">👥 සිසුන් 30 දෙනෙකු පමණයි</span></li><li><span class="en">🔔 On demand</span><span class="si">🔔 ඉල්ලීම මත</span></li><li><span class="en">👤 By Darshana Godawaththa</span><span class="si">👤 Darshana Godawaththa විසින්</span></li></ul>
           <div class="sk2-body">
-            <p>A 4-week live online personal development programme by Darshana Godawaththa. Understand yourself, break limiting patterns and create meaningful change from within.</p>
-            <h2>Change within. Change everything.</h2>
-            <p>A 4-week live online personal development programme for anyone ready to understand themselves, break limiting patterns, and create meaningful change from within.</p>
-            <p>Discover how you think, challenge the beliefs that hold you back, and learn to respond to life with greater awareness, clarity, and intention.</p>
-            <h2>Why learn from Darshana</h2>
-            <ul><li>🏆<span>ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span></li><li>🏆<span>Founder of Gurutharuva</span></li><li>🏆<span>Mirror Clinic is also a video series on his YouTube channel</span></li></ul>
-            <h2>What you get</h2>
-            <ul><li>✅<span>4 weeks of live sessions on Zoom, every Thursday at 8:00 pm</span></li><li>✅<span>A programme WhatsApp group with the session links, resource materials and updates</span></li></ul>
-            <div class="gap"></div>
-            <ul><li>💳<span>Paid programme. Pay by bank transfer; your place is confirmed when we receive your payment slip</span></li><li>💬<span>Message us on WhatsApp to reserve your place</span></li></ul>
-            <p>👉 Message us on WhatsApp to join the next batch.</p>
+            <p><span class="en">If you feel stuck in yourself and you are ready for real change from within, you're in the right place.</span><span class="si">ඔයා ඔයාගේම ඇතුළේ හිරවෙලා වගේ දැනෙනවා නම්, ඇතුළතින් ඇත්තටම වෙනස් වෙන්න සූදානම් නම්, ඔයා ඉන්නේ හරි තැනේ.</span></p>
+            <p><span class="en">A 4-week live online personal development programme by Darshana Godawaththa. Understand yourself, break limiting patterns and create meaningful change from within.</span><span class="si">Darshana Godawaththa පවත්වන සති 4ක සජීවී ඔන්ලයින් පුද්ගල සංවර්ධන වැඩසටහනක්. ඔයාවම තේරුම් ගන්න, ඔයාව හිර කරන රටා බිඳින්න, ඇතුළතින් අර්ථවත් වෙනසක් ඇති කරගන්න.</span></p>
+            <h2><span class="en">Change Within. Change Everything.</span><span class="si">ඇතුළතින් වෙනස් වෙන්න. හැමදේම වෙනස් වෙනවා.</span></h2>
+            <p><span class="en">A 4-week live online personal development programme for anyone ready to understand themselves, break limiting patterns, and create meaningful change from within.</span><span class="si">ඔයාවම තේරුම් ගන්න, ඔයාව පස්සට අදින රටා බිඳින්න, ඇතුළතින් අර්ථවත් වෙනසක් ඇති කරගන්න සූදානම් ඕනෑම කෙනෙකුට, සති 4ක සජීවී ඔන්ලයින් පුද්ගල සංවර්ධන වැඩසටහනක්.</span></p>
+            <p><span class="en">Discover how you think, challenge the beliefs that hold you back, and learn to respond to life with greater awareness, clarity, and intention.</span><span class="si">ඔයා හිතන විදිය අනාවරණය කරගන්න, ඔයාව පස්සට අදින විශ්වාසයන්ට අභියෝග කරන්න, ජීවිතයට වඩා දැනුවත්කමින්, පැහැදිලිව, අරමුණක් ඇතිව ප්‍රතිචාර දක්වන්න ඉගෙන ගන්න.</span></p>
+            <h2><span class="en">Why Learn From Me</span><span class="si">මගෙන් ඉගෙන ගන්නේ ඇයි</span></h2>
+            <ul><li>🏆<span><span class="en">ABNLP-certified in NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy and Train the Trainer</span><span class="si">NLP Practitioner, NLP Coaching, Hypnotherapy, Time Line Therapy සහ Train the Trainer යන ක්ෂේත්‍රවල ABNLP සහතික ලත්</span></span></li><li>🏆<span><span class="en">Founder of Gurutharuva</span><span class="si">Gurutharuva ආයතනයේ නිර්මාතෘ</span></span></li><li>🏆<span><span class="en">Mirror Clinic is also a video series on my YouTube channel</span><span class="si">Mirror Clinic මගේ YouTube නාලිකාවේ වීඩියෝ මාලාවක් ලෙසත් තියෙනවා</span></span></li></ul>
+            <h2><span class="en">What You Get</span><span class="si">ඔයාට ලැබෙන දේ</span></h2>
+            <ul><li>✅<span><span class="en">4 weeks of live sessions on Zoom, every Thursday at 8:00 pm. Every month the course starts in the 1st week and finishes in the last week.</span><span class="si">සෑම බ්‍රහස්පතින්දාම රාත්‍රී 8:00ට Zoom හරහා සති 4ක සජීවී සැසි. සෑම මාසයකම පාඨමාලාව පටන් ගන්නේ පළමු සතියේ, අවසන් වෙන්නේ අවසන් සතියේ.</span></span></li><li>✅<span><span class="en">A programme WhatsApp group with the session links, resource materials and updates</span><span class="si">සැසි ලින්ක්, ඉගෙනුම් ද්‍රව්‍ය සහ යාවත්කාලීන තොරතුරු ලැබෙන වැඩසටහන් WhatsApp group එකක්</span></span></li></ul>
+            <ul><li>💰<span><span class="en">Investment: LKR 15,000 per person</span><span class="si">ආයෝජනය: එක් අයෙකුට රු. 15,000</span></span></li><li>👥<span><span class="en">Only 30 students, so every student gets real attention</span><span class="si">සිසුන් 30 දෙනෙකු පමණයි, ඒ නිසා හැමෝටම සැබෑ අවධානයක් ලැබෙනවා</span></span></li><li>🔔<span><span class="en">On-demand programme: a new batch runs every month. Message us to request your seat in the next batch.</span><span class="si">ඉල්ලීම මත පවත්වන වැඩසටහනක්: සෑම මාසයකම අලුත් කණ්ඩායමක් පවතිනවා. ඊළඟ කණ්ඩායමේ ඔයාගේ ස්ථානය ඉල්ලන්න අපට පණිවිඩයක් එවන්න.</span></span></li><li>💳<span><span class="en">Pay by bank transfer</span><span class="si">බැංකු මාරුවෙන් ගෙවන්න</span></span></li><li>🔒<span><span class="en">Your place is confirmed when we receive your payment slip</span><span class="si">ඔයාගේ ගෙවීම් රිසිට්පත ලැබුණාම ඔයාගේ ස්ථානය තහවුරු වෙනවා</span></span></li></ul>
+            <p><span class="en">👉 Message us on WhatsApp to join the next batch.</span><span class="si">👉 ඊළඟ කණ්ඩායමට එකතු වෙන්න WhatsApp පණිවිඩයක් එවන්න.</span></p>
           </div>
         </article>
         <article class="sk2-card" id="reviews">
-          <div class="rv-head"><h2>Reviews</h2><b id="rev-sum"></b></div>
+          <div class="rv-head"><h2><span class="en">Reviews</span><span class="si">සමාලෝචන</span></h2><b id="rev-sum"></b></div>
           <div id="rev-list"><p class="sk2-empty">No reviews yet. Be the first.</p></div>
           <form id="rev-form" novalidate>
-            <h3>Write a review</h3>
+            <h3><span class="en">Write a review</span><span class="si">සමාලෝචනයක් ලියන්න</span></h3>
             <fieldset class="pick" aria-label="Rating"><input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5/5">★</label><input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4/5">★</label><input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3/5">★</label><input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2/5">★</label><input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1/5">★</label></fieldset>
             <input type="text" id="rev-name" maxlength="60" autocomplete="name" aria-label="Name" placeholder="Name · නම">
             <textarea id="rev-text" rows="4" maxlength="600" aria-label="Review" placeholder="Review · අදහස"></textarea>
             <input class="hp" type="text" id="rev-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p id="rev-msg" role="status"></p>
-            <button class="sk2-join" type="submit" id="rev-go">Send review</button>
+            <button class="sk2-join" type="submit" id="rev-go">Send review · යවන්න</button>
           </form>
         </article>
         <article class="sk2-card faq" id="faq">
-          <p class="sk2-eyebrow">Questions</p>
-          <h2>Before you join</h2>
+          <p class="sk2-eyebrow"><span class="en">Questions</span><span class="si">ප්‍රශ්න</span></p>
+          <h2><span class="en">Before you join</span><span class="si">එකතු වෙන්න කලින්</span></h2>
           <div class="faq-list">
             <details>
-              <summary>Which programme should I start with?</summary>
-              <p>Start where your problem is. If you feel stuck in yourself, start with Mirror Clinic. If you have a business idea or a young business, start with Business Therapy. Not sure? Message us on WhatsApp and we'll help you choose.</p>
+              <summary><span class="en">Which programme should I start with?</span><span class="si">මුලින්ම මොන වැඩසටහනෙන් පටන් ගන්නද?</span></summary>
+              <p><span class="en">Start where your problem is. If you feel stuck in yourself, start with Mirror Clinic. If you have a business idea or a young business, start with Business Therapy. Not sure? Message us on WhatsApp and we'll help you choose.</span><span class="si">ඔයාගේ ප්‍රශ්නය තියෙන තැනින් පටන් ගන්න. ඔයා ඔයාගේම ඇතුළේ හිරවෙලා නම් Mirror Clinic. ව්‍යාපාරික අදහසක් හෝ පොඩි ව්‍යාපාරයක් තියෙනවා නම් Business Therapy. විශ්වාස නැත්නම් WhatsApp එකෙන් පණිවිඩයක් එවන්න, තෝරගන්න අපි උදව් කරනවා.</span></p>
             </details>
             <details>
-              <summary>What language are the sessions in?</summary>
-              <p>Business Therapy is taught in Sinhala and English. [CONFIRM FOR MIRROR CLINIC AND COACHING]</p>
+              <summary><span class="en">What language are the sessions in?</span><span class="si">සැසි පවතින්නේ මොන භාෂාවෙන්ද?</span></summary>
+              <p><span class="en">Mirror Clinic sessions are taught in Sinhala.</span><span class="si">Mirror Clinic සැසි පවත්වන්නේ සිංහලෙන්.</span></p>
             </details>
             <details>
-              <summary>How do I pay?</summary>
-              <p>Message us on WhatsApp to reserve your place. We'll send you the bank details, and your place is confirmed when we receive your payment slip.</p>
+              <summary><span class="en">How do I pay?</span><span class="si">ගෙවන්නේ කොහොමද?</span></summary>
+              <p><span class="en">Message us on WhatsApp to reserve your place. We'll send you the bank details, and your place is confirmed when we receive your payment slip.</span><span class="si">ඔයාගේ ස්ථානය වෙන්කරගන්න WhatsApp එකෙන් පණිවිඩයක් එවන්න. අපි බැංකු විස්තර එවනවා, ගෙවීම් රිසිට්පත ලැබුණාම ඔයාගේ ස්ථානය තහවුරු වෙනවා.</span></p>
             </details>
             <details>
-              <summary>What happens after I join?</summary>
-              <p>You'll be added to the programme's WhatsApp group, where you get the session links, resource materials and updates.</p>
+              <summary><span class="en">What happens after I join?</span><span class="si">එකතු වුණාට පස්සේ මොකද වෙන්නේ?</span></summary>
+              <p><span class="en">You'll be added to the programme's WhatsApp group, where you get the session links, resource materials and updates.</span><span class="si">ඔයාව වැඩසටහන් WhatsApp group එකට එකතු කරනවා. සැසි ලින්ක්, ඉගෙනුම් ද්‍රව්‍ය සහ යාවත්කාලීන තොරතුරු ලැබෙන්නේ එතනින්.</span></p>
             </details>
           </div>
         </article>
@@ -205,10 +244,10 @@
           <img src="../../assets/img/banner-mirror-clinic.webp" alt="Mirror Clinic">
           <div class="sk2-side-body">
             <h3>Mirror Clinic</h3><small>gurutharuva.com/programs/mirror-clinic</small>
-            <p>A 4-week live online personal development programme.</p>
-            <div class="sk2-stats" style="--n:3"><div><b>4</b><span>Weeks</span></div><div><b>Live</b><span>On Zoom</span></div><div><b>Thu</b><span>8:00 pm</span></div></div>
-            <a class="sk2-join" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener">Next batch · [PRICE]</a>
-            <div class="sk2-contact">WhatsApp +94 70 766 5511</div>
+            <p><span class="en">A 4-week live online personal development programme.</span><span class="si">සති 4ක සජීවී ඔන්ලයින් පුද්ගල සංවර්ධන වැඩසටහනක්.</span></p>
+            <div class="sk2-stats" style="--n:3"><div><b>4</b><span><span class="en">Weeks</span><span class="si">සති</span></span></div><div><b><span class="en">Live</span><span class="si">සජීවී</span></b><span>On Zoom</span></div><div><b>30</b><span><span class="en">Seats</span><span class="si">ආසන</span></span></div></div>
+            <a class="sk2-join" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener"><span class="en">Request next batch · LKR 15,000</span><span class="si">ඊළඟ කණ්ඩායම ඉල්ලන්න · රු. 15,000</span></a>
+            <a class="sk2-wa" href="https://wa.me/94707665511?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%21%20%E0%B6%B8%E0%B6%A7%20Mirror%20Clinic%20%E0%B7%80%E0%B7%90%E0%B6%A9%E0%B7%83%E0%B6%A7%E0%B7%84%E0%B6%B1%E0%B6%A7%20%28%E0%B7%83%E0%B6%AD%E0%B7%92%204%E0%B6%9A%E0%B7%8A%20%C2%B7%20%E0%B6%B6%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%84%E0%B7%83%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%8F%20%E0%B6%BB%E0%B7%91%208%E0%B6%A7%29%20%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B6%E0%B6%B1%E0%B7%8A%E0%B6%B0%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%E0%B6%B1%20%E0%B6%95%E0%B6%B1.%20%E0%B6%8A%E0%B7%85%E0%B6%9F%20batch%20%E0%B6%91%E0%B6%9A%E0%B7%9A%20%E0%B6%AF%E0%B7%92%E0%B6%B1%E0%B6%BA%20%E0%B7%83%E0%B7%84%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B6%B1%20%E0%B7%84%E0%B7%90%E0%B6%A7%E0%B7%92%20%E0%B6%91%E0%B7%80%E0%B6%B1%E0%B7%8A%E0%B6%B1." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6a11.9 11.9 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 0 1-1.5-5.2C2.2 6.4 6.6 2 12 2c2.6 0 5.1 1 6.9 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.9-9.8 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.2-.7.1-1.800-.9-3-1.600-4.100-3.600-.3-.5.3-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.2 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.600.8.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp +94 70 766 5511</a>
           </div>
         </div>
       </aside>
@@ -337,5 +376,34 @@
 })();
 </script>
 
+<script>
+(function () {
+  var box = document.getElementById('sk-player'); if (!box) return;
+  var play = box.querySelector('.sk2-play'), soon = box.querySelector('.sk2-soon'), poster = box.querySelector('.sk2-poster');
+  if (box.getAttribute('data-duration')) { var d = document.createElement('span'); d.className = 'sk2-dur'; d.textContent = box.getAttribute('data-duration'); box.appendChild(d); }
+  function ytId(u) {
+    var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : '';
+  }
+  play.addEventListener('click', function () {
+    var id = ytId(box.getAttribute('data-video'));
+    if (!id) { soon.classList.add('on'); setTimeout(function () { soon.classList.remove('on'); }, 2200); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Video';
+    box.appendChild(f); play.hidden = true;
+  });
+  document.querySelectorAll('.sk2-thumbs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.sk2-thumbs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var f = box.querySelector('iframe'); if (f) f.remove(); play.hidden = false;
+      box.classList.toggle('img-mode', b.getAttribute('data-t') === 'img');
+    });
+  });
+})();
+</script>
+<script>
+(function(){var r=document.documentElement;function set(l){r.setAttribute('data-lang',l);document.querySelectorAll('.sk2-lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});}
+document.querySelectorAll('.sk2-lang button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-l'))})});set('si');})();
+</script>
 </body>
 </html>
