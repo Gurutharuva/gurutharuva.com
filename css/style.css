@@ -249,6 +249,7 @@ h1, h2, h3 { text-wrap: balance; }
 .motto .pillars-title span { color: var(--navy); }
 /* Sinhala heading matches the heavy condensed English one */
 html[data-lang="si"] .motto h2.pillars-title { font-family: "Noto Sans Sinhala", sans-serif; font-weight: 900; font-stretch: 75%; line-height: 1.2; }
+@media (min-width: 900px) { html[data-lang="si"] .motto h2.pillars-title { font-size: clamp(36px, 4.2vw, 60px); white-space: nowrap; } }
 .motto-eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy); }
 /* Programme cards: square logo, then details, one row of three */
 .programs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
