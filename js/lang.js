@@ -1,6 +1,6 @@
-/* Sinhala-first language switch for the whole site.
-   English stays the source text in the HTML. In Sinhala mode (default) each known text
-   is swapped for its Sinhala translation; switching to English restores the original.
+/* English-first language switch for the whole site.
+   English stays the source text in the HTML. In Sinhala mode each known text
+   is swapped for its Sinhala translation; English (default) restores the original.
    Single source of truth: <html data-lang="si|en">. Pages that carry their own
    toggle (#lang-si) keep it; this script only translates the shared parts for them. */
 (function () {
@@ -96,7 +96,7 @@
     box.className = 'hl-lang';
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'Language');
-    box.innerHTML = '<button type="button" data-l="si" aria-pressed="true">සිංහල</button><button type="button" data-l="en" aria-pressed="false">English</button>';
+    box.innerHTML = '<button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="si" aria-pressed="false">සිංහල</button>';
     var cta = host.querySelector('.header-cta, .sh-cta');
     host.insertBefore(box, cta || host.querySelector('.menu-toggle, .sh-toggle'));
     box.addEventListener('click', function (e) {
@@ -109,17 +109,20 @@
     '.hl-lang button{border:0;background:none;border-radius:999px;padding:5px 11px;font:700 12.5px Figtree,"Noto Sans Sinhala","Segoe UI",system-ui,sans-serif;cursor:pointer;color:#c9cddb}' +
     '.hl-lang button[aria-pressed="true"]{background:#F2D675;color:#131A2B}' +
     '@media (max-width:900px){.hl-lang{margin-left:auto}.hl-lang button{padding:4px 9px}}' +
-    'html[data-lang="si"] .site-header .main-nav,html[data-lang="si"] .site-header .sh-nav{gap:2px 14px;font-size:14px}' +
-    'html[data-lang="si"] .header-cta,html[data-lang="si"] .sh-cta{padding-inline:16px;font-size:14px;white-space:nowrap}' +
-    'html[data-lang="si"] .hero h1{font-size:clamp(32px,4.3vw,58px)}' +
+    '.site-header .main-nav,.site-header .sh-nav{gap:2px 14px;font-size:14px}' +
+    '.header-cta,.sh-cta{padding-inline:16px;font-size:14px;white-space:nowrap}' +
+    '@media (min-width:901px) and (max-width:1340px){.site-header .wrap,.site-header .sh-wrap{column-gap:10px}.site-header .main-nav,.site-header .sh-nav{gap:2px 9px;font-size:13px}.site-header .hl-lang{margin-right:0}.header-cta,.sh-cta{gap:7px;padding-inline:12px;font-size:13px}}' +
+    '@media (min-width:901px) and (max-width:1199px){.site-header .main-nav,.site-header .sh-nav{order:4;flex-basis:100%;justify-content:center}.site-header .hl-lang{margin-left:auto}}' +
+    'html[data-lang="si"] .hero h1:not([data-no-i18n]){font-size:clamp(32px,4.3vw,58px)}' +
     'html[data-lang="si"] body{font-family:Figtree,"Noto Sans Sinhala","Iskoola Pota",system-ui,sans-serif}' +
-    'html[data-lang="si"] h1,html[data-lang="si"] h2,html[data-lang="si"] h3{font-family:"Noto Serif Sinhala",Gloock,serif;letter-spacing:normal;text-transform:none;line-height:1.35}';
+    'html[data-lang="si"] h1,html[data-lang="si"] h2,html[data-lang="si"] h3{font-family:"Noto Serif Sinhala",Gloock,serif;letter-spacing:normal;text-transform:none;line-height:1.35}' +
+    'html[data-lang="si"] .hero h1[data-no-i18n]{font-family:var(--serif);letter-spacing:-0.01em;line-height:1.02}';
   document.head.appendChild(css);
 
   function init() {
     if (!doc.hasAttribute('data-lang')) {
       var saved = null; try { saved = sessionStorage.getItem(STORE); } catch (e) {}
-      doc.setAttribute('data-lang', saved === 'en' ? 'en' : 'si');
+      doc.setAttribute('data-lang', saved === 'si' ? 'si' : 'en');
     }
     addToggle();
     sync();

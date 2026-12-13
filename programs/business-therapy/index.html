@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="si" data-lang="si">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -457,7 +457,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <div class="sk2"><div class="sk2-layout">
 <div class="sk2-main">
 <article class="sk2-card sk2-top" id="top">
-  <div class="sk2-lang" role="group" aria-label="Language"><button type="button" id="lang-si" aria-pressed="true">සිංහල</button><button type="button" id="lang-en" aria-pressed="false">English</button></div>
+  <div class="sk2-lang" role="group" aria-label="Language"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-si" aria-pressed="false">සිංහල</button></div>
   <p class="sk2-eyebrow"><span class="en">Business Therapy &middot; Stage 1 of 3 &middot; Start</span><span class="si">Business Therapy &middot; 3 න් 1 වන අදියර &middot; Start</span></p>
   <h1>Business Therapy: Start</h1>
   <div class="sk2-rate"><span class="sk2-stars" id="sk-stars" aria-hidden="true">★★★★★</span><span id="sk-rate"><span class="en">No reviews yet</span><span class="si">තවම ඔබේ අදහස් නැහැ</span></span></div>
@@ -647,7 +647,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   enBtn.addEventListener('click', function () { setLang('en', true); });
   siBtn.addEventListener('click', function () { setLang('si', true); });
 
-  setLang(location.hash === '#en' ? 'en' : 'si', false);
+  setLang(location.hash === '#si' ? 'si' : 'en', false);
 
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
