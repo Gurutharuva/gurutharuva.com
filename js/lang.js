@@ -110,9 +110,11 @@
     '.hl-lang button[aria-pressed="true"]{background:#F2D675;color:#131A2B}' +
     '@media (max-width:900px){.hl-lang{margin-left:auto}.hl-lang button{padding:4px 9px}}' +
     '.site-header .main-nav,.site-header .sh-nav{gap:2px 14px;font-size:14px}' +
-    '.header-cta,.sh-cta{padding-inline:16px;font-size:14px;white-space:nowrap}' +
-    '@media (min-width:901px) and (max-width:1340px){.site-header .wrap,.site-header .sh-wrap{column-gap:10px}.site-header .main-nav,.site-header .sh-nav{gap:2px 9px;font-size:13px}.site-header .hl-lang{margin-right:0}.header-cta,.sh-cta{gap:7px;padding-inline:12px;font-size:13px}}' +
-    '@media (min-width:901px) and (max-width:1199px){.site-header .main-nav,.site-header .sh-nav{order:4;flex-basis:100%;justify-content:center}.site-header .hl-lang{margin-left:auto}}' +
+    '.site-header .header-cta,.site-header .sh-cta{padding-inline:16px;font-size:14px;white-space:nowrap}' +
+    '@media (min-width:901px) and (max-width:1340px){.site-header .wrap,.site-header .sh-wrap{column-gap:10px}.site-header .main-nav,.site-header .sh-nav{gap:2px 9px;font-size:13px}.site-header .hl-lang{margin-right:0}.site-header .header-cta,.site-header .sh-cta{gap:7px;padding-inline:12px;font-size:13px}}' +
+    '@media (min-width:1341px){html[data-lang="si"] .site-header .wrap,html[data-lang="si"] .site-header .sh-wrap{column-gap:10px}html[data-lang="si"] .site-header .main-nav,html[data-lang="si"] .site-header .sh-nav{gap:2px 10px;font-size:13px}html[data-lang="si"] .site-header .hl-lang{margin-right:0}html[data-lang="si"] .site-header .header-cta,html[data-lang="si"] .site-header .sh-cta{gap:7px;padding-inline:12px;font-size:13px}}' +
+    '@media (min-width:1101px) and (max-width:1279px){.site-header .wrap,.site-header .sh-wrap{column-gap:8px}.site-header .main-nav,.site-header .sh-nav{gap:2px 7px;font-size:12px}.site-header .header-cta,.site-header .sh-cta{gap:6px;padding-inline:10px;font-size:12px}.site-header .hl-lang button{padding:5px 8px}}' +
+    '@media (min-width:901px) and (max-width:1100px){.site-header .main-nav,.site-header .sh-nav{order:4;flex-basis:100%;justify-content:center}.site-header .hl-lang{margin-left:auto}}' +
     'html[data-lang="si"] .hero h1:not([data-no-i18n]){font-size:clamp(32px,4.3vw,58px)}' +
     'html[data-lang="si"] body{font-family:Figtree,"Noto Sans Sinhala","Iskoola Pota",system-ui,sans-serif}' +
     'html[data-lang="si"] h1,html[data-lang="si"] h2,html[data-lang="si"] h3{font-family:"Noto Serif Sinhala",Gloock,serif;letter-spacing:normal;text-transform:none;line-height:1.35}' +
