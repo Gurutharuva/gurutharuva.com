@@ -36,7 +36,7 @@ body {
   color: var(--ink);
   background: var(--white);
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3 { text-wrap: balance; }
