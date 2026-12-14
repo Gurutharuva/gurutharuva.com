@@ -1,0 +1,14 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign pages = "/,/programs/,/programs/business-therapy/,/programs/mirror-clinic/,/programs/wealth-code/,/courses/,/courses/meta-ads/,/courses/jeewithayata-mathuramu/,/courses/punchi-wyawasayakaya/,/about/,/resources/,/resources/business-therapy-24-assets/,/journal/,/bookings/" | split: "," %}
+{%- for p in pages %}
+  <url><loc>{{ p | absolute_url }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+{%- for post in site.posts %}
+  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+</urlset>

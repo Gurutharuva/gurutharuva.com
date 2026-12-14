@@ -354,6 +354,8 @@ html[data-lang="si"] .motto h2.pillars-title { font-family: "Noto Sans Sinhala",
 .guide { text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
 .guide img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 24px rgba(19,26,43,0.14); margin-bottom: 8px; transition: transform .2s ease; }
 .guide:hover img { transform: translateY(-4px); }
+.guide:not(a) img { opacity: .75; }
+.guide:not(a):hover img { transform: none; }
 .guide strong { font-size: 18px; }
 .guide span { color: var(--ink-soft); font-size: 15px; }
 

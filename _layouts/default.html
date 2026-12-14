@@ -3,9 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} | {% endif %}Gurutharuva</title>
-<meta name="description" content="{{ page.summary | default: page.description | default: site.description | strip_html | escape }}">
-{% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
+{%- assign seo_title = page.seo_title | default: page.title -%}
+{%- assign seo_desc = page.description | default: page.summary | default: site.description | strip_html | escape -%}
+<title>{% if seo_title %}{{ seo_title }} | {% endif %}Gurutharuva</title>
+<meta name="description" content="{{ seo_desc }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="Gurutharuva">
+<meta property="og:title" content="{% if seo_title %}{{ seo_title | escape }} | {% endif %}Gurutharuva">
+<meta property="og:description" content="{{ seo_desc }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.image | default: '/assets/img/hero-darshana.webp' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- if page.schema == 'person' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","@id":"https://www.gurutharuva.com/about/#darshana","name":"Darshana Godawaththa","jobTitle":"NLP Coach and Trainer","url":"https://www.gurutharuva.com/about/","image":"https://www.gurutharuva.com/assets/img/hero-darshana.webp","worksFor":{"@type":"EducationalOrganization","name":"Gurutharuva","url":"https://www.gurutharuva.com/"},"knowsAbout":["NLP","Hypnotherapy","Time Line Therapy","Coaching","Entrepreneurship"],"sameAs":["https://www.linkedin.com/in/darshana-godawaththa-%E8%BE%BE%E7%88%BD-7699941b2/"]}
+</script>
+{%- endif %}
+{%- if page.layout == 'post' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","author":{"@type":"Person","name":"Darshana Godawaththa","url":"https://www.gurutharuva.com/about/"},"publisher":{"@type":"EducationalOrganization","name":"Gurutharuva","logo":{"@type":"ImageObject","url":"https://www.gurutharuva.com/assets/img/logo.png"}},"mainEntityOfPage":"{{ page.url | absolute_url }}"{% if page.image %},"image":"{{ page.image | absolute_url }}"{% endif %}}
+</script>
+{%- endif %}
 <link rel="icon" href="{{ "/assets/img/logo.png" | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
