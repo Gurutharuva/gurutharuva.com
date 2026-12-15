@@ -257,23 +257,19 @@
     </div>
   </section>
 
+{%- if site.posts.size > 0 %}
   <section class="band journal">
     <div class="wrap">
       <div class="journal-head">
         <h2>From the journal</h2>
         <a href="journal/">All articles</a>
       </div>
-{%- if site.posts.size > 0 %}
 {%- for post in site.posts limit:3 %}
       <a class="article" href="{{ post.url | relative_url }}">{% if post.category %}<span class="eyebrow">{{ post.category }}</span>{% endif %}<strong>{{ post.title }}</strong><span>{{ post.summary | default: post.excerpt | strip_html | truncatewords: 22 }}</span></a>
 {%- endfor %}
-{%- else %}
-      <a class="article" href="https://gurutharuvajournal.blogspot.com/"><span class="eyebrow">NLP</span><strong>What is NLP, and why understanding your mind changes everything</strong><span>You are not reacting to reality. You are reacting to your version of it.</span></a>
-      <a class="article" href="https://gurutharuvajournal.blogspot.com/"><span class="eyebrow">Mindset</span><strong>Manifestation: why most people get it wrong</strong><span>You don't attract what you want. You attract what you are.</span></a>
-      <a class="article" href="https://gurutharuvajournal.blogspot.com/"><span class="eyebrow">Business · English &amp; සිංහල</span><strong>Business DNA: why most people choose the wrong business</strong><span>Meet the Holland Code, and find the work that gives you energy.</span></a>
-{%- endif %}
     </div>
   </section>
+{%- endif %}
 
 </main>
 
