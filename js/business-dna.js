@@ -266,6 +266,20 @@
 
   function chips(list) { return list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
 
+  function fact(k, v) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function money(lo, hi) {
+    var rs = lang() === 'si' ? 'රු. ' : 'Rs. ';
+    if (hi >= 1000) return rs + (lo / 100) + ' – ' + (hi / 100) + ' ' + T('lakhs');
+    return rs + num(lo * 1000) + ' – ' + num(hi * 1000);
+  }
+  function optNames(qid, vals) {
+    var q = Q.filter(function (x) { return x.id === qid; })[0], si = lang() === 'si';
+    return vals.map(function (v) {
+      var o = q.opts.filter(function (x) { return x.v === v; })[0];
+      return o ? (si ? o.ssi : o.sen) : '';
+    }).filter(Boolean).join(', ');
+  }
   function ideaCard(r, n, p, wild) {
     var d = r.idea, ln = B.LENSES[d.lens], steps = B.STEPS[d.k] || B.STEPS.service, li = lang() === 'si' ? 1 : 0;
     return '<article class="dna-idea' + (wild ? ' wild' : '') + '" id="dna-idea-' + n + '" style="--c:' + ln.c + '">' +
@@ -273,6 +287,11 @@
       '<span class="ilens">' + esc(T('found')) + ': ' + esc(L(ln)) + '</span></div>' +
       '<span class="ipct"><b>' + r.pct + '%</b>' + esc(T('match')) + '</span></div>' +
       '<div class="imeter"><i style="width:' + r.pct + '%"></i></div>' +
+      '<p class="idesc">' + esc(li ? d.d_si : d.d_en) + '</p>' +
+      '<dl class="ifacts">' +
+      fact(T('costT'), money(d.lo, d.hi)) + fact(T('firstT'), L(B.FIRST[d.f])) +
+      fact(T('kindT'), L(B.KIND[d.k])) + fact(T('skillsT'), optNames('skills', d.s) || T('noSkill')) +
+      fact(T('whereT'), d.pl.indexOf('any') > -1 ? T('anywhere') : optNames('place', d.pl)) + '</dl>' +
       '<p class="isub">' + esc(T('why')) + '</p><ul class="iwhy">' + chips(pickReasons(r, p)) + '</ul>' +
       '<details' + (n === 1 ? ' open' : '') + '><summary>' + esc(T('firstSteps')) + '</summary><ol class="isteps">' +
       steps.map(function (s) { return '<li>' + esc(s[li]) + '</li>'; }).join('') + '</ol></details></article>';
@@ -305,7 +324,8 @@
       '<div class="dna-ideas">' + res.top.map(function (r, k) { return ideaCard(r, k + 1, p, false); }).join('') + '</div>' +
       '<p class="dna-cap">✋ ' + esc(T('capNote')) + '</p></section>' +
       '<section><h2 class="dna-h2">🃏 ' + esc(T('wildTitle')) + '</h2><p class="dna-sub">' + esc(T('wildLead')) + '</p>' +
-      '<div class="dna-ideas">' + res.wild.map(function (r, k) { return ideaCard(r, k + 6, p, true); }).join('') + '</div></section>' +
+      '<div class="dna-ideas">' + res.wild.map(function (r, k) { return ideaCard(r, k + 6, p, true); }).join('') + '</div>' +
+      '<p class="dna-costnote">' + esc(T('costNote')) + '</p></section>' +
       '<section class="dna-seven"><h2 class="dna-h2">🔥 ' + esc(T('sevenTitle')) + '</h2><ol>' +
       T('seven').map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>' +
       '<p class="dna-close">' + esc(L(B.MOTIVE.close)) + '</p></section>' +
