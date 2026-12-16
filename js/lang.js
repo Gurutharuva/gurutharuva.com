@@ -84,36 +84,56 @@
   }
   function setLang(l) {
     doc.setAttribute('data-lang', l);
+    doc.setAttribute('lang', l);
     try { sessionStorage.setItem(STORE, l); } catch (e) {}
   }
 
-  // header toggle (skipped on pages that carry their own in-card toggle)
+  // One language switch in the site header, on every page.
+  // On an article with a translation (html[data-alt-url]) it opens the other article.
+  // On a page with its own in-card toggle, it presses that toggle so the page's own logic runs.
+  function pageBtn(l) {
+    return document.getElementById('lang-' + l) || document.querySelector('.sk2-lang button[data-l="' + l + '"]');
+  }
   function addToggle() {
-    if (document.getElementById('lang-si') || document.querySelector('.sk2-lang') || document.querySelector('.hl-lang')) return;
+    if (document.querySelector('.hl-lang')) return;
     var host = document.querySelector('.site-header .wrap, .site-header .sh-wrap');
     if (!host) return;
     var box = document.createElement('div');
     box.className = 'hl-lang';
     box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Language');
-    box.innerHTML = '<button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="si" aria-pressed="false">සිංහල</button>';
+    box.setAttribute('aria-label', 'Language / භාෂාව');
+    box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>' +
+      '<button type="button" data-l="en" lang="en" aria-pressed="true">English</button><button type="button" data-l="si" lang="si" aria-pressed="false">සිංහල</button>';
     var cta = host.querySelector('.header-cta, .sh-cta');
     host.insertBefore(box, cta || host.querySelector('.menu-toggle, .sh-toggle'));
+    if (pageBtn('si')) doc.classList.add('hl-own');
     box.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (b) setLang(b.getAttribute('data-l'));
+      var b = e.target.closest('button'); if (!b) return;
+      var l = b.getAttribute('data-l');
+      if (l === currentLang()) return;
+      var alt = doc.getAttribute('data-alt-url');
+      if (alt) { try { sessionStorage.setItem(STORE, l); } catch (x) {} window.location.href = alt; return; }
+      var own = pageBtn(l);
+      if (own) { own.click(); try { sessionStorage.setItem(STORE, l); } catch (x) {} return; }
+      setLang(l);
     });
   }
   var css = document.createElement('style');
   css.textContent =
-    '.hl-lang{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;margin:0 10px 0 auto;flex:none}' +
-    '.hl-lang button{border:0;background:none;border-radius:999px;padding:5px 11px;font:700 12.5px Figtree,"Noto Sans Sinhala","Segoe UI",system-ui,sans-serif;cursor:pointer;color:#c9cddb}' +
-    '.hl-lang button[aria-pressed="true"]{background:#F2D675;color:#131A2B}' +
-    '@media (max-width:900px){.hl-lang{margin-left:auto}.hl-lang button{padding:4px 9px}}' +
+    '.hl-lang{display:inline-flex;align-items:center;gap:2px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:3px;margin:0 12px 0 auto;flex:none;background:rgba(255,255,255,.07)}' +
+    '.hl-lang svg{width:18px;height:18px;margin:0 3px 0 7px;color:#E0D45C;flex:none}' +
+    '.hl-lang button{border:0;background:none;border-radius:999px;padding:7px 14px;font:700 14px/1.2 Figtree,"Noto Sans Sinhala","Segoe UI",system-ui,sans-serif;cursor:pointer;color:#fff}' +
+    '.hl-lang button:hover{background:rgba(255,255,255,.14)}' +
+    '.hl-lang button[aria-pressed="true"]{background:#E0D45C;color:#131A2B}' +
+    '.hl-lang button:focus-visible{outline:2px solid #E0D45C;outline-offset:2px}' +
+    'html.hl-own .sk2-lang,html.hl-own .lang[role="group"]{display:none!important}' +
+    '@media (max-width:900px){.site-header .hl-lang{order:2;margin-left:auto;margin-right:0}.site-header .header-cta,.site-header .sh-cta{margin-left:0}}' +
+    '@media (max-width:760px){.site-header .hl-lang{order:4;flex-basis:100%;margin:0 0 4px}.site-header .hl-lang button{flex:1;padding:9px 10px;font-size:15px}.site-header .header-cta,.site-header .sh-cta{margin-left:auto}.site-header .main-nav,.site-header .sh-nav{order:5}}' +
     '.site-header .main-nav,.site-header .sh-nav{gap:2px 14px;font-size:14px}' +
     '.site-header .header-cta,.site-header .sh-cta{padding-inline:16px;font-size:14px;white-space:nowrap}' +
     '@media (min-width:901px) and (max-width:1340px){.site-header .wrap,.site-header .sh-wrap{column-gap:10px}.site-header .main-nav,.site-header .sh-nav{gap:2px 9px;font-size:13px}.site-header .hl-lang{margin-right:0}.site-header .header-cta,.site-header .sh-cta{gap:7px;padding-inline:12px;font-size:13px}}' +
     '@media (min-width:1341px){html[data-lang="si"] .site-header .wrap,html[data-lang="si"] .site-header .sh-wrap{column-gap:10px}html[data-lang="si"] .site-header .main-nav,html[data-lang="si"] .site-header .sh-nav{gap:2px 10px;font-size:13px}html[data-lang="si"] .site-header .hl-lang{margin-right:0}html[data-lang="si"] .site-header .header-cta,html[data-lang="si"] .site-header .sh-cta{gap:7px;padding-inline:12px;font-size:13px}}' +
-    '@media (min-width:1101px) and (max-width:1279px){.site-header .wrap,.site-header .sh-wrap{column-gap:8px}.site-header .main-nav,.site-header .sh-nav{gap:2px 7px;font-size:12px}.site-header .header-cta,.site-header .sh-cta{gap:6px;padding-inline:10px;font-size:12px}.site-header .hl-lang button{padding:5px 8px}}' +
+    '@media (min-width:1101px) and (max-width:1279px){.site-header .wrap,.site-header .sh-wrap{column-gap:8px}.site-header .main-nav,.site-header .sh-nav{gap:2px 7px;font-size:12px}.site-header .header-cta,.site-header .sh-cta{gap:6px;padding-inline:10px;font-size:12px}.site-header .hl-lang button{padding:6px 10px;font-size:13px}}' +
     '@media (min-width:901px) and (max-width:1100px){.site-header .main-nav,.site-header .sh-nav{order:4;flex-basis:100%;justify-content:center}.site-header .hl-lang{margin-left:auto}}' +
     'html[data-lang="si"] .hero h1:not([data-no-i18n]){font-size:clamp(32px,4.3vw,58px)}' +
     'html[data-lang="si"] body{font-family:Figtree,"Noto Sans Sinhala","Iskoola Pota",system-ui,sans-serif}' +
@@ -122,6 +142,7 @@
   document.head.appendChild(css);
 
   function init() {
+    if (doc.hasAttribute('data-alt-url')) { try { sessionStorage.setItem(STORE, doc.getAttribute('data-lang') === 'si' ? 'si' : 'en'); } catch (e) {} }
     if (!doc.hasAttribute('data-lang')) {
       var saved = null; try { saved = sessionStorage.getItem(STORE); } catch (e) {}
       doc.setAttribute('data-lang', saved === 'si' ? 'si' : 'en');

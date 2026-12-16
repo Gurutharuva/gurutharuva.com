@@ -5,6 +5,7 @@ description: "Low investment business ideas in Sri Lanka you can start with unde
 category: Business
 summary: "Ten business ideas you can start in Sri Lanka with little money, and how to test one before you spend."
 lang: en
+alt_url: /journal/business-ideas-sri-lanka-sinhala/
 ---
 
 **The best low investment business in Sri Lanka is one built on something you already have: a skill, a vehicle, land, a kitchen, or people who trust you.** Start there, sell before you buy stock, and you can begin with under Rs 50,000. Often with nothing.
@@ -74,5 +75,3 @@ Yes, and you should. Keep your salary while you test. Move full time only when t
 
 **Do I need to register before I start?**
 Test first, then register once you have regular sales. You'll need registration for a business bank account and bigger customers.
-
-*Read this in Sinhala: [අඩු ආයෝජනයෙන් ව්‍යාපාර අදහස්](/journal/business-ideas-sri-lanka-sinhala/)*

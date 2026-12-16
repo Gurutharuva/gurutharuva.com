@@ -5,6 +5,7 @@ description: "Real ways to earn money online in Sri Lanka: freelancing, online t
 category: Money
 summary: "The online income options that actually pay in Sri Lanka, how you get paid, and the scams to walk away from."
 lang: en
+alt_url: /journal/earn-money-online-sri-lanka-sinhala/
 ---
 
 **Yes, you can earn money online in Sri Lanka, but only by selling a skill, your time, or a product to someone who pays for it.** Anything that pays you just to click, type, watch videos or "invest" is almost always a scam.
@@ -73,5 +74,3 @@ Trading isn't a job. Most beginners lose money. Never trade with money you can't
 
 **Do I need to pay tax on online income?**
 Income earned online counts as income. Check your situation with the Inland Revenue Department or a tax adviser once your earnings grow.
-
-*Read this in Sinhala: [ඔන්ලයින් සල්ලි හොයන හැටි](/journal/earn-money-online-sri-lanka-sinhala/)*

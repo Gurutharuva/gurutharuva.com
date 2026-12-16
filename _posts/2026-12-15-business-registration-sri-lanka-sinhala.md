@@ -5,6 +5,7 @@ description: "ශ්‍රී ලංකාවේ business registration සිං
 category: Business
 summary: "Sole proprietorship, partnership නැත්නම් company: මොකක්ද තෝරගන්නේ, ඕන ලියකියවිලි සහ ලියාපදිංචි කරන තැන."
 lang: si
+alt_url: /journal/how-to-register-a-business-in-sri-lanka/
 ---
 
 **ශ්‍රී ලංකාවේ පොඩි ව්‍යාපාරයක් නම් ගොඩක් අය ලියාපදිංචි කරන්නේ ප්‍රාදේශීය ලේකම් (DS) කාර්යාලයෙන්, තනි හිමිකාර ව්‍යාපාරයක් (sole proprietorship) විදිහට. Private limited company එකක් නම් eROC කියන Registrar of Companies පද්ධතියෙන් online අයදුම් කරනවා.**
@@ -86,5 +87,3 @@ Company නම් පුළුවන්, eROC හරහා. Sole proprietorship 
 
 **ලියාපදිංචි කරන්න නීතිඥයෙක් ඕනද?**
 Sole proprietorship එකකට ඕන නෑ. Company එකකට ගොඩක් අය company secretary සේවාවක් පාවිච්චි කරනවා, ඒ අය වාර්ෂික වාර්තාත් බලාගන්නවා.
-
-*English වලින් කියවන්න: [How to Register a Business in Sri Lanka](/journal/how-to-register-a-business-in-sri-lanka/)*

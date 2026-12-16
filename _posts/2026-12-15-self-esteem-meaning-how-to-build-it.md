@@ -5,6 +5,7 @@ description: "What self-esteem means, how it differs from self-confidence, and s
 category: Mind
 summary: "What self-esteem really is, why positive thinking alone doesn't build it, and six daily practices that do."
 lang: en
+alt_url: /journal/self-esteem-meaning-in-sinhala/
 ---
 
 **Self-esteem is how much you value and respect yourself: your basic sense that you're capable and worth something.** In Sinhala it's ආත්ම අභිමානය. You don't build it by telling yourself you're great. You build it by doing things you can respect.
@@ -79,5 +80,3 @@ No. Arrogance usually covers insecurity. Real self-esteem doesn't need to prove 
 
 **What's the fastest way to feel better about myself?**
 Keep one small promise to yourself today. Then do it again tomorrow.
-
-*Read this in Sinhala: [Self-esteem meaning in Sinhala: ආත්ම අභිමානය](/journal/self-esteem-meaning-in-sinhala/)*

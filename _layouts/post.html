@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<article class="post">
+<article class="post post--{{ page.lang | default: 'en' }}">
   <header class="page-hero post-hero">
     <div class="wrap">
       <p class="eyebrow"><a href="{{ "/journal/" | relative_url }}">Journal</a>{% if page.category %} · {{ page.category }}{% endif %}</p>
@@ -12,7 +12,7 @@ layout: default
   <div class="band">
     <div class="wrap post-wrap">
       {% if page.image %}<img class="post-cover" src="{{ page.image | relative_url }}" alt="">{% endif %}
-      <div class="post-body">
+      <div class="post-body" data-no-i18n>
 {{ content }}
       </div>
       <p class="post-back"><a href="{{ "/journal/" | relative_url }}">← All journal posts</a></p>

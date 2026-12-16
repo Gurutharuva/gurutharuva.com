@@ -5,6 +5,7 @@ description: "A clear Atomic Habits summary: James Clear's 4 laws of behaviour c
 category: Mind
 summary: "The four laws from James Clear's Atomic Habits, explained simply, with steps you can start today."
 lang: en
+alt_url: /journal/atomic-habits-sinhala/
 ---
 
 **Atomic Habits by James Clear says you don't rise to the level of your goals, you fall to the level of your systems.** Small habits, repeated daily, decide your life. The book gives four laws to build good habits and break bad ones: make it obvious, make it attractive, make it easy, make it satisfying.
@@ -93,5 +94,3 @@ Improve 1% a day and it compounds to about 37 times better in a year. Small dail
 
 **What if I miss a day?**
 Never miss twice. Get back on the next day, even with a two-minute version.
-
-*Read this in Sinhala: [Atomic Habits සිංහලෙන්](/journal/atomic-habits-sinhala/)*

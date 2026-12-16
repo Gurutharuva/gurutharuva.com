@@ -5,6 +5,7 @@ description: "How to register a business in Sri Lanka: sole proprietorship at th
 category: Business
 summary: "Sole proprietorship, partnership or company: which to choose, the documents you need and where to register."
 lang: en
+alt_url: /journal/business-registration-sri-lanka-sinhala/
 ---
 
 **To register a small business in Sri Lanka, most people register a business name at their Divisional Secretariat (DS) office as a sole proprietorship. To register a private limited company, you apply online through eROC, the Registrar of Companies' system.**
@@ -86,5 +87,3 @@ Yes. Register your home as the premises with the Grama Niladhari report. Some bu
 
 **Do I need a lawyer to register?**
 Not for a sole proprietorship. For a company, many people use a company secretary service, which also handles the yearly filings.
-
-*Read this in Sinhala: [ව්‍යාපාරයක් ලියාපදිංචි කරන්නේ කොහොමද](/journal/business-registration-sri-lanka-sinhala/)*

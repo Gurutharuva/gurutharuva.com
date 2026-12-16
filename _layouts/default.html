@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}"{% if page.lang %} data-lang="{{ page.lang }}"{% endif %}{% if page.alt_url %} data-alt-url="{{ page.alt_url | relative_url }}"{% endif %}>
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJVD3M7W5B"></script>
@@ -32,6 +32,8 @@ src="https://www.facebook.com/tr?id=2463610201047575&ev=PageView&noscript=1"></n
 <title>{% if seo_title %}{{ seo_title }} | {% endif %}Gurutharuva</title>
 <meta name="description" content="{{ seo_desc }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.alt_url %}<link rel="alternate" hreflang="{{ page.lang | default: 'en' }}" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="{% if page.lang == 'si' %}en{% else %}si{% endif %}" href="{{ page.alt_url | absolute_url }}">{% endif %}
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="Gurutharuva">
 <meta property="og:title" content="{% if seo_title %}{{ seo_title | escape }} | {% endif %}Gurutharuva">
