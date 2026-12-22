@@ -26,6 +26,6 @@
   var list = holder ? [0,1,2] : VIDEOS;
   if (!list.length) { root.hidden = true; return; }
   root.innerHTML =
-    '<div class="yt-head"><h2 class="yt-h">From the channel</h2><a class="wk-btn yt-all" href="' + CHANNEL + '" target="_blank" rel="noopener">Visit YouTube channel</a></div>' +
+    '<div class="yt-head"><h2 class="yt-h" data-si="මනස, ව්‍යාපාරය සහ ධනය ගැන videos">Videos on mind, business and wealth</h2><a class="wk-btn yt-all" href="' + CHANNEL + '" target="_blank" rel="noopener">Visit YouTube channel</a></div>' +
     '<div class="yt-grid">' + list.map(function(v){ return holder ? slot() : card(v); }).join('') + '</div>';
 })();
