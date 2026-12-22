@@ -34,7 +34,7 @@
       bg:'#051D31', ink:'#FFFFFF', p2y:true, tag:'Programme',
       desc:'The second stage of Business Therapy: a live programme for fixing what is not working in a business you already run.',
       stats:[['Every Sun','Starts'],['8:00 pm','Time'],['Paid','Price']], chip:'Live on Zoom · Paid',
-      link:'gurutharuva.com/programs/business-therapy', href:'/programs/business-therapy/', btn:'View programme' }
+      link:'gurutharuva.com/programs/business-therapy/fix', href:'/programs/business-therapy/fix/', btn:'View programme' }
   ];
 
   var DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
