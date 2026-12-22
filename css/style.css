@@ -298,7 +298,7 @@ html[data-lang="si"] .motto h2.pillars-title { font-family: "Noto Sans Sinhala",
 .coaching-intro { flex: 1 1 280px; min-width: 0; }
 .coaching-intro p { margin: 0; }
 .coaching-intro .step { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); }
-.coaching-intro h3 { margin: 8px 0 10px; font-family: var(--bold); font-weight: 400; text-transform: uppercase; font-size: 34px; line-height: 1.05; }
+.coaching-intro h2, .coaching-intro h3 { margin: 8px 0 10px; font-family: var(--bold); font-weight: 400; text-transform: uppercase; font-size: 34px; line-height: 1.05; }
 .coaching-intro p:last-child { color: var(--ink-soft); max-width: 40ch; }
 .packages { flex: 2 1 540px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .packages li { display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: 16px; background: var(--white); border: 1px solid #E2DCB4; }
@@ -573,3 +573,8 @@ html[data-lang="si"] .motto h2.pillars-title { font-family: "Noto Sans Sinhala",
 .mentor-more { display: inline-block; margin-top: 20px; font-weight: 700; color: var(--gold-text); }
 @media (max-width: 900px) { .about-photo { position: static; } }
 
+
+.compare-scroll { overflow-x: auto; margin-top: 24px; }
+.compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #E2DCB4; }
+.compare thead th { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); }
